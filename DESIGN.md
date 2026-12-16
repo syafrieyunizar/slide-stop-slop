@@ -1,6 +1,6 @@
 # slide-stop-slop — Dokumen Desain (v1)
 
-Status: draf hasil brainstorming, belum ada kode.
+Status: v1 sudah diimplementasikan (lihat bagian 16). Uji lintas agen belum dilakukan.
 Pemicu: `/slidestopslop`
 
 ## 1. Tujuan
@@ -299,8 +299,11 @@ slide-stop-slop/
 │   ├── match_template.py     # kenali template dari sidik struktur
 │   ├── build_deck.py         # clone and fill
 │   ├── validate_deck.py
-│   └── render_preview.py     # .pptx -> PNG/PDF lewat LibreOffice
-├── docs/                     # galeri GitHub Pages
+│   ├── render_preview.py     # .pptx -> PNG/PDF lewat LibreOffice
+│   ├── build_gallery.py      # catalog.json -> docs/index.html
+│   └── package_skill.py      # SKILL.md dan dist/slidestopslop.zip
+├── docs/                     # galeri GitHub Pages (build_gallery.py)
+├── examples/                 # contoh storyline
 └── tests/
 ```
 
@@ -313,9 +316,15 @@ slide-stop-slop/
 
 ## 16. Langkah berikut
 
+Selesai:
+
 1. Script inventaris dan manifest `AKD-001`, `PRY-001`.
 2. Mesin clone and fill dan validator.
 3. Tema `ORI-AKD-01` dan `ORI-PRY-01`.
 4. `AGENTS.md`, `SKILL.md`, referensi arketipe dan anti-slop.
-5. Galeri GitHub Pages.
+5. Galeri GitHub Pages, paket skill ZIP, workflow tes dan rilis.
+
+Belum:
+
 6. Uji alur penuh di Claude, ChatGPT, dan Gemini.
+7. Pratinjau gambar di galeri (v2).

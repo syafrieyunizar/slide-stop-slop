@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import build_gallery  # noqa: E402
 import package_skill  # noqa: E402
 
 DOCS = ["AGENTS.md", "README.md"] + [p.relative_to(ROOT).as_posix() for p in (ROOT / "references").glob("*.md")]
@@ -20,6 +21,11 @@ class DocsTest(unittest.TestCase):
     def test_skill_in_sync(self):
         self.assertEqual((ROOT / "SKILL.md").read_text(encoding="utf-8"), package_skill.skill_text(),
                          "jalankan scripts/package_skill.py")
+
+    def test_gallery_in_sync(self):
+        catalog = json.loads((ROOT / "catalog" / "catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual((ROOT / "docs" / "index.html").read_text(encoding="utf-8"),
+                         build_gallery.render(catalog), "jalankan scripts/build_gallery.py")
 
     def test_referenced_paths_exist(self):
         pattern = re.compile(r"`((?:scripts|references|catalog|themes|examples)/[\w./-]+?)`")

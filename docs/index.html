@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog template slide-stop-slop</title>
+<meta name="description" content="Kode template untuk slide-stop-slop: pilih kode, unduh template dari sumbernya, unggah ke chat.">
+<style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#d9dee7;--bg:#f7f8fa;--card:#fff;--accent:#2f5bd3}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:18px;margin:36px 0 12px}
+p{margin:0 0 12px;color:var(--muted)}
+ol{color:var(--muted);padding-left:20px;margin:0}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef1f6;padding:1px 5px;border-radius:4px;color:var(--ink)}
+a{color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.code strong{font:600 20px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
+.code button{font:inherit;font-size:13px;border:1px solid var(--line);background:none;border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--muted)}
+.name{font-weight:600}
+.meta{font-size:14px;color:var(--muted)}
+.swatches{display:flex;gap:6px}
+.swatches span{width:28px;height:28px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;background:#eef1f6;border-radius:4px;padding:2px 8px}
+.card a.src{margin-top:auto;font-size:14px;font-weight:600;text-decoration:none}
+.note{border-left:3px solid var(--ink);padding:10px 14px;background:var(--card);margin-top:28px}
+footer{margin-top:40px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Katalog template slide-stop-slop</h1>
+<p>Pilih kode template, lalu sebutkan kode itu saat meminta presentasi ke agen.</p>
+
+<h2>Cara pakai</h2>
+<ol>
+  <li>Pilih template di bawah dan salin kodenya.</li>
+  <li>Untuk template Slidesgo: buka tautan sumbernya, unduh sebagai PowerPoint (.pptx).</li>
+  <li>Di chat agen, ketik <code>/slidestopslop</code>, unggah file .pptx itu, sebutkan kode dan isi presentasi yang diinginkan.</li>
+</ol>
+<p style="margin-top:12px">Tema orisinal (<code>ORI-…</code>) tidak perlu diunduh: sebutkan saja kodenya.</p>
+
+<div class="filters" role="group" aria-label="Filter kategori">
+<button type="button" data-cat="ALL" aria-pressed="true">Semua</button><button type="button" data-cat="AKD" aria-pressed="false">Akademik dan pendidikan</button><button type="button" data-cat="ORI" aria-pressed="false">Tema orisinal buatan kode</button><button type="button" data-cat="PRY" aria-pressed="false">Proyek dan industri</button>
+</div>
+<section class="grid">
+<article class="card" data-cat="AKD">
+  <div class="code"><strong>AKD-001</strong><button type="button" data-code="AKD-001">Salin kode</button></div>
+  <div class="name">Business Administration School Center</div>
+  <div class="meta">Akademik dan pendidikan</div>
+  <div class="swatches"><span style="background:#092241" title="#092241"></span><span style="background:#F8F8F8" title="#F8F8F8"></span><span style="background:#B7B7B7" title="#B7B7B7"></span><span style="background:#6194E6" title="#6194E6"></span></div>
+  <div class="meta">Font: Archivo, Manrope</div>
+  <div class="tags"><span>referat</span><span>materi ajar</span><span>seminar</span><span>laporan kasus</span><span>profil institusi</span></div>
+  <a class="src" href="https://slidesgo.com/theme/business-administration-school-center" rel="noopener">Lihat di Slidesgo &rarr;</a>
+</article>
+<article class="card" data-cat="PRY">
+  <div class="code"><strong>PRY-001</strong><button type="button" data-code="PRY-001">Salin kode</button></div>
+  <div class="name">Industrial Preliminary Project</div>
+  <div class="meta">Proyek dan industri</div>
+  <div class="swatches"><span style="background:#202A41" title="#202A41"></span><span style="background:#FFFFFF" title="#FFFFFF"></span><span style="background:#516988" title="#516988"></span><span style="background:#D3E1F1" title="#D3E1F1"></span><span style="background:#90ABCE" title="#90ABCE"></span><span style="background:#6E86A5" title="#6E86A5"></span><span style="background:#F5F4F3" title="#F5F4F3"></span></div>
+  <div class="meta">Font: Poppins</div>
+  <div class="tags"><span>proposal proyek</span><span>laporan progres</span><span>laporan kinerja/KPI</span><span>rencana anggaran</span><span>pitch teknis</span></div>
+  <a class="src" href="https://slidesgo.com/theme/industrial-preliminary-project" rel="noopener">Lihat di Slidesgo &rarr;</a>
+</article>
+<article class="card" data-cat="ORI">
+  <div class="code"><strong>ORI-AKD-01</strong><button type="button" data-code="ORI-AKD-01">Salin kode</button></div>
+  <div class="name">Orisinal Akademik Navy</div>
+  <div class="meta">Tema orisinal buatan kode &middot; karakter dari AKD-001</div>
+  <div class="swatches"><span style="background:#092241" title="#092241"></span><span style="background:#F8F8F8" title="#F8F8F8"></span><span style="background:#B7B7B7" title="#B7B7B7"></span><span style="background:#6194E6" title="#6194E6"></span></div>
+  <div class="meta">Font: Archivo, Manrope</div>
+  <div class="tags"><span>referat</span><span>laporan kasus</span><span>journal reading</span><span>materi ajar</span><span>seminar</span></div>
+  <a class="src" href="https://github.com/syafrieyunizar/slide-stop-slop/blob/main/themes/ORI-AKD-01.pptx" rel="noopener">Tema orisinal, sudah ada di repo &rarr;</a>
+</article>
+<article class="card" data-cat="ORI">
+  <div class="code"><strong>ORI-PRY-01</strong><button type="button" data-code="ORI-PRY-01">Salin kode</button></div>
+  <div class="name">Orisinal Industri Bertingkat</div>
+  <div class="meta">Tema orisinal buatan kode &middot; karakter dari PRY-001</div>
+  <div class="swatches"><span style="background:#202A41" title="#202A41"></span><span style="background:#FFFFFF" title="#FFFFFF"></span><span style="background:#516988" title="#516988"></span><span style="background:#D3E1F1" title="#D3E1F1"></span><span style="background:#90ABCE" title="#90ABCE"></span><span style="background:#6E86A5" title="#6E86A5"></span><span style="background:#F5F4F3" title="#F5F4F3"></span></div>
+  <div class="meta">Font: Poppins</div>
+  <div class="tags"><span>proposal proyek</span><span>laporan progres</span><span>laporan kinerja/KPI</span><span>pitch</span><span>rapat keputusan</span></div>
+  <a class="src" href="https://github.com/syafrieyunizar/slide-stop-slop/blob/main/themes/ORI-PRY-01.pptx" rel="noopener">Tema orisinal, sudah ada di repo &rarr;</a>
+</article>
+</section>
+
+<div class="note">
+  <p style="margin:0;color:var(--ink)">Template lain bisa diminta lewat <a href="https://instagram.com/syafrieyunizar" rel="noopener">instagram.com/syafrieyunizar</a>.</p>
+</div>
+
+<footer>
+  <p>Galeri ini tidak menyimpan file atau gambar template pihak ketiga. Template Slidesgo diunduh langsung dari Slidesgo dan tunduk pada lisensinya, termasuk slide atribusi di akhir presentasi.</p>
+  <p><a href="https://github.com/syafrieyunizar/slide-stop-slop">Repo slide-stop-slop</a> &middot; MIT</p>
+</footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('.filters button')];
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.card').forEach(c=>{
+    c.hidden=!(b.dataset.cat==='ALL'||c.dataset.cat===b.dataset.cat);
+  });
+}));
+document.querySelectorAll('.code button').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.code);b.textContent='Tersalin';
+      setTimeout(()=>b.textContent='Salin kode',1500);}catch(e){}
+}));
+</script>
+</body>
+</html>

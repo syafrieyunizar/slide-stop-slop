@@ -4,7 +4,7 @@
   "name": "Business Administration School Center",
   "category": "AKD",
   "source": "Slidesgo",
-  "source_url": null,
+  "source_url": "https://slidesgo.com/theme/business-administration-school-center",
   "attribution": "keep_thanks_slide",
   "slide_size_in": [10.0, 5.625],
   "theme": {
@@ -41,8 +41,8 @@
     "title_hashes": ["42207f4c593a", "39215f6525a6", "d4f3d6cda8c2", "26aca7941a99", "e6f8fdc8fdde", "24d8e09d931d", "24d8e09d931d", "4683a4e97b86", "47aa977f4a91", "ec2d9d97074c", "9b5ec08ac5ae", "b0cf44f3a464", "9f58e398626b", "b0ac120759ee", "3b4aff9f9374", "db5322c23b00", "3fda62ade89f", "3d18b2ea89fa", "33b52fd1ff5c", "b9a2558825f1", "0610fb2c53fa", "a64ec30ac479", "38d7f8dc7803", "ddc900c2c696", "3d83047dfccd", "48464d8816cb", "3a33e28d6a70", "0189424a5a60", "476f3066d404", "fa2660bd8589", "31dc32f0b619", "122b5ecbddf2", "21565cf7a2b7", null, null, null, null, null, "964d4a8b1f17", null, null, null, null, "1fc652611e55", "e3b0d1baf2a1", null]
   },
   "summary": {
-    "usable_slides": 24,
-    "dropped_slides": 21,
+    "usable_slides": 25,
+    "dropped_slides": 20,
     "keep_last": [26],
     "roles": {
       "big_number": 1,
@@ -66,7 +66,7 @@
       "stats_3": 1,
       "table": 1,
       "team": 1,
-      "text": 1,
+      "text": 2,
       "text_2col": 1,
       "toc": 1
     }
@@ -103,9 +103,9 @@
           "sample_words": 4,
           "sample_paragraphs": 1,
           "sample_hash": "42207f4c593a",
-          "chars_per_line": 21,
+          "chars_per_line": 18,
           "max_lines": 3,
-          "max_chars": 56
+          "max_chars": 48
         },
         {
           "id": 455,
@@ -129,7 +129,7 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "6a7be74d513e",
-          "chars_per_line": 22,
+          "chars_per_line": 19,
           "max_lines": 2,
           "max_chars": 38
         },
@@ -194,9 +194,9 @@
           "sample_words": 3,
           "sample_paragraphs": 1,
           "sample_hash": "d4f3d6cda8c2",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 492,
@@ -220,8 +220,8 @@
           "sample_words": 9,
           "sample_paragraphs": 1,
           "sample_hash": "91723d0cdaa0",
-          "chars_per_line": 23,
-          "max_lines": 2,
+          "chars_per_line": 20,
+          "max_lines": 3,
           "max_chars": 46
         },
         {
@@ -246,7 +246,7 @@
           "sample_words": 9,
           "sample_paragraphs": 1,
           "sample_hash": "91723d0cdaa0",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
           "max_chars": 46
         },
@@ -272,7 +272,7 @@
           "sample_words": 9,
           "sample_paragraphs": 1,
           "sample_hash": "91723d0cdaa0",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
           "max_chars": 46
         },
@@ -298,7 +298,7 @@
           "sample_words": 9,
           "sample_paragraphs": 1,
           "sample_hash": "91723d0cdaa0",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
           "max_chars": 46
         },
@@ -324,9 +324,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "ddfe163345d3",
-          "chars_per_line": 3,
+          "chars_per_line": 2,
           "max_lines": 2,
-          "max_chars": 5
+          "max_chars": 3
         },
         {
           "id": 497,
@@ -350,9 +350,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "798f861ee74f",
-          "chars_per_line": 3,
+          "chars_per_line": 2,
           "max_lines": 2,
-          "max_chars": 5
+          "max_chars": 3
         },
         {
           "id": 498,
@@ -376,9 +376,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "bcac9d1d8eab",
-          "chars_per_line": 3,
+          "chars_per_line": 2,
           "max_lines": 2,
-          "max_chars": 5
+          "max_chars": 3
         },
         {
           "id": 499,
@@ -402,9 +402,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "3ea6c91e241f",
-          "chars_per_line": 3,
+          "chars_per_line": 2,
           "max_lines": 2,
-          "max_chars": 5
+          "max_chars": 3
         },
         {
           "id": 500,
@@ -428,9 +428,9 @@
           "sample_words": 3,
           "sample_paragraphs": 1,
           "sample_hash": "24d8e09d931d",
-          "chars_per_line": 16,
+          "chars_per_line": 14,
           "max_lines": 2,
-          "max_chars": 28
+          "max_chars": 25
         },
         {
           "id": 501,
@@ -454,9 +454,9 @@
           "sample_words": 3,
           "sample_paragraphs": 1,
           "sample_hash": "ec2d9d97074c",
-          "chars_per_line": 16,
+          "chars_per_line": 14,
           "max_lines": 2,
-          "max_chars": 28
+          "max_chars": 25
         },
         {
           "id": 502,
@@ -480,9 +480,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "ddc900c2c696",
-          "chars_per_line": 16,
+          "chars_per_line": 14,
           "max_lines": 2,
-          "max_chars": 28
+          "max_chars": 25
         },
         {
           "id": 503,
@@ -506,9 +506,9 @@
           "sample_words": 4,
           "sample_paragraphs": 1,
           "sample_hash": "2d7f694e0739",
-          "chars_per_line": 16,
+          "chars_per_line": 14,
           "max_lines": 2,
-          "max_chars": 28
+          "max_chars": 25
         }
       ],
       "items": {
@@ -569,9 +569,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "26aca7941a99",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 509,
@@ -595,9 +595,9 @@
           "sample_words": 45,
           "sample_paragraphs": 1,
           "sample_hash": "d69443fc61e8",
-          "chars_per_line": 35,
+          "chars_per_line": 30,
           "max_lines": 9,
-          "max_chars": 283
+          "max_chars": 243
         },
         {
           "id": 510,
@@ -621,9 +621,9 @@
           "sample_words": 47,
           "sample_paragraphs": 1,
           "sample_hash": "38d1c16dbc0d",
-          "chars_per_line": 35,
+          "chars_per_line": 30,
           "max_lines": 9,
-          "max_chars": 283
+          "max_chars": 252
         }
       ],
       "items": {
@@ -676,9 +676,9 @@
           "sample_words": 19,
           "sample_paragraphs": 1,
           "sample_hash": "848b1bacee19",
-          "chars_per_line": 25,
+          "chars_per_line": 22,
           "max_lines": 5,
-          "max_chars": 112
+          "max_chars": 104
         },
         {
           "id": 516,
@@ -702,9 +702,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "e6f8fdc8fdde",
-          "chars_per_line": 38,
+          "chars_per_line": 33,
           "max_lines": 1,
-          "max_chars": 38
+          "max_chars": 33
         }
       ],
       "items": null,
@@ -741,9 +741,9 @@
           "sample_words": 3,
           "sample_paragraphs": 1,
           "sample_hash": "24d8e09d931d",
-          "chars_per_line": 23,
+          "chars_per_line": 20,
           "max_lines": 2,
-          "max_chars": 41
+          "max_chars": 36
         },
         {
           "id": 537,
@@ -767,9 +767,9 @@
           "sample_words": 10,
           "sample_paragraphs": 1,
           "sample_hash": "527efc1c0827",
-          "chars_per_line": 28,
+          "chars_per_line": 24,
           "max_lines": 2,
-          "max_chars": 50
+          "max_chars": 44
         },
         {
           "id": 538,
@@ -793,9 +793,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "ddfe163345d3",
-          "chars_per_line": 3,
+          "chars_per_line": 2,
           "max_lines": 1,
-          "max_chars": 3
+          "max_chars": 2
         },
         {
           "id": 539,
@@ -845,9 +845,9 @@
           "sample_words": 3,
           "sample_paragraphs": 1,
           "sample_hash": "24d8e09d931d",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 548,
@@ -868,9 +868,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "b85dac7f6464",
-          "chars_per_line": 16,
+          "chars_per_line": 14,
           "max_lines": 1,
-          "max_chars": 16,
+          "max_chars": 14,
           "note": "induk bagan"
         },
         {
@@ -892,9 +892,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "053a51b9d0cd",
-          "chars_per_line": 13,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 12
         },
         {
           "id": 550,
@@ -915,9 +915,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "ad200e6671a9",
-          "chars_per_line": 13,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 12
         },
         {
           "id": 551,
@@ -938,9 +938,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "ef15f48c9654",
-          "chars_per_line": 13,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 12
         },
         {
           "id": 552,
@@ -961,9 +961,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "1de9d55f6707",
-          "chars_per_line": 13,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 12
         },
         {
           "id": 557,
@@ -984,9 +984,9 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "f518a595b2f2",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 2,
-          "max_chars": 32
+          "max_chars": 31
         },
         {
           "id": 558,
@@ -1007,9 +1007,9 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "9a65744b73f8",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 2,
-          "max_chars": 32
+          "max_chars": 28
         },
         {
           "id": 559,
@@ -1030,9 +1030,9 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "4d7fcc4f5087",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 2,
-          "max_chars": 32
+          "max_chars": 30
         },
         {
           "id": 560,
@@ -1053,9 +1053,9 @@
           "sample_words": 5,
           "sample_paragraphs": 1,
           "sample_hash": "e2e1a778fc07",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 2,
-          "max_chars": 32
+          "max_chars": 28
         }
       ],
       "items": null,
@@ -1094,9 +1094,9 @@
           "sample_words": 4,
           "sample_paragraphs": 1,
           "sample_hash": "4683a4e97b86",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 573,
@@ -1120,8 +1120,8 @@
           "sample_words": 14,
           "sample_paragraphs": 1,
           "sample_hash": "0e9f07375f25",
-          "chars_per_line": 24,
-          "max_lines": 3,
+          "chars_per_line": 21,
+          "max_lines": 4,
           "max_chars": 69
         },
         {
@@ -1146,8 +1146,8 @@
           "sample_words": 13,
           "sample_paragraphs": 1,
           "sample_hash": "047fa6613514",
-          "chars_per_line": 24,
-          "max_lines": 3,
+          "chars_per_line": 21,
+          "max_lines": 4,
           "max_chars": 64
         },
         {
@@ -1172,7 +1172,7 @@
           "sample_words": 16,
           "sample_paragraphs": 1,
           "sample_hash": "643ef9052ee7",
-          "chars_per_line": 24,
+          "chars_per_line": 21,
           "max_lines": 4,
           "max_chars": 78
         },
@@ -1198,9 +1198,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "f3aa85ef7295",
-          "chars_per_line": 15,
+          "chars_per_line": 14,
           "max_lines": 1,
-          "max_chars": 15
+          "max_chars": 14
         },
         {
           "id": 577,
@@ -1224,9 +1224,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "c8721b651877",
-          "chars_per_line": 15,
+          "chars_per_line": 14,
           "max_lines": 1,
-          "max_chars": 15
+          "max_chars": 14
         },
         {
           "id": 578,
@@ -1250,9 +1250,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "44a07a1c8cc7",
-          "chars_per_line": 15,
+          "chars_per_line": 14,
           "max_lines": 1,
-          "max_chars": 15
+          "max_chars": 14
         }
       ],
       "items": {
@@ -1306,9 +1306,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "b77a111bfdc3",
-          "chars_per_line": 5,
+          "chars_per_line": 4,
           "max_lines": 1,
-          "max_chars": 5
+          "max_chars": 4
         },
         {
           "id": 606,
@@ -1329,9 +1329,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "5e1164e36f85",
-          "chars_per_line": 5,
+          "chars_per_line": 4,
           "max_lines": 1,
-          "max_chars": 5
+          "max_chars": 4
         },
         {
           "id": 607,
@@ -1355,9 +1355,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "47aa977f4a91",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 608,
@@ -1378,9 +1378,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "c8721b651877",
-          "chars_per_line": 9,
+          "chars_per_line": 8,
           "max_lines": 1,
-          "max_chars": 9
+          "max_chars": 8
         },
         {
           "id": 609,
@@ -1401,9 +1401,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "4f944542e06c",
-          "chars_per_line": 27,
+          "chars_per_line": 24,
           "max_lines": 1,
-          "max_chars": 27
+          "max_chars": 24
         },
         {
           "id": 610,
@@ -1425,9 +1425,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 6,
+          "chars_per_line": 5,
           "max_lines": 1,
-          "max_chars": 6
+          "max_chars": 5
         },
         {
           "id": 611,
@@ -1449,9 +1449,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 6,
+          "chars_per_line": 5,
           "max_lines": 1,
-          "max_chars": 6
+          "max_chars": 5
         },
         {
           "id": 612,
@@ -1473,9 +1473,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 6,
+          "chars_per_line": 5,
           "max_lines": 1,
-          "max_chars": 6
+          "max_chars": 5
         },
         {
           "id": 613,
@@ -1497,9 +1497,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 6,
+          "chars_per_line": 5,
           "max_lines": 1,
-          "max_chars": 6
+          "max_chars": 5
         },
         {
           "id": 614,
@@ -1520,8 +1520,8 @@
           "sample_words": 4,
           "sample_paragraphs": 1,
           "sample_hash": "f026c03aab8c",
-          "chars_per_line": 24,
-          "max_lines": 1,
+          "chars_per_line": 21,
+          "max_lines": 2,
           "max_chars": 24
         },
         {
@@ -1543,9 +1543,9 @@
           "sample_words": 4,
           "sample_paragraphs": 1,
           "sample_hash": "4ef49383f5c4",
-          "chars_per_line": 24,
+          "chars_per_line": 21,
           "max_lines": 1,
-          "max_chars": 24
+          "max_chars": 21
         },
         {
           "id": 616,
@@ -1566,9 +1566,9 @@
           "sample_words": 5,
           "sample_paragraphs": 1,
           "sample_hash": "719d59e2d6b2",
-          "chars_per_line": 24,
+          "chars_per_line": 21,
           "max_lines": 1,
-          "max_chars": 24
+          "max_chars": 21
         },
         {
           "id": 617,
@@ -1589,9 +1589,9 @@
           "sample_words": 5,
           "sample_paragraphs": 1,
           "sample_hash": "d244a6f2ee30",
-          "chars_per_line": 24,
-          "max_lines": 1,
-          "max_chars": 24
+          "chars_per_line": 21,
+          "max_lines": 2,
+          "max_chars": 23
         },
         {
           "id": 622,
@@ -1612,9 +1612,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "26aca7941a99",
-          "chars_per_line": 27,
+          "chars_per_line": 24,
           "max_lines": 1,
-          "max_chars": 27
+          "max_chars": 24
         },
         {
           "id": 623,
@@ -1635,8 +1635,8 @@
           "sample_words": 16,
           "sample_paragraphs": 1,
           "sample_hash": "643ef9052ee7",
-          "chars_per_line": 43,
-          "max_lines": 2,
+          "chars_per_line": 37,
+          "max_lines": 3,
           "max_chars": 78
         },
         {
@@ -1658,9 +1658,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "f3aa85ef7295",
-          "chars_per_line": 9,
+          "chars_per_line": 8,
           "max_lines": 1,
-          "max_chars": 9
+          "max_chars": 8
         },
         {
           "id": 626,
@@ -1727,9 +1727,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "09f5089cefc8",
-          "chars_per_line": 27,
+          "chars_per_line": 24,
           "max_lines": 1,
-          "max_chars": 27
+          "max_chars": 24
         },
         {
           "id": 629,
@@ -1819,9 +1819,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "b46da6ec3703",
-          "chars_per_line": 5,
+          "chars_per_line": 4,
           "max_lines": 1,
-          "max_chars": 5
+          "max_chars": 4
         }
       ],
       "items": null,
@@ -1858,8 +1858,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "8a6ad7f26015",
-          "chars_per_line": 22,
-          "max_lines": 2,
+          "chars_per_line": 19,
+          "max_lines": 3,
           "max_chars": 39
         },
         {
@@ -1884,9 +1884,9 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "016db39ada2e",
-          "chars_per_line": 22,
+          "chars_per_line": 19,
           "max_lines": 2,
-          "max_chars": 39
+          "max_chars": 37
         },
         {
           "id": 652,
@@ -1910,9 +1910,9 @@
           "sample_words": 3,
           "sample_paragraphs": 1,
           "sample_hash": "ec2d9d97074c",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 653,
@@ -1936,8 +1936,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "3f309739cd8f",
-          "chars_per_line": 22,
-          "max_lines": 2,
+          "chars_per_line": 19,
+          "max_lines": 3,
           "max_chars": 40
         },
         {
@@ -1962,8 +1962,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "3f96fa5bf062",
-          "chars_per_line": 22,
-          "max_lines": 2,
+          "chars_per_line": 19,
+          "max_lines": 3,
           "max_chars": 40
         },
         {
@@ -1988,8 +1988,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "21093ebb7ae2",
-          "chars_per_line": 22,
-          "max_lines": 2,
+          "chars_per_line": 19,
+          "max_lines": 3,
           "max_chars": 40
         },
         {
@@ -2014,8 +2014,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "e3e59c11c646",
-          "chars_per_line": 22,
-          "max_lines": 2,
+          "chars_per_line": 19,
+          "max_lines": 3,
           "max_chars": 41
         },
         {
@@ -2040,9 +2040,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "44a07a1c8cc7",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 658,
@@ -2066,9 +2066,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "c8721b651877",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 659,
@@ -2092,9 +2092,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "f3aa85ef7295",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 660,
@@ -2118,9 +2118,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "a684248598a5",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 661,
@@ -2144,9 +2144,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "de9b8956facf",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 662,
@@ -2170,9 +2170,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "a2f7fcb5afeb",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         }
       ],
       "items": {
@@ -2241,9 +2241,9 @@
           "sample_words": 4,
           "sample_paragraphs": 1,
           "sample_hash": "9b5ec08ac5ae",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 699,
@@ -2267,9 +2267,9 @@
           "sample_words": 21,
           "sample_paragraphs": 1,
           "sample_hash": "32dd0fe60237",
-          "chars_per_line": 31,
+          "chars_per_line": 27,
           "max_lines": 4,
-          "max_chars": 111
+          "max_chars": 105
         },
         {
           "id": 700,
@@ -2293,8 +2293,8 @@
           "sample_words": 25,
           "sample_paragraphs": 1,
           "sample_hash": "0fbf8a1a528b",
-          "chars_per_line": 31,
-          "max_lines": 4,
+          "chars_per_line": 27,
+          "max_lines": 5,
           "max_chars": 118
         },
         {
@@ -2319,9 +2319,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "625f139d6ccd",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 1,
-          "max_chars": 18
+          "max_chars": 16
         },
         {
           "id": 702,
@@ -2345,9 +2345,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "e59abed35218",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 1,
-          "max_chars": 18
+          "max_chars": 16
         }
       ],
       "items": {
@@ -2400,9 +2400,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "b0cf44f3a464",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 722,
@@ -2426,9 +2426,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "c7b5666a2d69",
-          "chars_per_line": 22,
+          "chars_per_line": 19,
           "max_lines": 2,
-          "max_chars": 39
+          "max_chars": 34
         },
         {
           "id": 723,
@@ -2452,9 +2452,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "ff61ddebb68a",
-          "chars_per_line": 22,
+          "chars_per_line": 19,
           "max_lines": 2,
-          "max_chars": 39
+          "max_chars": 34
         },
         {
           "id": 724,
@@ -2478,8 +2478,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "e3e59c11c646",
-          "chars_per_line": 22,
-          "max_lines": 2,
+          "chars_per_line": 19,
+          "max_lines": 3,
           "max_chars": 41
         },
         {
@@ -2504,8 +2504,8 @@
           "sample_words": 9,
           "sample_paragraphs": 1,
           "sample_hash": "93f032a42de0",
-          "chars_per_line": 22,
-          "max_lines": 2,
+          "chars_per_line": 19,
+          "max_lines": 3,
           "max_chars": 43
         },
         {
@@ -2530,9 +2530,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "44a07a1c8cc7",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 727,
@@ -2556,9 +2556,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "de9b8956facf",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 728,
@@ -2582,9 +2582,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "a2f7fcb5afeb",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 729,
@@ -2608,9 +2608,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "a684248598a5",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         }
       ],
       "items": {
@@ -2645,8 +2645,8 @@
       "layout": "CUSTOM_10",
       "role": "stats_3",
       "action": "use",
-      "reason": "3 angka + keterangan",
-      "reviewed": false,
+      "reason": "bar dekoratif menyiratkan persentase; hanya untuk angka persen",
+      "reviewed": true,
       "title_slot": 766,
       "slots": [
         {
@@ -2671,9 +2671,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "9f58e398626b",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 767,
@@ -2697,8 +2697,8 @@
           "sample_words": 14,
           "sample_paragraphs": 1,
           "sample_hash": "0e9f07375f25",
-          "chars_per_line": 24,
-          "max_lines": 3,
+          "chars_per_line": 21,
+          "max_lines": 4,
           "max_chars": 69
         },
         {
@@ -2723,8 +2723,8 @@
           "sample_words": 13,
           "sample_paragraphs": 1,
           "sample_hash": "047fa6613514",
-          "chars_per_line": 24,
-          "max_lines": 3,
+          "chars_per_line": 21,
+          "max_lines": 4,
           "max_chars": 64
         },
         {
@@ -2749,7 +2749,7 @@
           "sample_words": 16,
           "sample_paragraphs": 1,
           "sample_hash": "643ef9052ee7",
-          "chars_per_line": 24,
+          "chars_per_line": 21,
           "max_lines": 4,
           "max_chars": 78
         },
@@ -2775,9 +2775,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "ea7ba4661af4",
-          "chars_per_line": 5,
+          "chars_per_line": 4,
           "max_lines": 1,
-          "max_chars": 5
+          "max_chars": 4
         },
         {
           "id": 771,
@@ -2801,9 +2801,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "b46da6ec3703",
-          "chars_per_line": 5,
+          "chars_per_line": 4,
           "max_lines": 1,
-          "max_chars": 5
+          "max_chars": 4
         },
         {
           "id": 772,
@@ -2827,9 +2827,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "b77a111bfdc3",
-          "chars_per_line": 5,
+          "chars_per_line": 4,
           "max_lines": 1,
-          "max_chars": 5
+          "max_chars": 4
         },
         {
           "id": 779,
@@ -2853,9 +2853,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "f3aa85ef7295",
-          "chars_per_line": 15,
+          "chars_per_line": 14,
           "max_lines": 1,
-          "max_chars": 15
+          "max_chars": 14
         },
         {
           "id": 780,
@@ -2879,9 +2879,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "c8721b651877",
-          "chars_per_line": 15,
+          "chars_per_line": 14,
           "max_lines": 1,
-          "max_chars": 15
+          "max_chars": 14
         },
         {
           "id": 781,
@@ -2905,9 +2905,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "44a07a1c8cc7",
-          "chars_per_line": 15,
+          "chars_per_line": 14,
           "max_lines": 1,
-          "max_chars": 15
+          "max_chars": 14
         }
       ],
       "items": {
@@ -2931,7 +2931,8 @@
           }
         ]
       },
-      "decor_count": 6
+      "decor_count": 6,
+      "number_format": "percent"
     },
     {
       "index": 14,
@@ -2964,9 +2965,9 @@
           "sample_words": 3,
           "sample_paragraphs": 1,
           "sample_hash": "b0ac120759ee",
-          "chars_per_line": 13,
+          "chars_per_line": 11,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 11
         },
         {
           "id": 787,
@@ -2990,9 +2991,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "7acffa83f3a7",
-          "chars_per_line": 28,
+          "chars_per_line": 24,
           "max_lines": 2,
-          "max_chars": 50
+          "max_chars": 43
         },
         {
           "id": 796,
@@ -3042,9 +3043,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "3b4aff9f9374",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 2,
-          "max_chars": 25
+          "max_chars": 21
         },
         {
           "id": 810,
@@ -3107,9 +3108,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "db5322c23b00",
-          "chars_per_line": 43,
+          "chars_per_line": 37,
           "max_lines": 1,
-          "max_chars": 43
+          "max_chars": 37
         }
       ],
       "items": null,
@@ -3146,9 +3147,9 @@
           "sample_words": 6,
           "sample_paragraphs": 2,
           "sample_hash": "3fda62ade89f",
-          "chars_per_line": 22,
+          "chars_per_line": 19,
           "max_lines": 3,
-          "max_chars": 59
+          "max_chars": 51
         },
         {
           "id": 840,
@@ -3172,8 +3173,8 @@
           "sample_words": 21,
           "sample_paragraphs": 1,
           "sample_hash": "ce13e98958a5",
-          "chars_per_line": 41,
-          "max_lines": 3,
+          "chars_per_line": 36,
+          "max_lines": 4,
           "max_chars": 119
         },
         {
@@ -3234,9 +3235,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "3d18b2ea89fa",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 848,
@@ -3257,9 +3258,9 @@
           "sample_words": 22,
           "sample_paragraphs": 1,
           "sample_hash": "4fa12e3d291c",
-          "chars_per_line": 107,
-          "max_lines": 1,
-          "max_chars": 107
+          "chars_per_line": 96,
+          "max_lines": 2,
+          "max_chars": 106
         },
         {
           "id": 849,
@@ -3283,9 +3284,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "c8721b651877",
-          "chars_per_line": 11,
+          "chars_per_line": 10,
           "max_lines": 1,
-          "max_chars": 11
+          "max_chars": 10
         },
         {
           "id": 850,
@@ -3309,7 +3310,7 @@
           "sample_words": 5,
           "sample_paragraphs": 1,
           "sample_hash": "e2e1a778fc07",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 2,
           "max_chars": 26
         },
@@ -3335,9 +3336,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "f3aa85ef7295",
-          "chars_per_line": 11,
+          "chars_per_line": 10,
           "max_lines": 1,
-          "max_chars": 11
+          "max_chars": 10
         },
         {
           "id": 852,
@@ -3361,7 +3362,7 @@
           "sample_words": 5,
           "sample_paragraphs": 1,
           "sample_hash": "07efdf5058a6",
-          "chars_per_line": 18,
+          "chars_per_line": 16,
           "max_lines": 2,
           "max_chars": 30
         }
@@ -3416,9 +3417,9 @@
           "sample_words": 4,
           "sample_paragraphs": 1,
           "sample_hash": "33b52fd1ff5c",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 912,
@@ -3439,9 +3440,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "ff61ddebb68a",
-          "chars_per_line": 21,
+          "chars_per_line": 18,
           "max_lines": 2,
-          "max_chars": 37
+          "max_chars": 32
         },
         {
           "id": 913,
@@ -3462,9 +3463,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "534e992dd7be",
-          "chars_per_line": 13,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 12
         },
         {
           "id": 914,
@@ -3485,8 +3486,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "02ae03e8efd8",
-          "chars_per_line": 21,
-          "max_lines": 2,
+          "chars_per_line": 18,
+          "max_lines": 3,
           "max_chars": 38
         },
         {
@@ -3508,9 +3509,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "79be276817eb",
-          "chars_per_line": 13,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 12
         },
         {
           "id": 916,
@@ -3531,8 +3532,8 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "8a6ad7f26015",
-          "chars_per_line": 21,
-          "max_lines": 2,
+          "chars_per_line": 18,
+          "max_lines": 3,
           "max_chars": 39
         },
         {
@@ -3555,9 +3556,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "43cc115d9a2e",
-          "chars_per_line": 11,
+          "chars_per_line": 10,
           "max_lines": 1,
-          "max_chars": 11
+          "max_chars": 10
         },
         {
           "id": 918,
@@ -3578,9 +3579,9 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "8b6e79581b73",
-          "chars_per_line": 21,
+          "chars_per_line": 18,
           "max_lines": 2,
-          "max_chars": 37
+          "max_chars": 32
         },
         {
           "id": 919,
@@ -3602,9 +3603,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "3cd0f6484b7e",
-          "chars_per_line": 11,
+          "chars_per_line": 10,
           "max_lines": 1,
-          "max_chars": 11
+          "max_chars": 10
         }
       ],
       "items": {
@@ -3667,9 +3668,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "b9a2558825f1",
-          "chars_per_line": 15,
+          "chars_per_line": 13,
           "max_lines": 1,
-          "max_chars": 15
+          "max_chars": 13
         },
         {
           "id": 940,
@@ -3693,9 +3694,9 @@
           "sample_words": 23,
           "sample_paragraphs": 1,
           "sample_hash": "5fc594497be1",
-          "chars_per_line": 35,
+          "chars_per_line": 30,
           "max_lines": 4,
-          "max_chars": 126
+          "max_chars": 120
         },
         {
           "id": 946,
@@ -3772,9 +3773,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "0610fb2c53fa",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 959,
@@ -3798,9 +3799,9 @@
           "sample_words": 9,
           "sample_paragraphs": 1,
           "sample_hash": "026106653b2d",
-          "chars_per_line": 31,
+          "chars_per_line": 27,
           "max_lines": 2,
-          "max_chars": 55
+          "max_chars": 48
         },
         {
           "id": 960,
@@ -3824,9 +3825,9 @@
           "sample_words": 9,
           "sample_paragraphs": 1,
           "sample_hash": "026106653b2d",
-          "chars_per_line": 31,
+          "chars_per_line": 27,
           "max_lines": 2,
-          "max_chars": 55
+          "max_chars": 48
         },
         {
           "id": 961,
@@ -3850,9 +3851,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "c8ae959fc70b",
-          "chars_per_line": 20,
+          "chars_per_line": 17,
           "max_lines": 1,
-          "max_chars": 20
+          "max_chars": 17
         },
         {
           "id": 962,
@@ -3876,9 +3877,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "75271a5c9a88",
-          "chars_per_line": 20,
+          "chars_per_line": 17,
           "max_lines": 1,
-          "max_chars": 20
+          "max_chars": 17
         }
       ],
       "items": {
@@ -3931,9 +3932,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "a64ec30ac479",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 979,
@@ -3982,9 +3983,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "38d7f8dc7803",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 985,
@@ -4005,9 +4006,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "356a192b7913",
-          "chars_per_line": 2,
+          "chars_per_line": 1,
           "max_lines": 1,
-          "max_chars": 2
+          "max_chars": 1
         },
         {
           "id": 986,
@@ -4028,9 +4029,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "1b6453892473",
-          "chars_per_line": 2,
+          "chars_per_line": 1,
           "max_lines": 1,
-          "max_chars": 2
+          "max_chars": 1
         },
         {
           "id": 987,
@@ -4051,9 +4052,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "77de68daecd8",
-          "chars_per_line": 2,
+          "chars_per_line": 1,
           "max_lines": 1,
-          "max_chars": 2
+          "max_chars": 1
         },
         {
           "id": 988,
@@ -4074,9 +4075,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "da4b9237bacc",
-          "chars_per_line": 2,
+          "chars_per_line": 1,
           "max_lines": 1,
-          "max_chars": 2
+          "max_chars": 1
         },
         {
           "id": 999,
@@ -4097,9 +4098,9 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "8b6e79581b73",
-          "chars_per_line": 20,
+          "chars_per_line": 17,
           "max_lines": 2,
-          "max_chars": 36
+          "max_chars": 30
         },
         {
           "id": 990,
@@ -4120,9 +4121,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "44a07a1c8cc7",
-          "chars_per_line": 12,
+          "chars_per_line": 11,
           "max_lines": 1,
-          "max_chars": 12
+          "max_chars": 11
         },
         {
           "id": 1001,
@@ -4143,9 +4144,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "b771f3eec43c",
-          "chars_per_line": 20,
+          "chars_per_line": 17,
           "max_lines": 2,
-          "max_chars": 36
+          "max_chars": 30
         },
         {
           "id": 993,
@@ -4166,9 +4167,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "44d476274f1e",
-          "chars_per_line": 12,
+          "chars_per_line": 11,
           "max_lines": 1,
-          "max_chars": 12
+          "max_chars": 11
         },
         {
           "id": 1005,
@@ -4189,9 +4190,9 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "9a65744b73f8",
-          "chars_per_line": 20,
+          "chars_per_line": 17,
           "max_lines": 2,
-          "max_chars": 36
+          "max_chars": 30
         },
         {
           "id": 991,
@@ -4212,9 +4213,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "a2f7fcb5afeb",
-          "chars_per_line": 12,
+          "chars_per_line": 11,
           "max_lines": 1,
-          "max_chars": 12
+          "max_chars": 11
         },
         {
           "id": 995,
@@ -4235,9 +4236,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "44a07a1c8cc7",
-          "chars_per_line": 12,
+          "chars_per_line": 11,
           "max_lines": 1,
-          "max_chars": 12
+          "max_chars": 11
         },
         {
           "id": 1003,
@@ -4258,9 +4259,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "52740fb3956f",
-          "chars_per_line": 20,
+          "chars_per_line": 17,
           "max_lines": 2,
-          "max_chars": 36
+          "max_chars": 31
         }
       ],
       "items": {
@@ -4323,9 +4324,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "ddc900c2c696",
-          "chars_per_line": 41,
+          "chars_per_line": 35,
           "max_lines": 1,
-          "max_chars": 41
+          "max_chars": 35
         },
         {
           "id": 1013,
@@ -4346,9 +4347,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "ddfe163345d3",
-          "chars_per_line": 4,
+          "chars_per_line": 3,
           "max_lines": 1,
-          "max_chars": 4
+          "max_chars": 3
         },
         {
           "id": 1014,
@@ -4369,9 +4370,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "bcac9d1d8eab",
-          "chars_per_line": 4,
+          "chars_per_line": 3,
           "max_lines": 1,
-          "max_chars": 4
+          "max_chars": 3
         },
         {
           "id": 1015,
@@ -4392,9 +4393,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "3ea6c91e241f",
-          "chars_per_line": 4,
+          "chars_per_line": 3,
           "max_lines": 1,
-          "max_chars": 4
+          "max_chars": 3
         },
         {
           "id": 1016,
@@ -4415,9 +4416,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "798f861ee74f",
-          "chars_per_line": 4,
+          "chars_per_line": 3,
           "max_lines": 1,
-          "max_chars": 4
+          "max_chars": 3
         },
         {
           "id": 1017,
@@ -4438,9 +4439,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "28a5c2818590",
-          "chars_per_line": 4,
+          "chars_per_line": 3,
           "max_lines": 1,
-          "max_chars": 4
+          "max_chars": 3
         },
         {
           "id": 1023,
@@ -4461,9 +4462,9 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "8a6ad7f26015",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
-          "max_chars": 46
+          "max_chars": 41
         },
         {
           "id": 1019,
@@ -4484,9 +4485,9 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "be101db089f6",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
-          "max_chars": 46
+          "max_chars": 41
         },
         {
           "id": 1024,
@@ -4507,9 +4508,9 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "e3e59c11c646",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
-          "max_chars": 46
+          "max_chars": 41
         },
         {
           "id": 1025,
@@ -4530,9 +4531,9 @@
           "sample_words": 7,
           "sample_paragraphs": 1,
           "sample_hash": "ed001e257baa",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
-          "max_chars": 46
+          "max_chars": 41
         },
         {
           "id": 1026,
@@ -4553,9 +4554,9 @@
           "sample_words": 8,
           "sample_paragraphs": 1,
           "sample_hash": "81dc3b1b82c7",
-          "chars_per_line": 26,
+          "chars_per_line": 23,
           "max_lines": 2,
-          "max_chars": 46
+          "max_chars": 43
         }
       ],
       "items": {
@@ -4622,9 +4623,9 @@
           "sample_words": 2,
           "sample_paragraphs": 1,
           "sample_hash": "3d83047dfccd",
-          "chars_per_line": 37,
+          "chars_per_line": 32,
           "max_lines": 1,
-          "max_chars": 37
+          "max_chars": 32
         },
         {
           "id": 1032,
@@ -4648,9 +4649,9 @@
           "sample_words": 45,
           "sample_paragraphs": 5,
           "sample_hash": "f1c65bcdcc3f",
-          "chars_per_line": 56,
+          "chars_per_line": 48,
           "max_lines": 9,
-          "max_chars": 453
+          "max_chars": 388
         }
       ],
       "items": null,
@@ -4661,8 +4662,8 @@
       "layout": "CUSTOM_3_1",
       "role": "closing",
       "action": "keep_last",
-      "reason": "slide Thanks/atribusi",
-      "reviewed": false,
+      "reason": "ikon media sosial contoh dibuang secara default; teks credits di layout tetap",
+      "reviewed": true,
       "title_slot": 1045,
       "slots": [
         {
@@ -4687,9 +4688,9 @@
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "48464d8816cb",
-          "chars_per_line": 14,
+          "chars_per_line": 12,
           "max_lines": 1,
-          "max_chars": 14
+          "max_chars": 12
         },
         {
           "id": 1046,
@@ -4713,9 +4714,9 @@
           "sample_words": 14,
           "sample_paragraphs": 4,
           "sample_hash": "10989e686c62",
-          "chars_per_line": 43,
+          "chars_per_line": 39,
           "max_lines": 4,
-          "max_chars": 116
+          "max_chars": 105
         },
         {
           "id": 1047,
@@ -4736,9 +4737,9 @@
           "sample_words": 6,
           "sample_paragraphs": 1,
           "sample_hash": "6cb46129b7d1",
-          "chars_per_line": 74,
+          "chars_per_line": 64,
           "max_lines": 1,
-          "max_chars": 74
+          "max_chars": 64
         },
         {
           "id": 1048,
@@ -4755,20 +4756,73 @@
         }
       ],
       "items": null,
-      "decor_count": 32
+      "decor_count": 32,
+      "remove_decor": [1049, 1054, 1061, 1067]
     },
     {
       "index": 27,
       "layout": "TITLE_AND_BODY",
-      "role": "resource",
-      "action": "drop",
-      "reason": "teks instruksi/resource template",
-      "reviewed": false,
+      "role": "text",
+      "action": "use",
+      "reason": "layout judul + isi polos; dipakai untuk teks panjang seperti daftar pustaka",
+      "reviewed": true,
       "title_slot": 1077,
-      "slots": [],
+      "slots": [
+        {
+          "id": 1077,
+          "top_id": 1077,
+          "path": [1077],
+          "box_in": [0.787, 0.487, 8.425, 0.626],
+          "placeholder": {
+            "idx": 0,
+            "type": "TITLE"
+          },
+          "kind": "text",
+          "role": "title",
+          "font_pt": 32.0,
+          "font": "Archivo Black",
+          "bold": false,
+          "caps": false,
+          "line_spacing": 1.0,
+          "align": "l",
+          "autofit": "none",
+          "sample_chars": 21,
+          "sample_words": 2,
+          "sample_paragraphs": 1,
+          "sample_hash": "3a33e28d6a70",
+          "chars_per_line": 35,
+          "max_lines": 1,
+          "max_chars": 35
+        },
+        {
+          "id": 1078,
+          "top_id": 1078,
+          "path": [1078],
+          "box_in": [0.787, 1.398, 5.252, 2.998],
+          "placeholder": {
+            "idx": 1,
+            "type": "BODY"
+          },
+          "kind": "text",
+          "role": "body",
+          "font_pt": 14.0,
+          "font": "Manrope",
+          "bold": false,
+          "caps": false,
+          "line_spacing": 1.15,
+          "align": "l",
+          "autofit": "none",
+          "sample_chars": 362,
+          "sample_words": 50,
+          "sample_paragraphs": 7,
+          "sample_hash": "da2d842b4df2",
+          "chars_per_line": 49,
+          "max_lines": 13,
+          "max_chars": 441
+        }
+      ],
       "items": null,
-      "decor_count": 0,
-      "slot_count": 2
+      "decor_count": 0
     },
     {
       "index": 28,
@@ -5019,5 +5073,5 @@
     }
   ],
   "sample_text_hashes": ["016db39ada2e", "0189424a5a60", "026106653b2d", "02ae03e8efd8", "047fa6613514", "053a51b9d0cd", "0610fb2c53fa", "07efdf5058a6", "09f5089cefc8", "0e9f07375f25", "0fbf8a1a528b", "10989e686c62", "122b5ecbddf2", "1b6453892473", "1cae42be2752", "1de9d55f6707", "1fc652611e55", "21093ebb7ae2", "21565cf7a2b7", "24d8e09d931d", "26aca7941a99", "28a5c2818590", "2d5edacea0e0", "2d7f694e0739", "31dc32f0b619", "32dd0fe60237", "33b52fd1ff5c", "356a192b7913", "36dc3e31538a", "3784268735d9", "38d1c16dbc0d", "38d7f8dc7803", "39215f6525a6", "3a33e28d6a70", "3b4aff9f9374", "3cd0f6484b7e", "3d18b2ea89fa", "3d64c6ed9deb", "3d83047dfccd", "3ea6c91e241f", "3f309739cd8f", "3f96fa5bf062", "3fda62ade89f", "42207f4c593a", "42a7cd4a302f", "43cc115d9a2e", "44a07a1c8cc7", "44d476274f1e", "4683a4e97b86", "476f3066d404", "47aa977f4a91", "48464d8816cb", "4a6c91ce03bb", "4d7fcc4f5087", "4d8f35e9ae90", "4ef49383f5c4", "4f944542e06c", "4fa12e3d291c", "52740fb3956f", "527efc1c0827", "534e992dd7be", "5366a7416787", "549c6ca8a52f", "57f864ae9ae9", "581d4f1626f5", "5aa2e7dbead0", "5b6583d6c1c2", "5e1164e36f85", "5fc594497be1", "625f139d6ccd", "643ef9052ee7", "66bbca742fb7", "671f30b5505e", "6a7be74d513e", "6cb0cc64d6a1", "6cb46129b7d1", "6d51ba1e738f", "6dcdc235f438", "719d59e2d6b2", "75271a5c9a88", "77de68daecd8", "78a8bfbedf58", "798f861ee74f", "79be276817eb", "7acffa83f3a7", "81dc3b1b82c7", "848b1bacee19", "8a6ad7f26015", "8b6e79581b73", "8fa8a3c2de61", "8fd77bbfc6c6", "91723d0cdaa0", "93f032a42de0", "94ea288573dc", "964d4a8b1f17", "9a65744b73f8", "9b5ec08ac5ae", "9be7f0608124", "9f58e398626b", "a09ad05faf72", "a2f7fcb5afeb", "a64ec30ac479", "a684248598a5", "a7450eaf1354", "a9adfb1f97e8", "ace7f0667b0b", "ad200e6671a9", "b05c038edc70", "b0ac120759ee", "b0cf44f3a464", "b397a3769a83", "b3ac38392ac8", "b3c8a9b5a8ca", "b46da6ec3703", "b771f3eec43c", "b77a111bfdc3", "b85dac7f6464", "b9a2558825f1", "bcac9d1d8eab", "be101db089f6", "c35d1a2897eb", "c5887d6115a2", "c7b5666a2d69", "c8721b651877", "c8ae959fc70b", "ce13e98958a5", "d244a6f2ee30", "d4f3d6cda8c2", "d69443fc61e8", "da2d842b4df2", "da39a3ee5e6b", "da4b9237bacc", "db5322c23b00", "ddc900c2c696", "ddfe163345d3", "de9b8956facf", "dfce99c29031", "e23c5f16b0cd", "e2e1a778fc07", "e3b0d1baf2a1", "e3e59c11c646", "e49693ef30f7", "e59abed35218", "e5dd59dcb37a", "e6f8fdc8fdde", "e7a9dcabe872", "e9f4fdc08148", "ea7ba4661af4", "ec2d9d97074c", "ed001e257baa", "eda694cb1121", "ee68aca6f02b", "ef15f48c9654", "f026c03aab8c", "f1c65bcdcc3f", "f3aa85ef7295", "f458ef050c0c", "f518a595b2f2", "f884d5645ec9", "fa2660bd8589", "ff61ddebb68a"],
-  "source_url_verified": false
+  "source_url_verified": true
 }

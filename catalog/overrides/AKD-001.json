@@ -1,7 +1,7 @@
 {
   "meta": {
-    "source_url": null,
-    "source_url_verified": false,
+    "source_url": "https://slidesgo.com/theme/business-administration-school-center",
+    "source_url_verified": true,
     "attribution": "keep_thanks_slide"
   },
   "slides": {
@@ -22,6 +22,10 @@
       "role": "dashboard",
       "items": null,
       "reason": "infografik campuran: paragraf pembuka, 4 baris tahun, 2 bar progres, 3 donat persen; pakai hanya bila isinya cocok"
+    },
+    "13": {
+      "number_format": "percent",
+      "reason": "bar dekoratif menyiratkan persentase; hanya untuk angka persen"
     },
     "19": {
       "role": "map",
@@ -47,6 +51,20 @@
       "min_items": 5,
       "max_items": 5,
       "reason": "5 langkah zig-zag; panah putus-putus antarlangkah dipakai bersama, item tidak boleh dibuang"
+    },
+    "26": {
+      "remove_decor": [
+        1049,
+        1054,
+        1061,
+        1067
+      ],
+      "reason": "ikon media sosial contoh dibuang secara default; teks credits di layout tetap"
+    },
+    "27": {
+      "role": "text",
+      "action": "use",
+      "reason": "layout judul + isi polos; dipakai untuk teks panjang seperti daftar pustaka"
     }
   }
 }

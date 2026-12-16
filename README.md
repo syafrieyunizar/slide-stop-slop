@@ -2,7 +2,15 @@
 
 Pembuat presentasi `.pptx` oleh agen AI yang isinya sesuai permintaan user, desainnya mengikuti template pilihan user, dan bebas "AI slop". Rancangan lengkap ada di [`DESIGN.md`](DESIGN.md).
 
-Status: pengembangan. Yang sudah ada: script inventaris template dan manifest `AKD-001`, `PRY-001`.
+Status: pengembangan. Yang sudah ada: script inventaris template, manifest `AKD-001` dan `PRY-001`, builder deck (`scripts/build_deck.py`), dan contoh referat astrositoma (`examples/referat-astrositoma/`).
+
+Membangun deck dari storyline:
+
+```bash
+python3 scripts/build_deck.py template.pptx catalog/manifests/AKD-001.json storyline.json -o deck.pptx
+```
+
+Builder mencetak sumber slide yang dipilih untuk tiap slide dan masalah muat teks. Laporan lengkap ditulis ke `deck.pptx.build.json`. Kode keluar 1 berarti masih ada teks atau tabel yang tidak muat, jadi isi storyline perlu dipendekkan.
 
 ## Katalog template
 

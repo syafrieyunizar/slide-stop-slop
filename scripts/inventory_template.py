@@ -55,9 +55,10 @@ DEFAULT_INSET_LR = 91440 / EMU_PER_IN  # 0.1"
 DEFAULT_INSET_TB = 45720 / EMU_PER_IN  # 0.05"
 
 # Lebar rata-rata karakter terhadap ukuran font, untuk huruf sans-serif.
-CHAR_W_REGULAR = 0.45
-CHAR_W_BOLD = 0.50
-CHAR_W_CAPS = 0.60
+# Dikalibrasi dari render: teks isi ~0.51 em, judul besar ~0.56 em per karakter.
+CHAR_W_REGULAR = 0.52
+CHAR_W_BOLD = 0.56
+CHAR_W_CAPS = 0.66
 
 SYSTEM_FONTS = {
     "arial", "arial black", "calibri", "calibri light", "cambria", "candara",
@@ -874,7 +875,7 @@ def apply_overrides(manifest: dict, overrides: dict) -> None:
         slide = by_index.get(int(idx))
         if slide is None:
             raise SystemExit(f"override: slide {idx} tidak ada di template")
-        for key in ("role", "action", "notes", "max_items", "min_items"):
+        for key in ("role", "action", "notes", "max_items", "min_items", "remove_decor", "number_format"):
             if key in ov:
                 slide[key] = ov[key]
         if "items" in ov:

@@ -1,0 +1,1028 @@
+{
+  "template": "AKD-001",
+  "slides": [
+    {
+      "n": 1,
+      "type": "cover",
+      "title": "Astrositoma pada Era Klasifikasi Molekuler",
+      "source": 1,
+      "source_role": "cover",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [
+        474
+      ],
+      "filled": {
+        "454": [
+          [
+            "Astrositoma pada Era Klasifikasi Molekuler",
+            false
+          ]
+        ],
+        "455": [
+          [
+            "Referat · WHO CNS5 2021",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 2,
+      "type": "toc",
+      "title": "Daftar Isi",
+      "source": 3,
+      "source_role": "toc",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "493": [
+          [
+            "Definisi dan beban penyakit",
+            false
+          ]
+        ],
+        "500": [
+          [
+            "Pendahuluan",
+            false
+          ]
+        ],
+        "496": [
+          [
+            "01",
+            false
+          ]
+        ],
+        "494": [
+          [
+            "Klasifikasi, patogenesis, diagnosis",
+            false
+          ]
+        ],
+        "501": [
+          [
+            "Tinjauan Pustaka",
+            false
+          ]
+        ],
+        "498": [
+          [
+            "02",
+            false
+          ]
+        ],
+        "495": [
+          [
+            "Bedah, radioterapi, kemoterapi",
+            false
+          ]
+        ],
+        "503": [
+          [
+            "Tatalaksana",
+            false
+          ]
+        ],
+        "499": [
+          [
+            "03",
+            false
+          ]
+        ],
+        "492": [
+          [
+            "Poin penting untuk praktik",
+            false
+          ]
+        ],
+        "502": [
+          [
+            "Kesimpulan",
+            false
+          ]
+        ],
+        "497": [
+          [
+            "04",
+            false
+          ]
+        ],
+        "491": [
+          [
+            "Daftar Isi",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 3,
+      "type": "section",
+      "title": "Pendahuluan",
+      "source": 6,
+      "source_role": "section",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [
+        539
+      ],
+      "filled": {
+        "536": [
+          [
+            "Pendahuluan",
+            false
+          ]
+        ],
+        "537": [
+          [
+            "Definisi dan beban penyakit",
+            false
+          ]
+        ],
+        "538": [
+          [
+            "01",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 4,
+      "type": "text",
+      "title": "Astrositoma: glioma astrositik",
+      "source": 4,
+      "source_role": "text_2col",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "510": [
+          [
+            "Astrositoma adalah glioma yang sel tumornya berdiferensiasi ke arah astrosit. Spektrumnya lebar, dari astrositoma pilositik yang berbatas tegas hingga glioblastoma yang infiltratif dan cepat kambuh.",
+            false
+          ]
+        ],
+        "509": [
+          [
+            "Sejak WHO CNS5, nama dan derajat tumor ditentukan oleh histologi bersama penanda molekuler seperti status IDH [1]. Dua tumor yang mirip di mikroskop bisa punya prognosis yang jauh berbeda.",
+            false
+          ]
+        ],
+        "508": [
+          [
+            "Astrositoma: glioma astrositik",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 5,
+      "type": "big_number",
+      "title": null,
+      "source": 14,
+      "source_role": "big_number",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [
+        796
+      ],
+      "filled": {
+        "786": [
+          [
+            "50,9%",
+            false
+          ]
+        ],
+        "787": [
+          [
+            "tumor SSP ganas primer: glioblastoma [3]",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 6,
+      "type": "section",
+      "title": "Tinjauan Pustaka",
+      "source": 6,
+      "source_role": "section",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [
+        539
+      ],
+      "filled": {
+        "536": [
+          [
+            "Tinjauan Pustaka",
+            false
+          ]
+        ],
+        "537": [
+          [
+            "Klasifikasi, patogenesis, dan diagnosis",
+            false
+          ]
+        ],
+        "538": [
+          [
+            "02",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 7,
+      "type": "table",
+      "title": "Penanda molekuler WHO CNS5",
+      "source": 22,
+      "source_role": "table",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "978": [
+          [
+            "Penanda molekuler WHO CNS5",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 8,
+      "type": "columns",
+      "title": "Tiga perubahan genetik kunci",
+      "source": 8,
+      "source_role": "columns_3",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "573": [
+          [
+            "Produksi 2-hidroksiglutarat memicu hipermetilasi DNA (G-CIMP)",
+            false
+          ]
+        ],
+        "576": [
+          [
+            "Mutasi IDH",
+            false
+          ]
+        ],
+        "574": [
+          [
+            "Khas astrositoma IDH-mutan, membedakannya dari oligodendroglioma",
+            false
+          ]
+        ],
+        "577": [
+          [
+            "ATRX & TP53",
+            false
+          ]
+        ],
+        "575": [
+          [
+            "Delesi homozigot menaikkan astrositoma IDH-mutan ke derajat 4 [1]",
+            false
+          ]
+        ],
+        "578": [
+          [
+            "CDKN2A/B",
+            false
+          ]
+        ],
+        "572": [
+          [
+            "Tiga perubahan genetik kunci",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 9,
+      "type": "process",
+      "title": "Diagnosis terintegrasi bertahap",
+      "source": 23,
+      "source_role": "process",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "999": [
+          [
+            "Anamnesis, defisit neurologis",
+            false
+          ]
+        ],
+        "985": [
+          [
+            "1",
+            false
+          ]
+        ],
+        "990": [
+          [
+            "Klinis",
+            false
+          ]
+        ],
+        "1005": [
+          [
+            "T1 kontras, T2/FLAIR, perfusi",
+            false
+          ]
+        ],
+        "988": [
+          [
+            "2",
+            false
+          ]
+        ],
+        "991": [
+          [
+            "MRI",
+            false
+          ]
+        ],
+        "1001": [
+          [
+            "Biopsi, IHC IDH1 R132H",
+            false
+          ]
+        ],
+        "987": [
+          [
+            "3",
+            false
+          ]
+        ],
+        "993": [
+          [
+            "Histologi",
+            false
+          ]
+        ],
+        "1003": [
+          [
+            "IDH, 1p/19q, CDKN2A/B, TERT",
+            false
+          ]
+        ],
+        "986": [
+          [
+            "4",
+            false
+          ]
+        ],
+        "995": [
+          [
+            "Molekuler",
+            false
+          ]
+        ],
+        "984": [
+          [
+            "Diagnosis terintegrasi bertahap",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 10,
+      "type": "columns",
+      "title": "Gejala mengikuti lokasi tumor",
+      "source": 10,
+      "source_role": "grid_2x3",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "653": [
+          [
+            "Gejala awal tersering",
+            false
+          ]
+        ],
+        "657": [
+          [
+            "Kejang",
+            false
+          ]
+        ],
+        "650": [
+          [
+            "Akibat tekanan intrakranial naik",
+            false
+          ]
+        ],
+        "658": [
+          [
+            "Nyeri kepala",
+            false
+          ]
+        ],
+        "651": [
+          [
+            "Hemiparesis kontralateral lesi",
+            false
+          ]
+        ],
+        "661": [
+          [
+            "Motorik",
+            false
+          ]
+        ],
+        "654": [
+          [
+            "Afasia pada hemisfer dominan",
+            false
+          ]
+        ],
+        "659": [
+          [
+            "Bahasa",
+            false
+          ]
+        ],
+        "655": [
+          [
+            "Perubahan perilaku dan memori",
+            false
+          ]
+        ],
+        "660": [
+          [
+            "Kognitif",
+            false
+          ]
+        ],
+        "656": [
+          [
+            "Defek lapang pandang, papiledema",
+            false
+          ]
+        ],
+        "662": [
+          [
+            "Visual",
+            false
+          ]
+        ],
+        "652": [
+          [
+            "Gejala mengikuti lokasi tumor",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 11,
+      "type": "columns",
+      "title": "MRI memberi petunjuk sebelum biopsi",
+      "source": 8,
+      "source_role": "columns_3",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "573": [
+          [
+            "Hiperintens T2/FLAIR, minim menyangat, tanda T2-FLAIR mismatch",
+            false
+          ]
+        ],
+        "576": [
+          [
+            "IDH-mutan",
+            false
+          ]
+        ],
+        "574": [
+          [
+            "Menyangat seperti cincin, nekrosis sentral, edema luas",
+            false
+          ]
+        ],
+        "577": [
+          [
+            "Glioblastoma",
+            false
+          ]
+        ],
+        "575": [
+          [
+            "Kista dengan nodul mural menyangat, sering di serebelum anak",
+            false
+          ]
+        ],
+        "578": [
+          [
+            "Pilositik",
+            false
+          ]
+        ],
+        "572": [
+          [
+            "MRI memberi petunjuk sebelum biopsi",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 12,
+      "type": "section",
+      "title": "Tatalaksana",
+      "source": 6,
+      "source_role": "section",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [
+        539
+      ],
+      "filled": {
+        "536": [
+          [
+            "Tatalaksana",
+            false
+          ]
+        ],
+        "537": [
+          [
+            "Bedah, radioterapi, dan terapi sistemik",
+            false
+          ]
+        ],
+        "538": [
+          [
+            "03",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 13,
+      "type": "process",
+      "title": "Lima langkah tatalaksana",
+      "source": 24,
+      "source_role": "process",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "1023": [
+          [
+            "Deksametason (edema), OAE (kejang)",
+            false
+          ]
+        ],
+        "1013": [
+          [
+            "01",
+            false
+          ]
+        ],
+        "1019": [
+          [
+            "Reseksi maksimal yang aman [2]",
+            false
+          ]
+        ],
+        "1014": [
+          [
+            "02",
+            false
+          ]
+        ],
+        "1024": [
+          [
+            "Radioterapi fokal sesuai derajat dan usia",
+            false
+          ]
+        ],
+        "1015": [
+          [
+            "03",
+            false
+          ]
+        ],
+        "1025": [
+          [
+            "Kemoterapi temozolomid atau PCV",
+            false
+          ]
+        ],
+        "1016": [
+          [
+            "04",
+            false
+          ]
+        ],
+        "1026": [
+          [
+            "Pantau MRI berkala, kriteria RANO 2.0 [9]",
+            false
+          ]
+        ],
+        "1017": [
+          [
+            "05",
+            false
+          ]
+        ],
+        "1012": [
+          [
+            "Lima langkah tatalaksana",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 14,
+      "type": "columns",
+      "title": "Terapi mengikuti tipe molekuler",
+      "source": 11,
+      "source_role": "columns_2",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "700": [
+          [
+            "Derajat 2: pantau ketat atau vorasidenib pascabedah [6]. Derajat 3: radioterapi lalu temozolomid adjuvan [7].",
+            false
+          ]
+        ],
+        "702": [
+          [
+            "IDH-mutan",
+            false
+          ]
+        ],
+        "699": [
+          [
+            "Radioterapi 60 Gy dengan temozolomid konkuren dan adjuvan [4]. TTFields menambah kesintasan [8].",
+            false
+          ]
+        ],
+        "701": [
+          [
+            "Glioblastoma",
+            false
+          ]
+        ],
+        "698": [
+          [
+            "Terapi mengikuti tipe molekuler",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 15,
+      "type": "table",
+      "title": "Tiga uji klinis pengubah standar",
+      "source": 22,
+      "source_role": "table",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "978": [
+          [
+            "Tiga uji klinis pengubah standar",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 16,
+      "type": "columns",
+      "title": "Enam faktor menentukan prognosis",
+      "source": 10,
+      "source_role": "grid_2x3",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "653": [
+          [
+            "IDH-mutan lebih baik daripada wildtype",
+            false
+          ]
+        ],
+        "657": [
+          [
+            "Status IDH",
+            false
+          ]
+        ],
+        "650": [
+          [
+            "Metilasi meramal respons TMZ [10]",
+            false
+          ]
+        ],
+        "658": [
+          [
+            "MGMT",
+            false
+          ]
+        ],
+        "651": [
+          [
+            "Delesi homozigot, prognosis buruk",
+            false
+          ]
+        ],
+        "661": [
+          [
+            "CDKN2A/B",
+            false
+          ]
+        ],
+        "654": [
+          [
+            "Usia lanjut memperpendek kesintasan",
+            false
+          ]
+        ],
+        "659": [
+          [
+            "Usia",
+            false
+          ]
+        ],
+        "655": [
+          [
+            "KPS tinggi memberi hasil lebih baik",
+            false
+          ]
+        ],
+        "660": [
+          [
+            "Fungsional",
+            false
+          ]
+        ],
+        "656": [
+          [
+            "Reseksi luas memperpanjang kesintasan",
+            false
+          ]
+        ],
+        "662": [
+          [
+            "Luas reseksi",
+            false
+          ]
+        ],
+        "652": [
+          [
+            "Enam faktor menentukan prognosis",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 17,
+      "type": "section",
+      "title": "Kesimpulan",
+      "source": 6,
+      "source_role": "section",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [
+        539
+      ],
+      "filled": {
+        "536": [
+          [
+            "Kesimpulan",
+            false
+          ]
+        ],
+        "537": [
+          [
+            "Poin penting untuk praktik klinis",
+            false
+          ]
+        ],
+        "538": [
+          [
+            "04",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 18,
+      "type": "text",
+      "title": "IDH menentukan diagnosis dan terapi",
+      "source": 27,
+      "source_role": "text",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "1077": [
+          [
+            "IDH menentukan diagnosis dan terapi",
+            false
+          ]
+        ],
+        "1078": [
+          [
+            "Diagnosis astrositoma wajib menyertakan status IDH dan penanda molekuler lain.",
+            true
+          ],
+          [
+            "MRI mengarahkan, tetapi diagnosis akhir tetap histologi plus molekuler.",
+            true
+          ],
+          [
+            "Reseksi maksimal yang aman adalah langkah awal semua tipe.",
+            true
+          ],
+          [
+            "Terapi lanjutan mengikuti tipe molekuler dan derajat, bukan histologi saja.",
+            true
+          ]
+        ]
+      },
+      "font_pt": null
+    },
+    {
+      "n": 19,
+      "type": "references",
+      "title": "Daftar Pustaka",
+      "source": 27,
+      "source_role": "text",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "1077": [
+          [
+            "Daftar Pustaka",
+            false
+          ]
+        ],
+        "1078": [
+          [
+            "1. Louis DN, Perry A, Wesseling P, Brat DJ, Cree IA, Figarella-Branger D, et al. The 2021 WHO Classification of Tumors of the Central Nervous System: a summary. Neuro Oncol. 2021;23(8):1231-51.",
+            false
+          ],
+          [
+            "2. Weller M, van den Bent M, Preusser M, Le Rhun E, Tonn JC, Minniti G, et al. EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood. Nat Rev Clin Oncol. 2021;18(3):170-86.",
+            false
+          ],
+          [
+            "3. Ostrom QT, Price M, Neff C, Cioffi G, Waite KA, Kruchko C, et al. CBTRUS statistical report: primary brain and other central nervous system tumors diagnosed in the United States in 2016-2020. Neuro Oncol. 2023;25(Suppl 4):iv1-99.",
+            false
+          ],
+          [
+            "4. Stupp R, Mason WP, van den Bent MJ, Weller M, Fisher B, Taphoorn MJ, et al. Radiotherapy plus concomitant and adjuvant temozolomide for glioblastoma. N Engl J Med. 2005;352(10):987-96.",
+            false
+          ]
+        ]
+      },
+      "font_pt": 10.5
+    },
+    {
+      "n": 20,
+      "type": "references",
+      "title": "Daftar Pustaka (lanjutan)",
+      "source": 25,
+      "source_role": "text",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "1031": [
+          [
+            "Daftar Pustaka (lanjutan)",
+            false
+          ]
+        ],
+        "1032": [
+          [
+            "5. Buckner JC, Shaw EG, Pugh SL, Chakravarti A, Gilbert MR, Barger GR, et al. Radiation plus procarbazine, CCNU, and vincristine in low-grade glioma. N Engl J Med. 2016;374(14):1344-55.",
+            false
+          ],
+          [
+            "6. Mellinghoff IK, van den Bent MJ, Blumenthal DT, Touat M, Peters KB, Clarke J, et al. Vorasidenib in IDH1- or IDH2-mutant low-grade glioma. N Engl J Med. 2023;389(7):589-601.",
+            false
+          ],
+          [
+            "7. van den Bent MJ, Tesileanu CMS, Wick W, Sanson M, Brandes AA, Clement PM, et al. Adjuvant and concurrent temozolomide for 1p/19q non-co-deleted anaplastic glioma (CATNON; EORTC study 26053-22054): second interim analysis of a randomised, open-label, phase 3 study. Lancet Oncol. 2021;22(6):813-23.",
+            false
+          ]
+        ]
+      },
+      "font_pt": 10.5
+    },
+    {
+      "n": 21,
+      "type": "references",
+      "title": "Daftar Pustaka (lanjutan)",
+      "source": 27,
+      "source_role": "text",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [],
+      "filled": {
+        "1077": [
+          [
+            "Daftar Pustaka (lanjutan)",
+            false
+          ]
+        ],
+        "1078": [
+          [
+            "8. Stupp R, Taillibert S, Kanner A, Read W, Steinberg D, Lhermitte B, et al. Effect of tumor-treating fields plus maintenance temozolomide vs maintenance temozolomide alone on survival in patients with glioblastoma: a randomized clinical trial. JAMA. 2017;318(23):2306-16.",
+            false
+          ],
+          [
+            "9. Wen PY, van den Bent M, Youssef G, Cloughesy TF, Ellingson BM, Weller M, et al. RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults. J Clin Oncol. 2023;41(33):5187-99.",
+            false
+          ],
+          [
+            "10. Hegi ME, Diserens AC, Gorlia T, Hamou MF, de Tribolet N, Weller M, et al. MGMT gene silencing and benefit from temozolomide in glioblastoma. N Engl J Med. 2005;352(10):997-1003.",
+            false
+          ],
+          [
+            "11. Collins VP, Jones DTW, Giannini C. Pilocytic astrocytoma: pathology, molecular mechanisms and markers. Acta Neuropathol. 2015;129(6):775-88.",
+            false
+          ]
+        ]
+      },
+      "font_pt": 10.5
+    },
+    {
+      "n": 22,
+      "type": "closing",
+      "title": "Terima kasih",
+      "source": 26,
+      "source_role": "closing",
+      "problems": [],
+      "images": [],
+      "empty_image_slots": [
+        1048
+      ],
+      "filled": {
+        "1045": [
+          [
+            "Terima kasih",
+            false
+          ]
+        ],
+        "1046": [
+          [
+            "Sesi diskusi dan tanya jawab",
+            false
+          ]
+        ]
+      },
+      "font_pt": null
+    }
+  ],
+  "warnings": []
+}

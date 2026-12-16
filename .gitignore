@@ -1,0 +1,13 @@
+# File template pihak ketiga tidak boleh masuk repo (lihat DESIGN.md bagian 15).
+*.pptx
+*.potx
+*.pdf
+!tests/fixtures/*.pptx
+# Tema orisinal dibuat repo ini sendiri (MIT), boleh di-commit.
+!themes/*.pptx
+
+__pycache__/
+*.pyc
+.pytest_cache/
+
+dist/

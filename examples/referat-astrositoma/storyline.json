@@ -1,0 +1,344 @@
+{
+  "template": "AKD-001",
+  "language": "id",
+  "archetype": "referat",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Astrositoma pada Era Klasifikasi Molekuler",
+      "subtitle": "Referat · WHO CNS5 2021",
+      "notes": "Referat ini membahas astrositoma dengan acuan klasifikasi tumor SSP WHO edisi ke-5 (2021), yang menggabungkan histologi dan penanda molekuler."
+    },
+    {
+      "type": "toc",
+      "title": "Daftar Isi",
+      "items": [
+        {
+          "heading": "Pendahuluan",
+          "body": "Definisi dan beban penyakit"
+        },
+        {
+          "heading": "Tinjauan Pustaka",
+          "body": "Klasifikasi, patogenesis, diagnosis"
+        },
+        {
+          "heading": "Tatalaksana",
+          "body": "Bedah, radioterapi, kemoterapi"
+        },
+        {
+          "heading": "Kesimpulan",
+          "body": "Poin penting untuk praktik"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "number": "01",
+      "title": "Pendahuluan",
+      "subtitle": "Definisi dan beban penyakit"
+    },
+    {
+      "type": "text",
+      "title": "Astrositoma: glioma astrositik",
+      "body": "Astrositoma adalah glioma yang sel tumornya berdiferensiasi ke arah astrosit. Spektrumnya lebar, dari astrositoma pilositik yang berbatas tegas hingga glioblastoma yang infiltratif dan cepat kambuh.\nSejak WHO CNS5, nama dan derajat tumor ditentukan oleh histologi bersama penanda molekuler seperti status IDH [1]. Dua tumor yang mirip di mikroskop bisa punya prognosis yang jauh berbeda.",
+      "notes": "Tekankan pergeseran dari diagnosis histologis murni ke diagnosis terintegrasi. Istilah 'glioblastoma IDH-mutan' tidak dipakai lagi; tumor ini kini disebut astrositoma IDH-mutan derajat 4."
+    },
+    {
+      "type": "big_number",
+      "number": "50,9%",
+      "body": "tumor SSP ganas primer: glioblastoma [3]",
+      "notes": "Data CBTRUS 2016–2020: glioblastoma adalah tumor SSP ganas primer tersering. Median usia saat diagnosis sekitar 65 tahun. Data registri Indonesia belum tersedia secara nasional."
+    },
+    {
+      "type": "section",
+      "number": "02",
+      "title": "Tinjauan Pustaka",
+      "subtitle": "Klasifikasi, patogenesis, dan diagnosis"
+    },
+    {
+      "type": "table",
+      "title": "Penanda molekuler WHO CNS5",
+      "table": {
+        "columns": [
+          "Tipe tumor",
+          "Derajat",
+          "Penanda kunci"
+        ],
+        "widths": [
+          0.38,
+          0.15,
+          0.47
+        ],
+        "rows": [
+          [
+            "Astrositoma pilositik",
+            "1",
+            "Fusi KIAA1549::BRAF [11]"
+          ],
+          [
+            "Xantoastrositoma pleomorfik",
+            "2–3",
+            "BRAF V600E, delesi CDKN2A/B"
+          ],
+          [
+            "Astrositoma, IDH-mutan",
+            "2–4",
+            "IDH mutan, ATRX hilang, tanpa kodelesi 1p/19q"
+          ],
+          [
+            "Glioblastoma, IDH-wildtype",
+            "4",
+            "Nekrosis/MVP, atau TERT, EGFR, +7/−10"
+          ],
+          [
+            "Glioma garis tengah difus",
+            "4",
+            "Perubahan H3 K27"
+          ]
+        ]
+      },
+      "notes": "Sumber utama: ringkasan WHO CNS5 [1]. Glioblastoma IDH-wildtype dapat didiagnosis tanpa nekrosis atau proliferasi mikrovaskular bila ada mutasi promoter TERT, amplifikasi EGFR, atau kombinasi +7/−10.",
+      "table_font_pt": 14
+    },
+    {
+      "type": "columns",
+      "title": "Tiga perubahan genetik kunci",
+      "items": [
+        {
+          "heading": "Mutasi IDH",
+          "body": "Produksi 2-hidroksiglutarat memicu hipermetilasi DNA (G-CIMP)"
+        },
+        {
+          "heading": "ATRX & TP53",
+          "body": "Khas astrositoma IDH-mutan, membedakannya dari oligodendroglioma"
+        },
+        {
+          "heading": "CDKN2A/B",
+          "body": "Delesi homozigot menaikkan astrositoma IDH-mutan ke derajat 4 [1]"
+        }
+      ],
+      "notes": "Oligodendroglioma juga IDH-mutan, tetapi memiliki kodelesi 1p/19q dan biasanya ATRX tetap terekspresi."
+    },
+    {
+      "type": "process",
+      "title": "Diagnosis terintegrasi bertahap",
+      "items": [
+        {
+          "number": "1",
+          "heading": "Klinis",
+          "body": "Anamnesis, defisit neurologis"
+        },
+        {
+          "number": "2",
+          "heading": "MRI",
+          "body": "T1 kontras, T2/FLAIR, perfusi"
+        },
+        {
+          "number": "3",
+          "heading": "Histologi",
+          "body": "Biopsi, IHC IDH1 R132H"
+        },
+        {
+          "number": "4",
+          "heading": "Molekuler",
+          "body": "IDH, 1p/19q, CDKN2A/B, TERT"
+        }
+      ],
+      "notes": "Pada pasien di bawah 55 tahun dengan IHC IDH1 R132H negatif, sekuensing IDH1/IDH2 tetap dianjurkan karena mutasi non-kanonik dapat terlewat [2]."
+    },
+    {
+      "type": "columns",
+      "title": "Gejala mengikuti lokasi tumor",
+      "items": [
+        {
+          "heading": "Kejang",
+          "body": "Gejala awal tersering"
+        },
+        {
+          "heading": "Nyeri kepala",
+          "body": "Akibat tekanan intrakranial naik"
+        },
+        {
+          "heading": "Motorik",
+          "body": "Hemiparesis kontralateral lesi"
+        },
+        {
+          "heading": "Bahasa",
+          "body": "Afasia pada hemisfer dominan"
+        },
+        {
+          "heading": "Kognitif",
+          "body": "Perubahan perilaku dan memori"
+        },
+        {
+          "heading": "Visual",
+          "body": "Defek lapang pandang, papiledema"
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "title": "MRI memberi petunjuk sebelum biopsi",
+      "items": [
+        {
+          "heading": "IDH-mutan",
+          "body": "Hiperintens T2/FLAIR, minim menyangat, tanda T2-FLAIR mismatch"
+        },
+        {
+          "heading": "Glioblastoma",
+          "body": "Menyangat seperti cincin, nekrosis sentral, edema luas"
+        },
+        {
+          "heading": "Pilositik",
+          "body": "Kista dengan nodul mural menyangat, sering di serebelum anak"
+        }
+      ],
+      "notes": "Tanda T2-FLAIR mismatch sangat spesifik untuk astrositoma IDH-mutan tanpa kodelesi 1p/19q, tetapi sensitivitasnya terbatas."
+    },
+    {
+      "type": "section",
+      "number": "03",
+      "title": "Tatalaksana",
+      "subtitle": "Bedah, radioterapi, dan terapi sistemik"
+    },
+    {
+      "type": "process",
+      "title": "Lima langkah tatalaksana",
+      "items": [
+        {
+          "number": "01",
+          "body": "Deksametason (edema), OAE (kejang)"
+        },
+        {
+          "number": "02",
+          "body": "Reseksi maksimal yang aman [2]"
+        },
+        {
+          "number": "03",
+          "body": "Radioterapi fokal sesuai derajat dan usia"
+        },
+        {
+          "number": "04",
+          "body": "Kemoterapi temozolomid atau PCV"
+        },
+        {
+          "number": "05",
+          "body": "Pantau MRI berkala, kriteria RANO 2.0 [9]"
+        }
+      ],
+      "notes": "OAE profilaksis tidak dianjurkan pada pasien yang belum pernah kejang. Kortikosteroid diturunkan bertahap setelah edema terkendali."
+    },
+    {
+      "type": "columns",
+      "title": "Terapi mengikuti tipe molekuler",
+      "items": [
+        {
+          "heading": "IDH-mutan",
+          "body": "Derajat 2: pantau ketat atau vorasidenib pascabedah [6]. Derajat 3: radioterapi lalu temozolomid adjuvan [7]."
+        },
+        {
+          "heading": "Glioblastoma",
+          "body": "Radioterapi 60 Gy dengan temozolomid konkuren dan adjuvan [4]. TTFields menambah kesintasan [8]."
+        }
+      ],
+      "notes": "Pada lansia atau status fungsional rendah, radioterapi hipofraksinasi dengan atau tanpa temozolomid menjadi pilihan; keputusan mempertimbangkan status metilasi MGMT."
+    },
+    {
+      "type": "table",
+      "title": "Tiga uji klinis pengubah standar",
+      "table": {
+        "columns": [
+          "Uji klinis",
+          "Populasi",
+          "Hasil utama"
+        ],
+        "widths": [
+          0.24,
+          0.3,
+          0.46
+        ],
+        "rows": [
+          [
+            "Stupp 2005 [4]",
+            "Glioblastoma baru",
+            "Median OS 14,6 vs 12,1 bulan (RT + TMZ vs RT)"
+          ],
+          [
+            "RTOG 9802 [5]",
+            "Glioma derajat rendah risiko tinggi",
+            "Median OS 13,3 vs 7,8 tahun (RT + PCV vs RT)"
+          ],
+          [
+            "INDIGO 2023 [6]",
+            "Glioma IDH-mutan derajat 2 pascabedah",
+            "Median PFS 27,7 vs 11,1 bulan (vorasidenib vs plasebo)"
+          ]
+        ]
+      },
+      "notes": "OS: kesintasan keseluruhan. PFS: kesintasan bebas progresi. RTOG 9802 mencakup astrositoma, oligodendroglioma, dan oligoastrositoma derajat rendah dengan usia ≥40 tahun atau reseksi subtotal."
+    },
+    {
+      "type": "columns",
+      "title": "Enam faktor menentukan prognosis",
+      "items": [
+        {
+          "heading": "Status IDH",
+          "body": "IDH-mutan lebih baik daripada wildtype"
+        },
+        {
+          "heading": "MGMT",
+          "body": "Metilasi meramal respons TMZ [10]"
+        },
+        {
+          "heading": "CDKN2A/B",
+          "body": "Delesi homozigot, prognosis buruk"
+        },
+        {
+          "heading": "Usia",
+          "body": "Usia lanjut memperpendek kesintasan"
+        },
+        {
+          "heading": "Fungsional",
+          "body": "KPS tinggi memberi hasil lebih baik"
+        },
+        {
+          "heading": "Luas reseksi",
+          "body": "Reseksi luas memperpanjang kesintasan"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "number": "04",
+      "title": "Kesimpulan",
+      "subtitle": "Poin penting untuk praktik klinis"
+    },
+    {
+      "type": "text",
+      "title": "IDH menentukan diagnosis dan terapi",
+      "body": "- Diagnosis astrositoma wajib menyertakan status IDH dan penanda molekuler lain.\n- MRI mengarahkan, tetapi diagnosis akhir tetap histologi plus molekuler.\n- Reseksi maksimal yang aman adalah langkah awal semua tipe.\n- Terapi lanjutan mengikuti tipe molekuler dan derajat, bukan histologi saja."
+    },
+    {
+      "type": "references",
+      "title": "Daftar Pustaka",
+      "items": [
+        "Louis DN, Perry A, Wesseling P, Brat DJ, Cree IA, Figarella-Branger D, et al. The 2021 WHO Classification of Tumors of the Central Nervous System: a summary. Neuro Oncol. 2021;23(8):1231-51.",
+        "Weller M, van den Bent M, Preusser M, Le Rhun E, Tonn JC, Minniti G, et al. EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood. Nat Rev Clin Oncol. 2021;18(3):170-86.",
+        "Ostrom QT, Price M, Neff C, Cioffi G, Waite KA, Kruchko C, et al. CBTRUS statistical report: primary brain and other central nervous system tumors diagnosed in the United States in 2016-2020. Neuro Oncol. 2023;25(Suppl 4):iv1-99.",
+        "Stupp R, Mason WP, van den Bent MJ, Weller M, Fisher B, Taphoorn MJ, et al. Radiotherapy plus concomitant and adjuvant temozolomide for glioblastoma. N Engl J Med. 2005;352(10):987-96.",
+        "Buckner JC, Shaw EG, Pugh SL, Chakravarti A, Gilbert MR, Barger GR, et al. Radiation plus procarbazine, CCNU, and vincristine in low-grade glioma. N Engl J Med. 2016;374(14):1344-55.",
+        "Mellinghoff IK, van den Bent MJ, Blumenthal DT, Touat M, Peters KB, Clarke J, et al. Vorasidenib in IDH1- or IDH2-mutant low-grade glioma. N Engl J Med. 2023;389(7):589-601.",
+        "van den Bent MJ, Tesileanu CMS, Wick W, Sanson M, Brandes AA, Clement PM, et al. Adjuvant and concurrent temozolomide for 1p/19q non-co-deleted anaplastic glioma (CATNON; EORTC study 26053-22054): second interim analysis of a randomised, open-label, phase 3 study. Lancet Oncol. 2021;22(6):813-23.",
+        "Stupp R, Taillibert S, Kanner A, Read W, Steinberg D, Lhermitte B, et al. Effect of tumor-treating fields plus maintenance temozolomide vs maintenance temozolomide alone on survival in patients with glioblastoma: a randomized clinical trial. JAMA. 2017;318(23):2306-16.",
+        "Wen PY, van den Bent M, Youssef G, Cloughesy TF, Ellingson BM, Weller M, et al. RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults. J Clin Oncol. 2023;41(33):5187-99.",
+        "Hegi ME, Diserens AC, Gorlia T, Hamou MF, de Tribolet N, Weller M, et al. MGMT gene silencing and benefit from temozolomide in glioblastoma. N Engl J Med. 2005;352(10):997-1003.",
+        "Collins VP, Jones DTW, Giannini C. Pilocytic astrocytoma: pathology, molecular mechanisms and markers. Acta Neuropathol. 2015;129(6):775-88."
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Terima kasih",
+      "contact": "Sesi diskusi dan tanya jawab"
+    }
+  ]
+}

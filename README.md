@@ -2,7 +2,7 @@
 
 Pembuat presentasi `.pptx` oleh agen AI yang isinya sesuai permintaan user, desainnya mengikuti template pilihan user, dan bebas "AI slop". Rancangan lengkap ada di [`DESIGN.md`](DESIGN.md).
 
-Status: pengembangan. Yang sudah ada baru script inventaris template dan manifest pertama.
+Status: pengembangan. Yang sudah ada: script inventaris template dan manifest `AKD-001`, `PRY-001`.
 
 ## Katalog template
 

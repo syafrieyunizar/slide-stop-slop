@@ -25,6 +25,19 @@
       "fonts": ["Archivo", "Manrope"],
       "fits": ["referat", "materi ajar", "seminar", "laporan kasus", "profil institusi"],
       "manifest": "manifests/AKD-001.json"
+    },
+    {
+      "code": "PRY-001",
+      "name": "Industrial Preliminary Project",
+      "category": "PRY",
+      "source": "Slidesgo",
+      "source_url": null,
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [10.0, 5.625],
+      "colors": ["#202A41", "#FFFFFF", "#516988", "#D3E1F1", "#90ABCE", "#6E86A5", "#F5F4F3"],
+      "fonts": ["Poppins"],
+      "fits": ["proposal proyek", "laporan progres", "laporan kinerja/KPI", "rencana anggaran", "pitch teknis"],
+      "manifest": "manifests/PRY-001.json"
     }
   ]
 }

@@ -370,10 +370,12 @@ def slot_role_for_text(text: str, sh, is_main_title: bool, style) -> str:
     n = norm_text(t)
     if t[:1] in "—–" and word_count(t) <= 6:
         return "author"
-    if is_main_title:
+    if is_main_title and not re.match(r"^[$€£]?\d[\d.,]*\s*(%|[A-Za-z]{0,8})?$", t):
         return "title"
     if matches_any(t, INSTRUCTION_PATTERNS):
         return "instruction"
+    if re.match(r"^[$€£]?\d[\d.,]*\s*(%|[A-Za-z/]{0,8})?$", t) and len(t) <= 16:
+        return "number"
     if re.fullmatch(r"[\d.,%$€£+\-–xX/ ]{1,14}", t) or re.fullmatch(r"\d?x{2,4}", n) or "2xxx" in n:
         return "number"
     if t[:1] in "\"“”'" and word_count(t) >= 6:
@@ -419,6 +421,11 @@ def collect_slots(slide, theme_fonts, slide_w, slide_h):
         if sh.has_text_frame and sh.text_frame.text.strip():
             text = sh.text_frame.text
             style = resolve_style(sh, theme_fonts)
+            letters = re.sub(r"[^A-Za-z]", "", text)
+            if len(letters) >= 3 and letters.isupper():
+                # teks contoh diketik kapital; isi baru juga harus kapital
+                style["caps"] = True
+                style["case"] = "upper"
             ins, autofit = body_props(sh)
             role = slot_role_for_text(text, sh, sh.shape_id == main_title_id, style)
             slots.append({
@@ -442,6 +449,8 @@ def collect_slots(slide, theme_fonts, slide_w, slide_h):
             area = box.w * box.h
             if is_chart_picture(sh) or (has_chart_hint and area > 4):
                 slots.append({**base, "kind": "chart_image", "role": "chart", "replace_with": "native_chart"})
+            elif not _is_photo(sh):
+                decor.append({"id": sh.shape_id, "top_id": top_id, "box_in": box.as_list(), "kind": "picture"})
             elif area >= 0.8 and box.w < slide_w * 0.98:
                 slots.append({**base, "kind": "image", "role": "image", "crop": _geom(sh)})
             elif area >= slide_w * slide_h * 0.6:
@@ -478,6 +487,26 @@ def collect_slots(slide, theme_fonts, slide_w, slide_h):
         decor.append({"id": sh.shape_id, "top_id": top_id, "box_in": box.as_list(),
                       "kind": str(st).split(" ")[0].lower() if st else "shape"})
     return slots, decor, main_title_id
+
+
+def _is_photo(sh) -> bool:
+    """Bedakan foto/ilustrasi dari pola dekoratif (titik, garis, ikon).
+    Pola dekoratif umumnya sebagian besar transparan atau hanya punya sedikit warna."""
+    try:
+        from io import BytesIO
+        from PIL import Image
+        img = Image.open(BytesIO(sh.image.blob))
+        img.thumbnail((96, 96))
+        if img.mode in ("RGBA", "LA", "P"):
+            rgba = img.convert("RGBA")
+            alpha = rgba.getchannel("A")
+            transparent = sum(1 for a in (alpha.get_flattened_data() if hasattr(alpha, "get_flattened_data") else alpha.getdata()) if a < 32) / (rgba.width * rgba.height)
+            if transparent > 0.5:
+                return False
+        colors = img.convert("RGB").getcolors(maxcolors=4096)
+        return colors is None or len(colors) > 48
+    except Exception:
+        return True
 
 
 def _has_blip(sh) -> bool:
@@ -530,7 +559,7 @@ def _cluster(values, tol):
     return [sum(c) / len(c) for c in centers]
 
 
-def detect_items(slots, decor, main_title_id):
+def detect_items(slots, decor, main_title_id, slide_w=None, slide_h=None):
     """Cari seri slot berukuran sama (>=2) lalu kelompokkan shape di sekitarnya
     menjadi item (kolom/kartu/langkah) yang bisa dibuang satu per satu."""
     cand = [s for s in slots if s["id"] != main_title_id and s["role"] not in ("instruction",)
@@ -582,25 +611,34 @@ def detect_items(slots, decor, main_title_id):
             continue
         if row_pitch and b.h > row_pitch * 1.3:
             continue
+        if o.get("kind") in ("picture", "group", "freeform", "auto_shape") and slide_w and (
+                b.x < 0.1 or b.y < 0.1 or b.x + b.w > slide_w - 0.1 or b.y + b.h > slide_h - 0.1):
+            continue  # bingkai/ornamen tepi slide bukan bagian item
         pool.append((o, b))
 
     # Tempel shape ke item terdekat (jarak tepi ke gabungan kotak item), bertahap,
     # supaya tumpukan ikon -> judul -> isi ikut satu item. Hanya bila jelas terdekat.
+    # Per putaran: semua shape yang jelas terdekat ditempel serentak, baru gabungan
+    # kotak diperbarui. Dengan begitu urutan proses tidak memengaruhi hasil.
     while pool:
-        best = None
+        picks = []
         for n, (o, b) in enumerate(pool):
             dists = sorted((_edge_dist(b, u), key) for key, u in unions.items())
             d1 = dists[0][0]
             d2 = dists[1][0] if len(dists) > 1 else float("inf")
             if d1 <= ITEM_ATTACH_IN and d2 >= d1 * 1.5 + 0.08:
-                if best is None or d1 < best[0]:
-                    best = (d1, n, dists[0][1])
-        if best is None:
+                picks.append((d1, n, dists[0][1]))
+        if not picks:
             break
-        _, n, key = best
-        o, b = pool.pop(n)
-        items[key]["members"].append(o["id"])
-        unions[key] = _union(unions[key], b)
+        # hanya lapisan terdekat yang ditempel pada putaran ini
+        layer = min(p_[0] for p_ in picks) + 0.05
+        picks = [(n, key) for d, n, key in picks if d <= layer]
+        for n, key in picks:
+            o, b = pool[n]
+            items[key]["members"].append(o["id"])
+            unions[key] = _union(unions[key], b)
+        taken = {n for n, _ in picks}
+        pool = [x for n, x in enumerate(pool) if n not in taken]
 
     # Propagasi pola: item terlengkap jadi acuan posisi relatif terhadap anchor;
     # shape tersisa yang ukurannya sama di posisi relatif yang sama ikut item lain.
@@ -665,7 +703,10 @@ def classify_slide(index, n_slides, slide, slots, decor, items, all_text):
         return "cover", "use", "slide pertama / layout TITLE"
     if "table of contents" in norm_text(all_text) or "agenda" in norm_text(all_text):
         return "toc", "use", "judul daftar isi"
+    has_chart = any(s["kind"] in ("chart_image", "chart") for s in slots)
     if any(s["kind"] == "table" for s in slots):
+        if has_chart:
+            return "chart_table", "use", "grafik + tabel"
         return "table", "use", "berisi tabel"
     if any(s["kind"] in ("chart_image", "chart") for s in slots):
         return "chart", "use", "berisi grafik"
@@ -683,6 +724,8 @@ def classify_slide(index, n_slides, slide, slots, decor, items, all_text):
         return "image_full", "use", "gambar penuh + keterangan"
     images = [s for s in slots if s["kind"] == "image"]
     numbers = [s for s in text_slots if s["role"] == "number"]
+    if len(images) >= 3 and not (items and len(images) == n_items):
+        return "gallery", "use", f"{len(images)} gambar"
     if items and n_items >= 2:
         anchor_roles = {s["id"]: s.get("role") for s in slots}
         if len(images) >= 2 and len(images) == n_items:
@@ -693,9 +736,13 @@ def classify_slide(index, n_slides, slide, slots, decor, items, all_text):
             return f"grid_{items['rows']}x{items['cols']}", "use", f"{n_items} item dalam grid"
         if len(numbers) >= n_items and any(anchor_roles.get(i["anchor"]) == "body" for i in items["items"]):
             return f"stats_{n_items}", "use", f"{n_items} angka + keterangan"
+        if len(numbers) >= n_items and anchor_roles.get(items["items"][0]["anchor"]) == "number":
+            return f"stats_{n_items}", "use", f"{n_items} angka + keterangan"
         roles_in_items = {anchor_roles.get(m) for i in items["items"] for m in i["members"]} - {None}
         if n_items == 2 and roles_in_items == {"body"}:
             return "text_2col", "use", "dua blok teks"
+        if items["layout"] == "column":
+            return f"rows_{n_items}", "use", f"{n_items} item bertumpuk"
         return f"columns_{n_items}", "use", f"{n_items} item berulang"
     if images and text_slots:
         return "image_text", "use", "gambar + teks"
@@ -748,7 +795,7 @@ def build_manifest(path: Path, meta: dict) -> dict:
         for s in slots:
             s["_text"] = shape_text.get(s["id"], "")
         all_text = "\n".join(shape_text.values())
-        items = detect_items(slots, decor, main_title_id)
+        items = detect_items(slots, decor, main_title_id, slide_w, slide_h)
         role, action, reason = classify_slide(i, len(prs.slides), slide, slots, decor, items, all_text)
         if after_closing and action != "drop":
             # template gratis menaruh semua resource sesudah slide Thanks
@@ -775,7 +822,7 @@ def build_manifest(path: Path, meta: dict) -> dict:
             "action": action,
             "reason": reason,
             "reviewed": False,
-            "title_slot": main_title_id,
+            "title_slot": next((x["id"] for x in slots if x["id"] == main_title_id and x["role"] == "title"), None),
             "slots": slots,
             "items": items,
             "decor_count": len(decor),

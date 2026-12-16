@@ -156,3 +156,58 @@ class GroupTransformTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RulesTest(unittest.TestCase):
+    """Aturan dari template kedua: teks kapital, angka sebagai judul, pola dekoratif."""
+
+    @classmethod
+    def setUpClass(cls):
+        from io import BytesIO
+        from PIL import Image
+
+        cls.tmp = tempfile.TemporaryDirectory()
+        path = Path(cls.tmp.name) / "rules.pptx"
+        prs = Presentation()
+        s1 = prs.slides.add_slide(prs.slide_layouts[0])
+        s1.shapes.title.text = "JUDUL KAPITAL"
+        s2 = prs.slides.add_slide(prs.slide_layouts[5])
+        s2.shapes.title.text = "200 UNITS"
+        _textbox(s2.shapes, 1, 3, 4, 0.5, "Break-even point")
+        # pola titik: PNG hampir seluruhnya transparan
+        dots = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+        for x in range(10, 200, 30):
+            for y in range(10, 200, 30):
+                dots.putpixel((x, y), (40, 40, 60, 255))
+        buf = BytesIO()
+        dots.save(buf, "PNG")
+        buf.seek(0)
+        s2.shapes.add_picture(buf, Inches(5), Inches(2), Inches(2), Inches(2))
+        # foto: banyak warna
+        photo = Image.effect_noise((200, 200), 90).convert("RGB")
+        buf = BytesIO()
+        photo.save(buf, "PNG")
+        buf.seek(0)
+        s2.shapes.add_picture(buf, Inches(7.2), Inches(2), Inches(2), Inches(2))
+        prs.save(str(path))
+        cls.m = inv.build_manifest(path, {"code": "TST-002", "name": "Rules"})
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_uppercase_sample_marks_case(self):
+        title = self.m["slides"][0]["slots"][0]
+        self.assertEqual(title.get("case"), "upper")
+        self.assertTrue(title["caps"])
+
+    def test_numeric_title_is_number(self):
+        s = self.m["slides"][1]
+        roles = {sl["role"] for sl in s["slots"] if sl["kind"] == "text"}
+        self.assertIn("number", roles)
+        self.assertNotIn("title", roles)
+        self.assertIsNone(s["title_slot"])
+
+    def test_decorative_pattern_is_not_image_slot(self):
+        images = [sl for sl in self.m["slides"][1]["slots"] if sl["kind"] == "image"]
+        self.assertEqual(len(images), 1, "hanya foto yang menjadi slot gambar")

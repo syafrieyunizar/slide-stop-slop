@@ -652,7 +652,7 @@
       "action": "use",
       "reason": "teks berupa kutipan",
       "reviewed": false,
-      "title_slot": 516,
+      "title_slot": null,
       "slots": [
         {
           "id": 515,
@@ -1416,17 +1416,18 @@
           "font_pt": 20.0,
           "font": "Archivo",
           "bold": true,
-          "caps": false,
+          "caps": true,
           "line_spacing": 1.0,
+          "case": "upper",
           "align": "ctr",
           "autofit": "none",
           "sample_chars": 4,
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 7,
+          "chars_per_line": 6,
           "max_lines": 1,
-          "max_chars": 7
+          "max_chars": 6
         },
         {
           "id": 611,
@@ -1439,17 +1440,18 @@
           "font_pt": 20.0,
           "font": "Archivo",
           "bold": true,
-          "caps": false,
+          "caps": true,
           "line_spacing": 1.0,
+          "case": "upper",
           "align": "ctr",
           "autofit": "none",
           "sample_chars": 4,
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 7,
+          "chars_per_line": 6,
           "max_lines": 1,
-          "max_chars": 7
+          "max_chars": 6
         },
         {
           "id": 612,
@@ -1462,17 +1464,18 @@
           "font_pt": 20.0,
           "font": "Archivo",
           "bold": true,
-          "caps": false,
+          "caps": true,
           "line_spacing": 1.0,
+          "case": "upper",
           "align": "ctr",
           "autofit": "none",
           "sample_chars": 4,
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 7,
+          "chars_per_line": 6,
           "max_lines": 1,
-          "max_chars": 7
+          "max_chars": 6
         },
         {
           "id": 613,
@@ -1485,17 +1488,18 @@
           "font_pt": 20.0,
           "font": "Archivo",
           "bold": true,
-          "caps": false,
+          "caps": true,
           "line_spacing": 1.0,
+          "case": "upper",
           "align": "ctr",
           "autofit": "none",
           "sample_chars": 4,
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "8fd77bbfc6c6",
-          "chars_per_line": 7,
+          "chars_per_line": 6,
           "max_lines": 1,
-          "max_chars": 7
+          "max_chars": 6
         },
         {
           "id": 614,
@@ -2936,7 +2940,7 @@
       "action": "use",
       "reason": "layout BIG_NUMBER",
       "reviewed": false,
-      "title_slot": 786,
+      "title_slot": null,
       "slots": [
         {
           "id": 786,
@@ -2948,7 +2952,7 @@
             "type": "TITLE"
           },
           "kind": "text",
-          "role": "title",
+          "role": "number",
           "font_pt": 50.0,
           "font": "Archivo Black",
           "bold": false,
@@ -3542,17 +3546,18 @@
           "font_pt": 20.0,
           "font": "Archivo",
           "bold": true,
-          "caps": false,
+          "caps": true,
           "line_spacing": 1.0,
+          "case": "upper",
           "align": "l",
           "autofit": "none",
           "sample_chars": 5,
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "43cc115d9a2e",
-          "chars_per_line": 13,
+          "chars_per_line": 11,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 11
         },
         {
           "id": 918,
@@ -3588,17 +3593,18 @@
           "font_pt": 20.0,
           "font": "Archivo",
           "bold": true,
-          "caps": false,
+          "caps": true,
           "line_spacing": 1.0,
+          "case": "upper",
           "align": "l",
           "autofit": "none",
           "sample_chars": 3,
           "sample_words": 1,
           "sample_paragraphs": 1,
           "sample_hash": "3cd0f6484b7e",
-          "chars_per_line": 13,
+          "chars_per_line": 11,
           "max_lines": 1,
-          "max_chars": 13
+          "max_chars": 11
         }
       ],
       "items": {
@@ -3614,7 +3620,7 @@
           },
           {
             "anchor": 912,
-            "members": [912, 913, 922, 923, 925]
+            "members": [912, 913, 922, 924, 923, 925]
           },
           {
             "anchor": 916,
@@ -4826,8 +4832,8 @@
       "title_slot": 1117,
       "slots": [],
       "items": null,
-      "decor_count": 0,
-      "slot_count": 12
+      "decor_count": 4,
+      "slot_count": 8
     },
     {
       "index": 33,
@@ -5003,13 +5009,13 @@
       "layout": "BLANK",
       "role": "resource",
       "action": "drop",
-      "reason": "sesudah slide penutup",
+      "reason": "slide tanpa slot",
       "reviewed": false,
       "title_slot": null,
       "slots": [],
       "items": null,
-      "decor_count": 0,
-      "slot_count": 1
+      "decor_count": 1,
+      "slot_count": 0
     }
   ],
   "sample_text_hashes": ["016db39ada2e", "0189424a5a60", "026106653b2d", "02ae03e8efd8", "047fa6613514", "053a51b9d0cd", "0610fb2c53fa", "07efdf5058a6", "09f5089cefc8", "0e9f07375f25", "0fbf8a1a528b", "10989e686c62", "122b5ecbddf2", "1b6453892473", "1cae42be2752", "1de9d55f6707", "1fc652611e55", "21093ebb7ae2", "21565cf7a2b7", "24d8e09d931d", "26aca7941a99", "28a5c2818590", "2d5edacea0e0", "2d7f694e0739", "31dc32f0b619", "32dd0fe60237", "33b52fd1ff5c", "356a192b7913", "36dc3e31538a", "3784268735d9", "38d1c16dbc0d", "38d7f8dc7803", "39215f6525a6", "3a33e28d6a70", "3b4aff9f9374", "3cd0f6484b7e", "3d18b2ea89fa", "3d64c6ed9deb", "3d83047dfccd", "3ea6c91e241f", "3f309739cd8f", "3f96fa5bf062", "3fda62ade89f", "42207f4c593a", "42a7cd4a302f", "43cc115d9a2e", "44a07a1c8cc7", "44d476274f1e", "4683a4e97b86", "476f3066d404", "47aa977f4a91", "48464d8816cb", "4a6c91ce03bb", "4d7fcc4f5087", "4d8f35e9ae90", "4ef49383f5c4", "4f944542e06c", "4fa12e3d291c", "52740fb3956f", "527efc1c0827", "534e992dd7be", "5366a7416787", "549c6ca8a52f", "57f864ae9ae9", "581d4f1626f5", "5aa2e7dbead0", "5b6583d6c1c2", "5e1164e36f85", "5fc594497be1", "625f139d6ccd", "643ef9052ee7", "66bbca742fb7", "671f30b5505e", "6a7be74d513e", "6cb0cc64d6a1", "6cb46129b7d1", "6d51ba1e738f", "6dcdc235f438", "719d59e2d6b2", "75271a5c9a88", "77de68daecd8", "78a8bfbedf58", "798f861ee74f", "79be276817eb", "7acffa83f3a7", "81dc3b1b82c7", "848b1bacee19", "8a6ad7f26015", "8b6e79581b73", "8fa8a3c2de61", "8fd77bbfc6c6", "91723d0cdaa0", "93f032a42de0", "94ea288573dc", "964d4a8b1f17", "9a65744b73f8", "9b5ec08ac5ae", "9be7f0608124", "9f58e398626b", "a09ad05faf72", "a2f7fcb5afeb", "a64ec30ac479", "a684248598a5", "a7450eaf1354", "a9adfb1f97e8", "ace7f0667b0b", "ad200e6671a9", "b05c038edc70", "b0ac120759ee", "b0cf44f3a464", "b397a3769a83", "b3ac38392ac8", "b3c8a9b5a8ca", "b46da6ec3703", "b771f3eec43c", "b77a111bfdc3", "b85dac7f6464", "b9a2558825f1", "bcac9d1d8eab", "be101db089f6", "c35d1a2897eb", "c5887d6115a2", "c7b5666a2d69", "c8721b651877", "c8ae959fc70b", "ce13e98958a5", "d244a6f2ee30", "d4f3d6cda8c2", "d69443fc61e8", "da2d842b4df2", "da39a3ee5e6b", "da4b9237bacc", "db5322c23b00", "ddc900c2c696", "ddfe163345d3", "de9b8956facf", "dfce99c29031", "e23c5f16b0cd", "e2e1a778fc07", "e3b0d1baf2a1", "e3e59c11c646", "e49693ef30f7", "e59abed35218", "e5dd59dcb37a", "e6f8fdc8fdde", "e7a9dcabe872", "e9f4fdc08148", "ea7ba4661af4", "ec2d9d97074c", "ed001e257baa", "eda694cb1121", "ee68aca6f02b", "ef15f48c9654", "f026c03aab8c", "f1c65bcdcc3f", "f3aa85ef7295", "f458ef050c0c", "f518a595b2f2", "f884d5645ec9", "fa2660bd8589", "ff61ddebb68a"],

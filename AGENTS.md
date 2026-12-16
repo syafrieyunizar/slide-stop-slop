@@ -14,7 +14,7 @@ Butuh eksekusi Python. Ambil repo bila belum ada:
 git clone --depth 1 https://github.com/syafrieyunizar/slide-stop-slop.git
 ```
 
-Kalau github.com tidak bisa diakses, minta user mengunggah `slidestopslop.zip` dari halaman Releases repo ini, lalu ekstrak.
+Kalau github.com tidak bisa diakses, minta user mengunduh `slidestopslop.zip` lewat tautan langsung https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip lalu mengunggahnya ke chat. Ekstrak dan jalankan perintah dari folder `slidestopslop/`. Ingatkan user agar tidak mengunduh *Source code (zip)* di halaman Releases.
 
 ```bash
 pip install python-pptx lxml Pillow
@@ -111,7 +111,13 @@ Revisi dilakukan per slide, misalnya "slide 7 jadi timeline" atau "gabung 12–1
 
 ## 4. Mode cadangan (agen tanpa eksekusi kode)
 
-Keluarkan:
+Kalau user hanya memberi tautan repo dan kamu tidak bisa menjalankan Python atau mengambil repo, katakan terus terang. Lalu arahkan user memasang skill di agen yang bisa menjalankan kode:
+
+1. Unduh https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip (bukan *Source code (zip)*).
+2. Claude: Settings → Capabilities → Skills → Upload skill. Gemini: Menu → Sesuaikan → Keahlian → Buat → Upload. ChatGPT: lampirkan ZIP di chat, atau simpan di file Project.
+3. Ketik `/slidestopslop` beserta permintaan.
+
+Kalau user tetap ingin melanjutkan di sini, keluarkan:
 
 1. storyline lengkap per slide dalam format `references/storyline-format.md`;
 2. perintah di bagian 2.3 yang siap dijalankan user di komputernya, dengan langkah instalasi Python dan paket.

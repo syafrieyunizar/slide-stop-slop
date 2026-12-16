@@ -67,9 +67,8 @@ User mengetik `/slidestopslop` dan menyertakan permintaan. Lampiran bisa ada, bi
 2. Agen mengklasifikasikan setiap lampiran (Bagian 5). Kalau ragu, agen bertanya mana yang template desain dan mana yang contoh format slide.
 3. Kalau belum ada template desain, agen menyarankan dengan urutan ini:
    1. Unggah template `.pptx` milik sendiri ke chat.
-   2. Unduh template gratis dari Slidesgo, lalu unggah ke chat. Agen menyebut 2–3 kode template katalog yang cocok beserta tautan galerinya.
-   3. Untuk template lain, hubungi pembuat repo di https://instagram.com/syafrieyunizar.
-   4. Kalau user ingin langsung jalan tanpa template, agen memakai tema orisinal (Bagian 9).
+   2. Unduh template gratis dari Slidesgo, lalu unggah ke chat. Agen menyebut 2–3 kode template katalog yang cocok beserta tautan galerinya, dan dalam saran yang sama menyebut bahwa template lain bisa diminta ke pembuat repo di https://instagram.com/syafrieyunizar.
+   3. Kalau user ingin langsung jalan tanpa template, agen memakai tema orisinal (Bagian 9).
 4. Agen mengajukan pertanyaan kalibrasi singkat. Semua punya nilai default:
    - bahasa (default Bahasa Indonesia);
    - forum dan audiens;
@@ -172,7 +171,9 @@ Paket ikon template dipakai sebagai pustaka aset (ikon digandakan dari slide iko
 
 **Atribusi.** Slide Thanks dari template dipertahankan sebagai slide terakhir. Tidak ada watermark di slide lain.
 
-**Pembuatan manifest katalog.** Pemilik repo mengunggah `.pptx` ke sesi pengembangan. Script membuat draf manifest, lalu dicek dengan render. Yang di-commit hanya manifest. File `.pptx` diabaikan lewat `.gitignore`.
+**Pembuatan manifest katalog.** Pemilik repo mengunggah `.pptx` ke sesi pengembangan. Script membuat draf manifest, lalu dicek dengan render. Koreksi manual disimpan di `catalog/overrides/<KODE>.json` dan diterapkan setiap kali manifest dibuat ulang. Yang di-commit hanya manifest dan override. File `.pptx` diabaikan lewat `.gitignore`.
+
+**Item yang dikunci.** Bila item berbagi konektor atau garis dengan item lain (bagan, peta, proses zig-zag), override menetapkan `min_items` = `max_items`. Mesin pemetaan hanya memakai slide itu untuk isi dengan jumlah item yang sama persis.
 
 ## 8. Katalog dan galeri
 
@@ -290,7 +291,8 @@ slide-stop-slop/
 │   └── citation-vancouver.md
 ├── catalog/
 │   ├── catalog.json          # daftar kode template
-│   └── manifests/<KODE>.json
+│   ├── manifests/<KODE>.json # hasil inventaris + override
+│   └── overrides/<KODE>.json # koreksi manual inventaris
 ├── themes/                   # tema orisinal (ORI-*), dibangun kode
 ├── scripts/
 │   ├── inventory_template.py # .pptx -> draf manifest

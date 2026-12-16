@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "source_url": null,
+    "source_url_verified": false,
+    "attribution": "keep_thanks_slide"
+  },
+  "slides": {
+    "7": {
+      "role": "hierarchy",
+      "items": null,
+      "min_items": 4,
+      "max_items": 4,
+      "reason": "bagan 1 induk + 4 cabang; garis penghubung menyatu, item tidak boleh dibuang; isi cabang diurutkan kiri ke kanan",
+      "slots": {
+        "548": {
+          "role": "heading",
+          "note": "induk bagan"
+        }
+      }
+    },
+    "9": {
+      "role": "dashboard",
+      "items": null,
+      "reason": "infografik campuran: paragraf pembuka, 4 baris tahun, 2 bar progres, 3 donat persen; pakai hanya bila isinya cocok"
+    },
+    "19": {
+      "role": "map",
+      "reason": "peta dunia dengan 4 label wilayah; garis penunjuk berbeda tiap wilayah, item tidak boleh dibuang",
+      "min_items": 4,
+      "max_items": 4
+    },
+    "20": {
+      "role": "mockup",
+      "reason": "mockup monitor + tablet; gambar dimasukkan ke layar perangkat",
+      "slots": {
+        "940": {
+          "role": "body"
+        }
+      }
+    },
+    "23": {
+      "min_items": 4,
+      "max_items": 4,
+      "reason": "4 kolom zig-zag dengan garis pemisah vertikal bersama; item tidak boleh dibuang"
+    },
+    "24": {
+      "min_items": 5,
+      "max_items": 5,
+      "reason": "5 langkah zig-zag; panah putus-putus antarlangkah dipakai bersama, item tidak boleh dibuang"
+    }
+  }
+}

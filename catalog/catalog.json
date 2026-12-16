@@ -1,0 +1,30 @@
+{
+  "schema": "slidestopslop.catalog/1",
+  "categories": {
+    "MED": "Medis",
+    "AKD": "Akademik dan pendidikan",
+    "BIS": "Bisnis dan pitch",
+    "PRY": "Proyek dan industri",
+    "TEK": "Teknologi",
+    "SOS": "Sosialisasi dan publik",
+    "KRE": "Kreatif",
+    "MIN": "Minimalis",
+    "ORI": "Tema orisinal buatan kode"
+  },
+  "contact_for_more_templates": "https://instagram.com/syafrieyunizar",
+  "templates": [
+    {
+      "code": "AKD-001",
+      "name": "Business Administration School Center",
+      "category": "AKD",
+      "source": "Slidesgo",
+      "source_url": null,
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [10.0, 5.625],
+      "colors": ["#092241", "#F8F8F8", "#B7B7B7", "#6194E6"],
+      "fonts": ["Archivo", "Manrope"],
+      "fits": ["referat", "materi ajar", "seminar", "laporan kasus", "profil institusi"],
+      "manifest": "manifests/AKD-001.json"
+    }
+  ]
+}

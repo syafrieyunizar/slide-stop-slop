@@ -1,0 +1,9 @@
+# File template pihak ketiga tidak boleh masuk repo (lihat DESIGN.md bagian 15).
+*.pptx
+*.potx
+*.pdf
+!tests/fixtures/*.pptx
+
+__pycache__/
+*.pyc
+.pytest_cache/

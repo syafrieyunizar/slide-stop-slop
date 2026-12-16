@@ -112,9 +112,9 @@ Jawab **"lanjut otomatis"** kalau ingin langsung jadi dengan pengaturan bawaan.
 
 ## Contoh hasil
 
-Referat astrositoma (21 slide) pada tema `ORI-AKD-01`, dibangun dari `examples/referat-astrositoma/storyline.json`:
+Referat astrositoma (22 slide) dengan template `AKD-001` ([Business Administration School Center](https://slidesgo.com/theme/business-administration-school-center) oleh Slidesgo), dibangun dari `examples/referat-astrositoma/storyline.json`. Slide kredit Slidesgo tetap di akhir.
 
-![Contoh slide referat astrositoma](docs/assets/contoh-referat.jpg)
+![Contoh slide referat astrositoma dengan template AKD-001](.github/assets/contoh-referat-akd-001.jpg)
 
 ## Fitur
 

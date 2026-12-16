@@ -10,7 +10,7 @@ Membangun deck dari storyline:
 python3 scripts/build_deck.py template.pptx catalog/manifests/AKD-001.json storyline.json -o deck.pptx
 ```
 
-Builder mencetak sumber slide yang dipilih untuk tiap slide dan masalah muat teks. Laporan lengkap ditulis ke `deck.pptx.build.json`. Kode keluar 1 berarti masih ada teks atau tabel yang tidak muat, jadi isi storyline perlu dipendekkan.
+Builder mencetak sumber slide yang dipilih untuk tiap slide dan masalah muat teks. Laporan lengkap ditulis ke `deck.build.json`. Kode keluar 1 berarti masih ada teks atau tabel yang tidak muat, jadi isi storyline perlu dipendekkan.
 
 ## Katalog template
 

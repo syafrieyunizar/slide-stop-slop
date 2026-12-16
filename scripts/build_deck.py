@@ -731,7 +731,7 @@ def build(template: Path, manifest: dict, story: dict, out: Path, base_dir: Path
     slides_spec = expand_references(story["slides"], manifest)
     closing_src = next((s for s in manifest["slides"] if s["action"] == "keep_last"), None)
     if closing_src and not any(s["type"] == "closing" for s in slides_spec):
-        slides_spec.append({"type": "closing"})
+        slides_spec.append({"type": "closing", "title": story.get("closing_title", "Terima kasih")})
     # penutup selalu paling akhir
     slides_spec = [s for s in slides_spec if s["type"] != "closing"] + \
                   [s for s in slides_spec if s["type"] == "closing"]
@@ -763,6 +763,7 @@ def build(template: Path, manifest: dict, story: dict, out: Path, base_dir: Path
         })
     for s in originals:
         delete_slide(prs, s)
+    out.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(out))
     for k, s in enumerate(report["slides"]):
         s["filled"] = {sid: [[t, b] for t, b in paras] for sid, paras in s["filled"].items()}

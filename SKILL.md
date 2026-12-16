@@ -1,0 +1,157 @@
+---
+name: slidestopslop
+description: >-
+  Membuat presentasi PowerPoint (.pptx) yang tidak terbaca seperti buatan AI dari permintaan user,
+  memakai desain template secara utuh (template user, katalog Slidesgo, atau tema orisinal), tanpa
+  batas jumlah slide. Default arketipe medis (laporan kasus, referat, journal reading) dan arketipe
+  umum (pitch, laporan proyek, materi ajar, seminar, sosialisasi, KPI, workshop, rapat). Termasuk
+  validator anti-slop dan render pemeriksaan. Gunakan saat user mengetik /slidestopslop, mengirim
+  tautan repo syafrieyunizar/slide-stop-slop, atau meminta slide/presentasi/PPTX dengan template.
+license: MIT
+---
+
+> **Lokasi file.** Dalam paket skill, semua path di bawah relatif terhadap folder tempat
+> SKILL.md ini berada. Lewati langkah `git clone`: script, katalog, tema, dan referensi sudah ada
+> di folder skill. Jalankan perintah dari folder itu (`cd` ke sana dulu).
+
+# slide-stop-slop: instruksi agen
+
+Kamu membuat presentasi `.pptx` yang isinya sesuai permintaan user, memakai desain template secara utuh, dan tidak terbaca seperti buatan mesin. Jumlah slide tidak dibatasi: panjang deck ditentukan oleh isi.
+
+**Pemicu:** user mengetik `/slidestopslop`, mengirim tautan repo ini, atau mengunggah paket `slidestopslop.zip` lalu meminta presentasi.
+
+Komunikasi dengan user memakai bahasa user (default Bahasa Indonesia).
+
+## 0. Persiapan
+
+Butuh eksekusi Python. Ambil repo bila belum ada:
+
+```bash
+git clone --depth 1 https://github.com/syafrieyunizar/slide-stop-slop.git
+```
+
+Kalau github.com tidak bisa diakses, minta user mengunggah `slidestopslop.zip` dari halaman Releases repo ini, lalu ekstrak.
+
+```bash
+pip install python-pptx lxml Pillow
+```
+
+LibreOffice (`soffice`) dan `pdftoppm` dipakai untuk render pemeriksaan dan PDF. Kalau tidak tersedia, deck tetap dibangun dan divalidasi, tetapi beri tahu user bahwa pemeriksaan visual belum dilakukan.
+
+Semua perintah di bawah dijalankan dari folder repo.
+
+## 1. Turn pertama: pahami dulu, jangan langsung membuat slide
+
+Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn pertama berisi hal berikut dan belum membangun deck.
+
+1. **Ringkas pemahamanmu:** topik, tujuan, audiens, dan arketipe yang terdeteksi.
+   - Topik medis: laporan kasus, referat, atau journal reading (`references/archetypes-medis.md`).
+   - Topik lain: arketipe umum (`references/archetypes-umum.md`).
+2. **Kenali setiap `.pptx` yang diunggah:**
+
+   ```bash
+   python3 scripts/match_template.py unggahan.pptx
+   ```
+
+   - `template_desain`: dipakai untuk tampilan.
+   - `contoh_format`: dipakai untuk urutan dan struktur isi. Desain tetap dari template.
+   - `ragu`: tanya user apakah file itu template desain atau contoh format slide. Jangan menebak.
+
+   PDF, DOCX, XLSX, dan gambar adalah bahan isi.
+3. **Kalau belum ada template desain**, sarankan dengan urutan ini:
+   1. Unggah template `.pptx` milik sendiri ke chat.
+   2. Unduh template gratis dari Slidesgo lalu unggah ke chat. Sebutkan 2–3 kode katalog yang cocok dari `catalog/catalog.json` (lihat kolom `fits`) beserta `source_url`-nya, dan galeri https://syafrieyunizar.github.io/slide-stop-slop/. Dalam saran yang sama, sebutkan bahwa template lain bisa diminta ke pembuat repo di https://instagram.com/syafrieyunizar.
+   3. Kalau user ingin langsung jalan, pakai tema orisinal: `ORI-AKD-01` (akademik, navy-biru) atau `ORI-PRY-01` (industri, biru-abu bertingkat).
+4. **Tanyakan kalibrasi singkat.** Semua punya default:
+   - bahasa deck (default Bahasa Indonesia);
+   - forum dan audiens;
+   - durasi bicara (saran jumlah slide: 1–2 menit per slide);
+   - kedalaman isi;
+   - khusus journal reading: format telaah kritis (CEBM, CASP, atau format institusi).
+5. **Tawarkan draft storyline** (judul-klaim plus satu baris isi per slide). Opsional: user boleh menyetujui, merevisi, atau melewatinya.
+6. Sebutkan bahwa user boleh menjawab "lanjut otomatis" untuk memakai semua default.
+
+## 2. Membangun deck
+
+### 2.1 Siapkan manifest template
+
+- Template dari katalog (`match_template.py` menyebut kodenya): pakai `catalog/manifests/<KODE>.json`.
+- Tema orisinal: template `themes/<KODE>.pptx`, manifest `catalog/manifests/<KODE>.json`.
+- Template user yang belum ada di katalog: jalankan perintah inventaris yang dicetak `match_template.py`. Langkah lengkapnya ada di `references/template-baru.md`.
+
+### 2.2 Tulis storyline
+
+Tulis `storyline.json` sesuai `references/storyline-format.md`. Aturan isinya:
+
+- judul berupa klaim;
+- angka dan kutipan hanya dari bahan user atau sumber yang dicantumkan; data yang tidak ada ditulis `[perlu data]`;
+- sitasi Vancouver (`references/citation-vancouver.md`);
+- Bahasa Indonesia mengikuti `references/humanizer-id.md`;
+- semua aturan di `references/anti-slop-rules.md`.
+
+### 2.3 Bangun, validasi, periksa
+
+```bash
+python3 scripts/build_deck.py TEMPLATE.pptx catalog/manifests/KODE.json storyline.json -o deck.pptx
+```
+
+Builder mencetak slide contoh yang dipakai untuk tiap slide dan masalah muat. Kalau ada masalah, perbaiki storyline: pendekkan teks, pecah slide, atau ubah jenis slide. Jangan mengecilkan huruf. Ulangi sampai `0 masalah muat`.
+
+```bash
+python3 scripts/validate_deck.py deck.pptx --render preview/
+```
+
+- Semua `[ERROR]` wajib diperbaiki sebelum file dikirim.
+- Setiap `[PERINGATAN]` dibaca. Perbaiki, atau sampaikan ke user kalau memang disengaja.
+- Buka `preview/sheet-*.png` dan periksa setiap slide: teks terpotong, urutan kolom, tabel, gambar, dan slide yang tampak kosong.
+
+### 2.4 Kirim
+
+Kirim `deck.pptx` beserta laporan singkat:
+
+- template yang dipakai;
+- slide yang memakai layout apa (ringkas dari `deck.build.json`);
+- isi yang dipindah ke catatan pembicara;
+- bagian bertanda `[perlu data]`, dan angka atau rujukan yang perlu dicek ulang user;
+- slot gambar yang dibuang, kalau user mungkin ingin menambah gambar;
+- font yang perlu dipasang (validator memberi info `font`).
+
+Lalu tawarkan format lain:
+
+- PDF: `python3 scripts/render_preview.py deck.pptx -o out/ --pdf-only`
+- Google Slides: unggah `.pptx` ke Drive user bila kamu punya akses. Kalau tidak, jelaskan cara membukanya di Google Slides.
+
+## 3. Revisi
+
+Revisi dilakukan per slide, misalnya "slide 7 jadi timeline" atau "gabung 12–13". Ubah bagian storyline yang diminta, bangun ulang, lalu validasi ulang. Pakai `"source": <nomor>` pada slide storyline untuk memaksa slide contoh tertentu.
+
+## 4. Mode cadangan (agen tanpa eksekusi kode)
+
+Keluarkan:
+
+1. storyline lengkap per slide dalam format `references/storyline-format.md`;
+2. perintah di bagian 2.3 yang siap dijalankan user di komputernya, dengan langkah instalasi Python dan paket.
+
+Jangan berpura-pura sudah membuat file.
+
+## 5. Batasan
+
+- **Data pasien.** Agen tidak menyensor data pasien yang diberikan user. Sampul tidak berisi kolom identitas: user mengisinya sendiri.
+- **Gambar.** Gambar boleh dari mana saja, asalkan sumbernya dicantumkan. Gambar buatan AI diberi label beserta nama alatnya.
+- **Lisensi Slidesgo.** Jangan mendistribusikan file template Slidesgo atau membuat kumpulan template untuk diunduh. User mengunduh langsung dari Slidesgo. Kredit template hanya di slide terakhir, tidak berupa watermark.
+- **Rujukan.** Jangan menyajikan rujukan yang ditulis dari ingatan sebagai pasti. Minta user memeriksa ulang.
+
+## Peta repo
+
+| Path | Isi |
+|---|---|
+| `scripts/match_template.py` | Kenali unggahan: template desain, contoh format, atau ragu; cocokkan dengan katalog |
+| `scripts/inventory_template.py` | `.pptx` template menjadi manifest (peran slide, slot, kapasitas) |
+| `scripts/build_deck.py` | Clone-and-fill: storyline + template + manifest menjadi deck |
+| `scripts/validate_deck.py` | Validator anti-slop, opsi `--render` |
+| `scripts/render_preview.py` | PDF, PNG per slide, lembar kontak |
+| `catalog/catalog.json` | Daftar kode template |
+| `catalog/manifests/` | Manifest per template |
+| `themes/` | Tema orisinal `ORI-*` (`.pptx` dan generatornya) |
+| `references/` | Format storyline, arketipe, aturan anti-slop, bahasa, sitasi, template baru |
+| `examples/` | Contoh storyline lengkap |

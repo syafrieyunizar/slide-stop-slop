@@ -38,6 +38,36 @@
       "fonts": ["Poppins"],
       "fits": ["proposal proyek", "laporan progres", "laporan kinerja/KPI", "rencana anggaran", "pitch teknis"],
       "manifest": "manifests/PRY-001.json"
+    },
+    {
+      "code": "ORI-AKD-01",
+      "name": "Orisinal Akademik Navy",
+      "category": "ORI",
+      "source": "slide-stop-slop (orisinal, MIT)",
+      "source_url": null,
+      "template_file": "themes/ORI-AKD-01.pptx",
+      "based_on": "AKD-001",
+      "attribution": null,
+      "slide_size_in": [10.0, 5.625],
+      "colors": ["#092241", "#F8F8F8", "#B7B7B7", "#6194E6"],
+      "fonts": ["Archivo", "Manrope"],
+      "fits": ["referat", "laporan kasus", "journal reading", "materi ajar", "seminar"],
+      "manifest": "manifests/ORI-AKD-01.json"
+    },
+    {
+      "code": "ORI-PRY-01",
+      "name": "Orisinal Industri Bertingkat",
+      "category": "ORI",
+      "source": "slide-stop-slop (orisinal, MIT)",
+      "source_url": null,
+      "template_file": "themes/ORI-PRY-01.pptx",
+      "based_on": "PRY-001",
+      "attribution": null,
+      "slide_size_in": [10.0, 5.625],
+      "colors": ["#202A41", "#FFFFFF", "#516988", "#D3E1F1", "#90ABCE", "#6E86A5", "#F5F4F3"],
+      "fonts": ["Poppins"],
+      "fits": ["proposal proyek", "laporan progres", "laporan kinerja/KPI", "pitch", "rapat keputusan"],
+      "manifest": "manifests/ORI-PRY-01.json"
     }
   ]
 }

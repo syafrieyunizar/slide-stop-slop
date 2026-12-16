@@ -3,6 +3,8 @@
 *.potx
 *.pdf
 !tests/fixtures/*.pptx
+# Tema orisinal dibuat repo ini sendiri (MIT), boleh di-commit.
+!themes/*.pptx
 
 __pycache__/
 *.pyc

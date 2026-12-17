@@ -211,7 +211,8 @@ def render(catalog: dict) -> str:
 </ol>
 
 <h2 id="katalog">Katalog template</h2>
-<p>Pilih template dan salin kodenya. Untuk template Slidesgo, buka tautan sumbernya, unduh sebagai PowerPoint (.pptx), lalu unggah ke chat bersama kodenya. Tema orisinal (<code>ORI-…</code>) tidak perlu diunduh: sebutkan saja kodenya.</p>
+<p>Template di katalog sudah siap pakai. Pilih satu, salin kodenya, buka tautan sumbernya, unduh sebagai PowerPoint (.pptx), lalu unggah ke chat bersama kodenya. Tema orisinal (<code>ORI-…</code>) tidak perlu diunduh: sebutkan saja kodenya.</p>
+<p>Template dari Slidesmania, Showeet, Slidesgo, atau SlidesCarnival yang belum ada di katalog juga bisa dipakai. Agen akan memilihkan template yang cocok dengan topikmu beserta tautannya.</p>
 
 <div class="filters" role="group" aria-label="Filter kategori">
 {''.join(filters)}
@@ -221,11 +222,11 @@ def render(catalog: dict) -> str:
 </section>
 
 <div class="note">
-  <p style="margin:0;color:var(--ink)">Template lain bisa diminta lewat <a href="{contact}" rel="noopener">{contact.replace('https://', '')}</a>.</p>
+  <p style="margin:0;color:var(--ink)">Tidak bisa mengunduh sendiri atau ingin template tertentu? Minta lewat <a href="{contact}" rel="noopener">{contact.replace('https://', '')}</a>.</p>
 </div>
 
 <footer>
-  <p>Galeri ini tidak menyimpan file atau gambar template pihak ketiga. Template Slidesgo diunduh langsung dari Slidesgo dan tunduk pada lisensinya, termasuk slide atribusi di akhir presentasi.</p>
+  <p>Galeri ini tidak menyimpan file atau gambar template pihak ketiga. Template pihak ketiga diunduh langsung dari situs asalnya dan tunduk pada lisensinya, termasuk slide atribusi di akhir presentasi.</p>
   <p><a href="{REPO_URL}">Repo slide-stop-slop</a> &middot; MIT &middot; Logo dibuat dengan bantuan AI</p>
 </footer>
 </main>

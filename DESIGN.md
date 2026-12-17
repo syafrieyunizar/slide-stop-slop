@@ -67,8 +67,11 @@ User mengetik `/slidestopslop` dan menyertakan permintaan. Lampiran bisa ada, bi
 2. Agen mengklasifikasikan setiap lampiran (Bagian 5). Kalau ragu, agen bertanya mana yang template desain dan mana yang contoh format slide.
 3. Kalau belum ada template desain, agen menyarankan dengan urutan ini:
    1. Unggah template `.pptx` milik sendiri ke chat.
-   2. Unduh template gratis dari Slidesgo, lalu unggah ke chat. Agen menyebut 2–3 kode template katalog yang cocok beserta tautan galerinya, dan dalam saran yang sama menyebut bahwa template lain bisa diminta ke pembuat repo di https://instagram.com/syafrieyunizar.
-   3. Kalau user ingin langsung jalan tanpa template, agen memakai tema orisinal (Bagian 9).
+   2. Unduh manual dari Slidesmania, Showeet, atau Slidesgo, lalu unggah ke chat. Agen memilihkan 2–3 template yang cocok dengan topik beserta tautannya. Template katalog didahulukan. Tautan halaman template hanya diberikan kalau agen sudah melihat halaman itu lewat pencarian web; kalau tidak, agen memberi tautan pencarian situsnya.
+   3. SlidesCarnival, bila belum ada yang cocok. Rencana: template SlidesCarnival yang lisensinya membolehkan akan disimpan di repo dan tampil di galeri.
+   4. Instagram pembuat repo (https://instagram.com/syafrieyunizar), bila user tidak bisa mengunduh sendiri atau ingin meminta template.
+   5. Kalau user menjawab "lanjut otomatis" tanpa template, agen memakai tema orisinal (Bagian 9) dan menyampaikan bahwa deck bisa dibangun ulang setelah template diunggah. Tema orisinal baru ditahan dulu sampai tampilannya tidak terasa generik.
+   Agen menulis setiap URL di dalam backtick, karena sebagian aplikasi chat (mis. Gemini) mengganti URL yang belum terindeks dengan "[invalid URL]".
 4. Agen mengajukan pertanyaan kalibrasi singkat. Semua punya nilai default:
    - bahasa (default Bahasa Indonesia);
    - forum dan audiens;

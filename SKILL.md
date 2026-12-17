@@ -73,7 +73,8 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
         - Slidesgo: `https://slidesgo.com/search?q=<kata+kunci>`
       - Kalau templatenya bisa diunduh dalam beberapa format, ingatkan user memilih PowerPoint (`.pptx`), bukan Google Slides atau PDF.
    3. **SlidesCarnival** (`https://www.slidescarnival.com/?s=<kata+kunci>`), bila template dari tiga situs di atas tidak ada yang cocok. Aturan 16:9 dan lisensi di atas tetap berlaku.
-   4. Tutup dengan kalimat santai seperti: "Nggak bisa download atau mau template tertentu? DM Instagram @syafrieyunizar: `https://instagram.com/syafrieyunizar`".
+   4. Tutup dengan kalimat santai seperti: "Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih ke DM Instagram @syafrieyunizar (`https://instagram.com/syafrieyunizar`), nanti dibantu download-kan. Khusus template gratis, bukan premium."
+      - Bantuan lewat Instagram hanya untuk mengunduh template Slidesgo yang sudah dipilih, bukan untuk memilihkan template. Pemilihan template tetap tugasmu (langkah 2 dan 3).
 
    Template yang diunggah dikenali di langkah 2.1. Kalau user menjawab "lanjut otomatis" tanpa mengunggah template, pakai tema sederhana bawaan (`ORI-AKD-01` untuk topik akademik, `ORI-PRY-01` untuk topik industri atau proyek). Ke user, sebut saja "tema sederhana bawaan", dan sampaikan bahwa deck bisa dibangun ulang begitu user mengunggah template.
 4. **Tanyakan kalibrasi singkat.** Semua punya default:

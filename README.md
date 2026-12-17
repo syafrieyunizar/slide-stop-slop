@@ -110,7 +110,7 @@ Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen m
 2. **Belum punya?** Agen memilihkan 2–3 template 16:9 dengan lisensi jelas dari Slidesmania, Showeet, atau Slidesgo yang cocok dengan topikmu, lengkap dengan tautannya. Unduh versi PowerPoint (`.pptx`), lalu unggah ke chat.
 3. **Belum ada yang cocok?** Coba SlidesCarnival.
 
-Nggak bisa download atau mau template tertentu? DM Instagram [@syafrieyunizar](https://instagram.com/syafrieyunizar).
+Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih agen ke DM Instagram [@syafrieyunizar](https://instagram.com/syafrieyunizar), nanti dibantu download-kan. Khusus template gratis, bukan premium.
 
 Kalau kamu menjawab "lanjut otomatis" tanpa template, deck memakai tema sederhana bawaan. Deck bisa dibangun ulang kapan saja setelah kamu mengunggah template.
 

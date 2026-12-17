@@ -69,7 +69,7 @@ User mengetik `/slidestopslop` dan menyertakan permintaan. Lampiran bisa ada, bi
    1. Unggah template `.pptx` milik sendiri ke chat.
    2. Unduh manual dari Slidesmania, Showeet, atau Slidesgo, lalu unggah ke chat. Agen memilihkan 2–3 template yang cocok dengan topik, masing-masing dengan nama, tautan, alasan singkat, dan catatan lisensi. Syaratnya: 16:9, sekitar 10 slide atau lebih, dan lisensi tertulis jelas (lisensi non-komersial dilewati untuk presentasi bisnis). Tautan halaman template hanya diberikan kalau agen sudah melihat halaman itu lewat pencarian web; kalau tidak, agen memberi tautan pencarian situsnya.
    3. SlidesCarnival, bila belum ada yang cocok. Rencana: template SlidesCarnival yang lisensinya membolehkan akan disimpan di repo dan tampil di halaman web dengan pratinjau, seperti situs template.
-   4. Penutup santai: "Nggak bisa download atau mau template tertentu? DM Instagram @syafrieyunizar".
+   4. Penutup santai: "Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih ke DM Instagram @syafrieyunizar, nanti dibantu download-kan. Khusus template gratis, bukan premium." Pemilik repo hanya membantu mengunduh; pemilihan template tetap oleh agen.
    5. Kalau user menjawab "lanjut otomatis" tanpa template, agen memakai tema sederhana bawaan (Bagian 9) dan menyampaikan bahwa deck bisa dibangun ulang setelah template diunggah. Tema bawaan baru ditahan dulu sampai tampilannya tidak terasa generik.
 
    Agen tidak menyebut kode template ke user. Katalog (`catalog/`) hanya untuk internal: `match_template.py` mengenali template yang sudah punya manifest teruji dari sidik strukturnya. Template lain dibuatkan manifest otomatis. Halaman web tidak lagi menampilkan katalog, karena daftar tanpa pratinjau tidak membantu user memilih.
@@ -212,7 +212,7 @@ Halaman web GitHub Pages:
 - tidak menampilkan katalog: daftar kode tanpa pratinjau tidak membantu user memilih;
 - tidak meng-host screenshot atau file template pihak ketiga;
 - katalog dengan pratinjau baru ditampilkan setelah ada template yang boleh disimpan di repo (rencana: SlidesCarnival berlisensi CC BY);
-- catatan: "Nggak bisa download atau mau template tertentu? DM Instagram @syafrieyunizar".
+- catatan: bantuan download template Slidesgo gratis lewat DM Instagram @syafrieyunizar, dengan mengirim link template yang sudah dipilih agen.
 
 ## 9. Tema orisinal buatan kode
 

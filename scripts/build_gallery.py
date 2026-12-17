@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Bangun galeri katalog untuk GitHub Pages (docs/index.html) dari catalog/catalog.json.
+"""Bangun halaman web GitHub Pages (docs/index.html).
 
-Halaman berisi tombol unduh skill, cara pasang per agen, lalu katalog: kode template,
-nama, kategori, swatch warna, font, kecocokan, dan tautan ke sumber resmi. Tidak ada
-screenshot atau file template pihak ketiga. Logo dan favicon ada di docs/assets/.
+Halaman berisi tombol unduh skill, cara pasang per agen, cara pakai, dan cara
+mendapatkan template. Katalog internal (catalog/) tidak ditampilkan: user tidak
+perlu kode template. Tidak ada file atau gambar template pihak ketiga. Logo dan
+favicon ada di docs/assets/.
 
 Contoh:
     python3 scripts/build_gallery.py           # tulis docs/index.html
@@ -12,8 +13,6 @@ Contoh:
 from __future__ import annotations
 
 import argparse
-import html
-import json
 import sys
 from pathlib import Path
 
@@ -22,6 +21,7 @@ OUT = ROOT / "docs" / "index.html"
 REPO_URL = "https://github.com/syafrieyunizar/slide-stop-slop"
 PAGES_URL = "https://syafrieyunizar.github.io/slide-stop-slop/"
 DOWNLOAD_URL = REPO_URL + "/releases/latest/download/slidestopslop.zip"
+INSTAGRAM_URL = "https://instagram.com/syafrieyunizar"
 
 # Langkah pasang per agen: (id, label, daftar langkah dalam HTML).
 INSTALL = [
@@ -77,23 +77,8 @@ a{color:var(--accent)}
 .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:20px 24px}
 .panel[hidden]{display:none}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card[hidden]{display:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.code{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.code strong{font:600 20px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
-.code button{font:inherit;font-size:13px;border:1px solid var(--line);background:none;border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--muted)}
-.name{font-weight:600}
-.meta{font-size:14px;color:var(--muted)}
-.swatches{display:flex;gap:6px}
-.swatches span{width:28px;height:28px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:13px;background:#eef1f6;border-radius:4px;padding:2px 8px}
-.card a.src{margin-top:auto;font-size:14px;font-weight:600;text-decoration:none}
-.note{border-left:3px solid var(--red);padding:10px 14px;background:var(--card);margin-top:28px}
+.note{border-left:3px solid var(--red);padding:10px 14px;background:var(--card);margin-top:20px}
+.note p{margin:0;color:var(--ink)}
 footer{margin-top:40px;font-size:14px;color:var(--muted)}
 @media (max-width:720px){
   .hero .wrap{flex-direction:column;text-align:center;padding:32px 20px 40px;gap:20px}
@@ -113,39 +98,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
   tabs.forEach(x=>x.setAttribute('aria-selected',x===t));
   document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t.getAttribute('aria-controls'));
 }));
-const buttons=[...document.querySelectorAll('.filters button')];
-buttons.forEach(b=>b.addEventListener('click',()=>{
-  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.card').forEach(c=>{
-    c.hidden=!(b.dataset.cat==='ALL'||c.dataset.cat===b.dataset.cat);
-  });
-}));
-document.querySelectorAll('.code button').forEach(b=>b.addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(b.dataset.code);b.textContent='Tersalin';
-      setTimeout(()=>b.textContent='Salin kode',1500);}catch(e){}
-}));
 """
-
-
-def card(t: dict, categories: dict) -> str:
-    e = html.escape
-    swatches = "".join(f'<span style="background:{e(c)}" title="{e(c)}"></span>' for c in t.get("colors", []))
-    fits = "".join(f"<span>{e(f)}</span>" for f in t.get("fits", []))
-    if t.get("source_url"):
-        link = f'<a class="src" href="{e(t["source_url"])}" rel="noopener">Lihat di {e(t["source"])} &rarr;</a>'
-    else:
-        link = (f'<a class="src" href="{REPO_URL}/blob/main/{e(t["template_file"])}" rel="noopener">'
-                f"Tema orisinal, sudah ada di repo &rarr;</a>")
-    based = f" &middot; karakter dari {e(t['based_on'])}" if t.get("based_on") else ""
-    return f"""<article class="card" data-cat="{e(t['category'])}">
-  <div class="code"><strong>{e(t['code'])}</strong><button type="button" data-code="{e(t['code'])}">Salin kode</button></div>
-  <div class="name">{e(t['name'])}</div>
-  <div class="meta">{e(categories.get(t['category'], t['category']))}{based}</div>
-  <div class="swatches">{swatches}</div>
-  <div class="meta">Font: {e(', '.join(t.get('fonts', [])))}</div>
-  <div class="tags">{fits}</div>
-  {link}
-</article>"""
 
 
 def install_html() -> str:
@@ -159,14 +112,7 @@ def install_html() -> str:
     return f'<div class="tabs" role="tablist">{"".join(tabs)}</div>\n' + "\n".join(panels)
 
 
-def render(catalog: dict) -> str:
-    e = html.escape
-    cats = catalog["categories"]
-    used = sorted({t["category"] for t in catalog["templates"]})
-    filters = ['<button type="button" data-cat="ALL" aria-pressed="true">Semua</button>'] + [
-        f'<button type="button" data-cat="{e(c)}" aria-pressed="false">{e(cats.get(c, c))}</button>' for c in used]
-    cards = "\n".join(card(t, cats) for t in catalog["templates"])
-    contact = e(catalog.get("contact_for_more_templates", ""))
+def render() -> str:
     return f"""<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -206,27 +152,23 @@ def render(catalog: dict) -> str:
 <h2 id="pakai">Cara pakai</h2>
 <ol>
   <li>Ketik <code>/slidestopslop</code>, ceritakan presentasi yang kamu butuhkan, dan lampirkan bahanmu (PDF, DOCX, gambar).</li>
-  <li>Lampirkan template <code>.pptx</code> milikmu, atau pilih template dari katalog di bawah.</li>
+  <li>Lampirkan template <code>.pptx</code> kalau sudah punya. Kalau belum, agen akan memilihkan template yang cocok.</li>
   <li>Jawab pertanyaan singkat dari agen, atau ketik <strong>lanjut otomatis</strong> untuk memakai pengaturan bawaan.</li>
 </ol>
 
-<h2 id="katalog">Katalog template</h2>
-<p>Template di katalog sudah siap pakai. Pilih satu, salin kodenya, buka tautan sumbernya, unduh sebagai PowerPoint (.pptx), lalu unggah ke chat bersama kodenya. Tema orisinal (<code>ORI-…</code>) tidak perlu diunduh: sebutkan saja kodenya.</p>
-<p>Template dari Slidesmania, Showeet, Slidesgo, atau SlidesCarnival yang belum ada di katalog juga bisa dipakai. Agen akan memilihkan template yang cocok dengan topikmu beserta tautannya.</p>
-
-<div class="filters" role="group" aria-label="Filter kategori">
-{''.join(filters)}
-</div>
-<section class="grid">
-{cards}
-</section>
-
+<h2 id="template">Template</h2>
+<p>Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.</p>
+<ol>
+  <li><strong>Punya template sendiri?</strong> Unggah file <code>.pptx</code>-nya.</li>
+  <li><strong>Belum punya?</strong> Agen memilihkan 2&ndash;3 template 16:9 dengan lisensi jelas dari <a href="https://slidesmania.com/" rel="noopener">Slidesmania</a>, <a href="https://www.showeet.com/" rel="noopener">Showeet</a>, atau <a href="https://slidesgo.com/" rel="noopener">Slidesgo</a>, lengkap dengan tautannya. Unduh versi PowerPoint (.pptx), lalu unggah ke chat.</li>
+  <li><strong>Belum ada yang cocok?</strong> Coba <a href="https://www.slidescarnival.com/" rel="noopener">SlidesCarnival</a>.</li>
+</ol>
 <div class="note">
-  <p style="margin:0;color:var(--ink)">Tidak bisa mengunduh sendiri atau ingin template tertentu? Minta lewat <a href="{contact}" rel="noopener">{contact.replace('https://', '')}</a>.</p>
+  <p>Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih agen ke DM Instagram <a href="{INSTAGRAM_URL}" rel="noopener">@syafrieyunizar</a>, nanti dibantu download-kan. Khusus template gratis, bukan premium.</p>
 </div>
 
 <footer>
-  <p>Galeri ini tidak menyimpan file atau gambar template pihak ketiga. Template pihak ketiga diunduh langsung dari situs asalnya dan tunduk pada lisensinya, termasuk slide atribusi di akhir presentasi.</p>
+  <p>Halaman ini tidak menyimpan file atau gambar template pihak ketiga. Template pihak ketiga diunduh langsung dari situs asalnya dan tunduk pada lisensinya, termasuk slide atribusi di akhir presentasi.</p>
   <p><a href="{REPO_URL}">Repo slide-stop-slop</a> &middot; MIT &middot; Logo dibuat dengan bantuan AI</p>
 </footer>
 </main>
@@ -240,18 +182,17 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    catalog = json.loads((ROOT / "catalog" / "catalog.json").read_text(encoding="utf-8"))
-    text = render(catalog)
+    text = render()
     if args.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
-            print("docs/index.html tidak sinkron dengan katalog; jalankan scripts/build_gallery.py", file=sys.stderr)
+            print("docs/index.html tidak sinkron; jalankan scripts/build_gallery.py", file=sys.stderr)
             return 1
         print("galeri sinkron")
         return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text, encoding="utf-8")
     (OUT.parent / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"{OUT.relative_to(ROOT)}: {len(catalog['templates'])} template")
+    print(f"{OUT.relative_to(ROOT)} ditulis")
     return 0
 
 

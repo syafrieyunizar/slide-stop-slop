@@ -22,7 +22,7 @@ Masuk v1:
 
 - alur percakapan lengkap (Bagian 4);
 - mesin "clone and fill" berbasis manifest template (Bagian 7);
-- katalog kode template dan galeri GitHub Pages (Bagian 8);
+- katalog internal manifest teruji dan halaman web GitHub Pages (Bagian 8);
 - dua tema orisinal buatan kode (Bagian 9);
 - validator anti-slop (Bagian 11);
 - output `.pptx`, lalu tawaran konversi ke PDF atau Google Slides.
@@ -67,10 +67,13 @@ User mengetik `/slidestopslop` dan menyertakan permintaan. Lampiran bisa ada, bi
 2. Agen mengklasifikasikan setiap lampiran (Bagian 5). Kalau ragu, agen bertanya mana yang template desain dan mana yang contoh format slide.
 3. Kalau belum ada template desain, agen menyarankan dengan urutan ini:
    1. Unggah template `.pptx` milik sendiri ke chat.
-   2. Unduh manual dari Slidesmania, Showeet, atau Slidesgo, lalu unggah ke chat. Agen memilihkan 2–3 template yang cocok dengan topik beserta tautannya. Template katalog didahulukan. Tautan halaman template hanya diberikan kalau agen sudah melihat halaman itu lewat pencarian web; kalau tidak, agen memberi tautan pencarian situsnya.
-   3. SlidesCarnival, bila belum ada yang cocok. Rencana: template SlidesCarnival yang lisensinya membolehkan akan disimpan di repo dan tampil di galeri.
-   4. Instagram pembuat repo (https://instagram.com/syafrieyunizar), bila user tidak bisa mengunduh sendiri atau ingin meminta template.
-   5. Kalau user menjawab "lanjut otomatis" tanpa template, agen memakai tema orisinal (Bagian 9) dan menyampaikan bahwa deck bisa dibangun ulang setelah template diunggah. Tema orisinal baru ditahan dulu sampai tampilannya tidak terasa generik.
+   2. Unduh manual dari Slidesmania, Showeet, atau Slidesgo, lalu unggah ke chat. Agen memilihkan 2–3 template yang cocok dengan topik, masing-masing dengan nama, tautan, alasan singkat, dan catatan lisensi. Syaratnya: 16:9, sekitar 10 slide atau lebih, dan lisensi tertulis jelas (lisensi non-komersial dilewati untuk presentasi bisnis). Tautan halaman template hanya diberikan kalau agen sudah melihat halaman itu lewat pencarian web; kalau tidak, agen memberi tautan pencarian situsnya.
+   3. SlidesCarnival, bila belum ada yang cocok. Rencana: template SlidesCarnival yang lisensinya membolehkan akan disimpan di repo dan tampil di halaman web dengan pratinjau, seperti situs template.
+   4. Penutup santai: "Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih ke DM Instagram @syafrieyunizar, nanti dibantu download-kan. Khusus template gratis, bukan premium." Pemilik repo hanya membantu mengunduh; pemilihan template tetap oleh agen.
+   5. Kalau user menjawab "lanjut otomatis" tanpa template, agen memakai tema sederhana bawaan (Bagian 9) dan menyampaikan bahwa deck bisa dibangun ulang setelah template diunggah. Tema bawaan baru ditahan dulu sampai tampilannya tidak terasa generik.
+
+   Agen tidak menyebut kode template ke user. Katalog (`catalog/`) hanya untuk internal: `match_template.py` mengenali template yang sudah punya manifest teruji dari sidik strukturnya. Template lain dibuatkan manifest otomatis. Halaman web tidak lagi menampilkan katalog, karena daftar tanpa pratinjau tidak membantu user memilih.
+
    Agen menulis setiap URL di dalam backtick, karena sebagian aplikasi chat (mis. Gemini) mengganti URL yang belum terindeks dengan "[invalid URL]".
 4. Agen mengajukan pertanyaan kalibrasi singkat. Semua punya nilai default:
    - bahasa (default Bahasa Indonesia);
@@ -178,9 +181,9 @@ Paket ikon template dipakai sebagai pustaka aset (ikon digandakan dari slide iko
 
 **Item yang dikunci.** Bila item berbagi konektor atau garis dengan item lain (bagan, peta, proses zig-zag), override menetapkan `min_items` = `max_items`. Mesin pemetaan hanya memakai slide itu untuk isi dengan jumlah item yang sama persis.
 
-## 8. Katalog dan galeri
+## 8. Katalog internal dan halaman web
 
-Format kode: `KAT-NNN`.
+Katalog hanya dipakai di dalam: kode template tidak ditampilkan ke user. Format kode: `KAT-NNN`.
 
 | Kode | Kategori |
 |---|---|
@@ -203,12 +206,13 @@ Isi awal:
 
 Isi entri katalog: kode, nama, kategori, sumber, tautan resmi, swatch warna, font, arketipe yang cocok, dan manifest.
 
-Galeri GitHub Pages:
+Halaman web GitHub Pages:
 
-- kartu per template: kode, nama, kategori, swatch warna, tombol "Lihat di sumber";
+- logo, tombol unduh skill, cara pasang per agen, cara pakai, dan cara mendapatkan template;
+- tidak menampilkan katalog: daftar kode tanpa pratinjau tidak membantu user memilih;
 - tidak meng-host screenshot atau file template pihak ketiga;
-- filter per kategori;
-- catatan: template lain bisa diminta lewat https://instagram.com/syafrieyunizar.
+- katalog dengan pratinjau baru ditampilkan setelah ada template yang boleh disimpan di repo (rencana: SlidesCarnival berlisensi CC BY);
+- catatan: bantuan download template Slidesgo gratis lewat DM Instagram @syafrieyunizar, dengan mengirim link template yang sudah dipilih agen.
 
 ## 9. Tema orisinal buatan kode
 
@@ -305,7 +309,7 @@ slide-stop-slop/
 │   ├── render_preview.py     # .pptx -> PNG/PDF lewat LibreOffice
 │   ├── build_gallery.py      # catalog.json -> docs/index.html
 │   └── package_skill.py      # SKILL.md dan dist/slidestopslop.zip
-├── docs/                     # galeri GitHub Pages (build_gallery.py)
+├── docs/                     # halaman web GitHub Pages (build_gallery.py)
 ├── examples/                 # contoh storyline
 └── tests/
 ```
@@ -325,9 +329,9 @@ Selesai:
 2. Mesin clone and fill dan validator.
 3. Tema `ORI-AKD-01` dan `ORI-PRY-01`.
 4. `AGENTS.md`, `SKILL.md`, referensi arketipe dan anti-slop.
-5. Galeri GitHub Pages, paket skill ZIP, workflow tes dan rilis.
+5. Halaman web GitHub Pages, paket skill ZIP, workflow tes dan rilis.
 
 Belum:
 
 6. Uji alur penuh di Claude, ChatGPT, dan Gemini.
-7. Pratinjau gambar di galeri (v2).
+7. Template SlidesCarnival di repo, tampil dengan pratinjau di halaman web.

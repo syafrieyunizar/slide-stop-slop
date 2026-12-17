@@ -20,7 +20,7 @@ Skill untuk Claude, ChatGPT, Gemini, dan agen AI lain. Laporan kasus, referat, j
 
 <a href="https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip"><img src="https://img.shields.io/badge/UNDUH%20SKILL-slidestopslop.zip-E63946?style=for-the-badge" alt="Unduh slidestopslop.zip" height="44" /></a>
 
-[Cara pasang](#cara-pasang) · [Cara pakai](#cara-pakai) · [Galeri template](https://syafrieyunizar.github.io/slide-stop-slop/) · [Contoh hasil](#contoh-hasil) · [Pengelola repo](#pengelola-repo)
+[Cara pasang](#cara-pasang) · [Cara pakai](#cara-pakai) · [Halaman web](https://syafrieyunizar.github.io/slide-stop-slop/) · [Contoh hasil](#contoh-hasil) · [Pengelola repo](#pengelola-repo)
 
 </div>
 
@@ -104,20 +104,23 @@ Jawab **"lanjut otomatis"** kalau ingin langsung jadi dengan pengaturan bawaan.
 
 ### Template
 
-1. **Template milikmu sendiri:** unggah `.pptx`-nya ke chat.
-2. **Slidesmania, Showeet, atau Slidesgo:** agen memilihkan 2–3 template yang cocok dengan topikmu beserta tautannya. Unduh versi PowerPoint (`.pptx`), lalu unggah ke chat. Template di [galeri](https://syafrieyunizar.github.io/slide-stop-slop/) sudah siap pakai.
-3. **SlidesCarnival**, kalau dari tiga situs di atas belum ada yang cocok.
-4. **Tidak bisa mengunduh sendiri atau ingin template tertentu?** Minta lewat [instagram.com/syafrieyunizar](https://instagram.com/syafrieyunizar).
+Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.
 
-Jawab "lanjut otomatis" tanpa template, dan deck memakai tema sederhana bawaan repo. Deck bisa dibangun ulang kapan saja setelah kamu mengunggah template.
+1. **Punya template sendiri?** Unggah `.pptx`-nya ke chat.
+2. **Belum punya?** Agen memilihkan 2–3 template 16:9 dengan lisensi jelas dari Slidesmania, Showeet, atau Slidesgo yang cocok dengan topikmu, lengkap dengan tautannya. Unduh versi PowerPoint (`.pptx`), lalu unggah ke chat.
+3. **Belum ada yang cocok?** Coba SlidesCarnival.
+
+Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih agen ke DM Instagram [@syafrieyunizar](https://instagram.com/syafrieyunizar), nanti dibantu download-kan. Khusus template gratis, bukan premium.
+
+Kalau kamu menjawab "lanjut otomatis" tanpa template, deck memakai tema sederhana bawaan. Deck bisa dibangun ulang kapan saja setelah kamu mengunggah template.
 
 ---
 
 ## Contoh hasil
 
-Referat astrositoma (22 slide) dengan template `AKD-001` ([Business Administration School Center](https://slidesgo.com/theme/business-administration-school-center) oleh Slidesgo), dibangun dari `examples/referat-astrositoma/storyline.json`. Slide kredit Slidesgo tetap di akhir.
+Referat astrositoma (22 slide) dengan template [Business Administration School Center](https://slidesgo.com/theme/business-administration-school-center) dari Slidesgo, dibangun dari `examples/referat-astrositoma/storyline.json`. Slide kredit Slidesgo tetap di akhir.
 
-![Contoh slide referat astrositoma dengan template AKD-001](.github/assets/contoh-referat-akd-001.jpg)
+![Contoh slide referat astrositoma dengan template Business Administration School Center](.github/assets/contoh-referat-akd-001.jpg)
 
 ## Fitur
 
@@ -164,11 +167,11 @@ python3 scripts/validate_deck.py deck.pptx --render preview/
 | Path | Isi |
 |---|---|
 | `AGENTS.md` | Instruksi untuk semua agen. `SKILL.md` dibuat otomatis dari file ini. |
-| `scripts/` | Inventaris template, pencocokan katalog, builder, validator, render, galeri, paket skill |
-| `catalog/` | `catalog.json`, manifest per template, override inventaris |
-| `themes/` | Tema orisinal `ORI-AKD-01`, `ORI-PRY-01` dan generatornya |
+| `scripts/` | Inventaris template, pencocokan manifest, builder, validator, render, halaman web, paket skill |
+| `catalog/` | Katalog internal: manifest yang sudah diperiksa manual dan override inventaris. Tidak ditampilkan ke user. |
+| `themes/` | Tema sederhana bawaan (`ORI-AKD-01`, `ORI-PRY-01`) dan generatornya, untuk "lanjut otomatis" tanpa template |
 | `references/` | Format storyline, arketipe medis dan umum, aturan anti-slop, gaya bahasa, Vancouver, template baru |
-| `docs/` | Galeri GitHub Pages (dibuat dari `catalog.json`) |
+| `docs/` | Halaman web GitHub Pages (dibuat oleh `scripts/build_gallery.py`) |
 | `examples/` | Contoh storyline |
 | `DESIGN.md` | Dokumen rancangan |
 
@@ -177,7 +180,9 @@ File template pihak ketiga (Slidesgo, Slidesmania, Showeet, dan lainnya) **tidak
 </details>
 
 <details>
-<summary><strong>Menambah template ke katalog</strong></summary>
+<summary><strong>Menambah manifest teruji (opsional)</strong></summary>
+
+Agen membuat manifest otomatis untuk setiap template yang diunggah, jadi katalog tidak wajib diisi. Manifest yang diperiksa manual hanya membuat hasil template populer lebih rapi: `match_template.py` mengenalinya dari sidik struktur dan memakainya tanpa perlu kode dari user.
 
 1. Simpan `.pptx` di luar git (semua `*.pptx` diabaikan, kecuali tema `themes/`).
 2. Buat manifest:
@@ -193,11 +198,7 @@ File template pihak ketiga (Slidesgo, Slidesmania, Showeet, dan lainnya) **tidak
 3. Render template (`scripts/render_preview.py`) dan cocokkan dengan ringkasan per slide: peran, aksi, dan pengelompokan item.
 4. Tulis koreksi di `catalog/overrides/<KODE>.json` (format: [`references/template-baru.md`](references/template-baru.md)), lalu jalankan ulang langkah 2.
 5. Uji dengan satu storyline sampai `validate_deck.py` lulus.
-6. Tambahkan entri di `catalog/catalog.json`, lalu bangun ulang galeri dan paket:
-
-   ```bash
-   python3 scripts/build_gallery.py
-   ```
+6. Tambahkan entri di `catalog/catalog.json`, lalu bangun ulang paket skill:
 
    ```bash
    python3 scripts/package_skill.py
@@ -209,9 +210,9 @@ File template pihak ketiga (Slidesgo, Slidesmania, Showeet, dan lainnya) **tidak
 <summary><strong>Instruksi agen, tema, rilis, tes</strong></summary>
 
 - **Instruksi agen:** ubah `AGENTS.md`, lalu jalankan `python3 scripts/package_skill.py` agar `SKILL.md` ikut berubah. Tes memeriksa keduanya sinkron.
-- **Tema orisinal:** `python3 themes/build_themes.py` menulis `themes/ORI-*.pptx` dan manifestnya.
+- **Tema sederhana bawaan:** `python3 themes/build_themes.py` menulis `themes/ORI-*.pptx` dan manifestnya.
 - **Rilis:** buat rilis baru di GitHub dengan tag `vX.Y.Z` dari `main`. Workflow `rilis paket skill` menjalankan tes dan melampirkan `slidestopslop.zip`. Biarkan *release immutability* mati, karena ZIP diunggah sesudah rilis terbit.
-- **Galeri:** GitHub Pages dari `main`, folder `/docs`.
+- **Halaman web:** GitHub Pages dari `main`, folder `/docs`. Setelah mengubah teksnya, jalankan `python3 scripts/build_gallery.py`.
 - **Tes:** `python3 -m unittest discover -s tests`
 
 </details>

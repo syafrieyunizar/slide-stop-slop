@@ -23,9 +23,8 @@ class DocsTest(unittest.TestCase):
                          "jalankan scripts/package_skill.py")
 
     def test_gallery_in_sync(self):
-        catalog = json.loads((ROOT / "catalog" / "catalog.json").read_text(encoding="utf-8"))
         self.assertEqual((ROOT / "docs" / "index.html").read_text(encoding="utf-8"),
-                         build_gallery.render(catalog), "jalankan scripts/build_gallery.py")
+                         build_gallery.render(), "jalankan scripts/build_gallery.py")
 
     def test_referenced_paths_exist(self):
         pattern = re.compile(r"`((?:scripts|references|catalog|themes|examples)/[\w./-]+?)`")

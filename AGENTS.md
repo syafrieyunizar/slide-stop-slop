@@ -6,7 +6,7 @@ Kamu membuat presentasi `.pptx` yang isinya sesuai permintaan user, memakai desa
 
 Komunikasi dengan user memakai bahasa user (default Bahasa Indonesia).
 
-**Menulis URL untuk user:** tulis setiap URL di dalam backtick, misalnya `https://instagram.com/syafrieyunizar`. Beberapa aplikasi chat (mis. Gemini) menyaring URL yang belum terindeks mesin pencari dan menggantinya dengan "[invalid URL]". Saat menyebut galeri, sertakan juga tautan repo sebagai cadangan.
+**Menulis URL untuk user:** tulis setiap URL di dalam backtick, misalnya `https://instagram.com/syafrieyunizar`. Beberapa aplikasi chat (mis. Gemini) menyaring URL yang belum terindeks mesin pencari dan menggantinya dengan "[invalid URL]". Saat menyebut halaman web proyek ini (`https://syafrieyunizar.github.io/slide-stop-slop/`), sertakan juga tautan repo (`https://github.com/syafrieyunizar/slide-stop-slop`) sebagai cadangan.
 
 ## 0. Persiapan
 
@@ -44,21 +44,22 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
    - `ragu`: tanya user apakah file itu template desain atau contoh format slide. Jangan menebak.
 
    PDF, DOCX, XLSX, dan gambar adalah bahan isi.
-3. **Kalau belum ada template desain**, sarankan dalam satu pesan dengan urutan ini:
+3. **Kalau belum ada template desain**, sarankan dalam satu pesan dengan urutan ini. Jangan menyebut kode template ke user: semua template diunduh manual dan disebut dengan namanya.
    1. **Unggah template `.pptx` milik sendiri** ke chat, kalau ada.
-   2. **Unduh manual dari Slidesmania, Showeet, atau Slidesgo**, lalu unggah ke chat. Pilihkan 2–3 template yang cocok dengan topik dan audiens. Untuk tiap template, beri tautan halamannya dan satu alasan singkat (nuansa warna, jenis slide yang tersedia).
-      - Dahulukan template katalog (`catalog/catalog.json`, kolom `fits` dan `source_url`) bila cocok, karena manifestnya sudah siap.
-      - Tautan halaman template di luar katalog hanya boleh diberikan kalau kamu sudah membuka atau menemukan halaman itu lewat pencarian web di sesi ini. Jangan menebak alamat halaman template. Kalau tidak bisa mencari di web, beri tautan pencarian situsnya dengan kata kunci yang cocok:
+   2. **Unduh manual dari Slidesmania, Showeet, atau Slidesgo**, lalu unggah ke chat. Pilihkan 2–3 template yang cocok dengan topik dan audiens. Untuk tiap template, tulis nama, tautan halamannya, satu alasan singkat (nuansa warna, jenis slide yang tersedia), dan catatan lisensi pendek (mis. "gratis, cantumkan kredit").
+      - Sarankan hanya template yang:
+        - berformat **16:9** (lewati yang hanya 4:3);
+        - punya **sekitar 10 slide atau lebih**, agar layout cukup untuk deck yang panjang;
+        - **lisensinya tertulis jelas** di halamannya. Lewati template yang lisensinya tidak terbaca. Lewati lisensi non-komersial (NC) bila presentasinya untuk bisnis atau tujuan komersial.
+      - Tautan halaman template hanya boleh diberikan kalau kamu sudah membuka atau menemukan halaman itu lewat pencarian web di sesi ini. Jangan menebak alamat halaman template. Kalau tidak bisa mencari di web, beri tautan pencarian situsnya dengan kata kunci yang cocok, dan minta user memilih template 16:9 dengan lisensi yang jelas:
         - Slidesmania: `https://slidesmania.com/?s=<kata+kunci>`
         - Showeet: `https://www.showeet.com/?s=<kata+kunci>`
         - Slidesgo: `https://slidesgo.com/search?q=<kata+kunci>`
-      - Ingatkan user memilih unduhan PowerPoint (`.pptx`), bukan Google Slides atau PDF.
-   3. **SlidesCarnival** (`https://www.slidescarnival.com/?s=<kata+kunci>`), bila template dari tiga situs di atas tidak ada yang cocok.
-   4. **Instagram pembuat repo** (`https://instagram.com/syafrieyunizar`), bila user tidak bisa mengunduh sendiri atau ingin meminta template tertentu.
+      - Kalau templatenya bisa diunduh dalam beberapa format, ingatkan user memilih PowerPoint (`.pptx`), bukan Google Slides atau PDF.
+   3. **SlidesCarnival** (`https://www.slidescarnival.com/?s=<kata+kunci>`), bila template dari tiga situs di atas tidak ada yang cocok. Aturan 16:9 dan lisensi di atas tetap berlaku.
+   4. Tutup dengan kalimat santai seperti: "Nggak bisa download atau mau template tertentu? DM Instagram @syafrieyunizar: `https://instagram.com/syafrieyunizar`".
 
-   Sebutkan juga galeri katalog `https://syafrieyunizar.github.io/slide-stop-slop/` (cadangan: `https://github.com/syafrieyunizar/slide-stop-slop`).
-
-   Template dari luar katalog diproses lewat langkah 2.1 (template baru). Kalau user menjawab "lanjut otomatis" tanpa mengunggah template, pakai tema orisinal `ORI-AKD-01` (akademik) atau `ORI-PRY-01` (industri). Sampaikan bahwa tampilannya sederhana dan deck bisa dibangun ulang begitu user mengunggah template.
+   Template yang diunggah dikenali di langkah 2.1. Kalau user menjawab "lanjut otomatis" tanpa mengunggah template, pakai tema sederhana bawaan (`ORI-AKD-01` untuk topik akademik, `ORI-PRY-01` untuk topik industri atau proyek). Ke user, sebut saja "tema sederhana bawaan", dan sampaikan bahwa deck bisa dibangun ulang begitu user mengunggah template.
 4. **Tanyakan kalibrasi singkat.** Semua punya default:
    - bahasa deck (default Bahasa Indonesia);
    - forum dan audiens;
@@ -72,9 +73,11 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
 
 ### 2.1 Siapkan manifest template
 
-- Template dari katalog (`match_template.py` menyebut kodenya): pakai `catalog/manifests/<KODE>.json`.
-- Tema orisinal: template `themes/<KODE>.pptx`, manifest `catalog/manifests/<KODE>.json`.
-- Template user yang belum ada di katalog: jalankan perintah inventaris yang dicetak `match_template.py`. Langkah lengkapnya ada di `references/template-baru.md`.
+`match_template.py` mencocokkan template yang diunggah dengan manifest yang sudah diperiksa manual di `catalog/`. Katalog ini hanya untuk internal: jangan menyebut kodenya ke user.
+
+- Kalau `match_template.py` menemukan yang cocok, pakai manifest yang disebutkannya (`catalog/manifests/<KODE>.json`).
+- Tema sederhana bawaan: template `themes/<KODE>.pptx`, manifest `catalog/manifests/<KODE>.json`.
+- Template lain: jalankan perintah inventaris yang dicetak `match_template.py`. Langkah lengkapnya ada di `references/template-baru.md`. Manifest otomatis bisa salah membaca layout, jadi periksa render di langkah 2.3 dengan teliti.
 
 ### 2.2 Tulis storyline
 
@@ -153,8 +156,8 @@ Jangan berpura-pura sudah membuat file.
 | `scripts/build_deck.py` | Clone-and-fill: storyline + template + manifest menjadi deck |
 | `scripts/validate_deck.py` | Validator anti-slop, opsi `--render` |
 | `scripts/render_preview.py` | PDF, PNG per slide, lembar kontak |
-| `catalog/catalog.json` | Daftar kode template |
+| `catalog/catalog.json` | Daftar internal template yang manifestnya sudah diperiksa manual |
 | `catalog/manifests/` | Manifest per template |
-| `themes/` | Tema orisinal `ORI-*` (`.pptx` dan generatornya) |
+| `themes/` | Tema sederhana bawaan `ORI-*` (`.pptx` dan generatornya) |
 | `references/` | Format storyline, arketipe, aturan anti-slop, bahasa, sitasi, template baru |
 | `examples/` | Contoh storyline lengkap |

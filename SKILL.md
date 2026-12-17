@@ -22,6 +22,8 @@ Kamu membuat presentasi `.pptx` yang isinya sesuai permintaan user, memakai desa
 
 Komunikasi dengan user memakai bahasa user (default Bahasa Indonesia).
 
+**Menulis URL untuk user:** tulis setiap URL di dalam backtick, misalnya `https://instagram.com/syafrieyunizar`. Beberapa aplikasi chat (mis. Gemini) menyaring URL yang belum terindeks mesin pencari dan menggantinya dengan "[invalid URL]". Saat menyebut galeri, sertakan juga tautan repo sebagai cadangan.
+
 ## 0. Persiapan
 
 Butuh eksekusi Python. Ambil repo bila belum ada:
@@ -30,7 +32,7 @@ Butuh eksekusi Python. Ambil repo bila belum ada:
 git clone --depth 1 https://github.com/syafrieyunizar/slide-stop-slop.git
 ```
 
-Kalau github.com tidak bisa diakses, minta user mengunduh `slidestopslop.zip` lewat tautan langsung https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip lalu mengunggahnya ke chat. Ekstrak dan jalankan perintah dari folder `slidestopslop/`. Ingatkan user agar tidak mengunduh *Source code (zip)* di halaman Releases.
+Kalau github.com tidak bisa diakses, minta user mengunduh `slidestopslop.zip` lewat tautan langsung `https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip` lalu mengunggahnya ke chat. Ekstrak dan jalankan perintah dari folder `slidestopslop/`. Ingatkan user agar tidak mengunduh *Source code (zip)* di halaman Releases.
 
 ```bash
 pip install python-pptx lxml Pillow
@@ -58,10 +60,21 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
    - `ragu`: tanya user apakah file itu template desain atau contoh format slide. Jangan menebak.
 
    PDF, DOCX, XLSX, dan gambar adalah bahan isi.
-3. **Kalau belum ada template desain**, sarankan dengan urutan ini:
-   1. Unggah template `.pptx` milik sendiri ke chat.
-   2. Unduh template gratis dari Slidesgo lalu unggah ke chat. Sebutkan 2–3 kode katalog yang cocok dari `catalog/catalog.json` (lihat kolom `fits`) beserta `source_url`-nya, dan galeri https://syafrieyunizar.github.io/slide-stop-slop/. Dalam saran yang sama, sebutkan bahwa template lain bisa diminta ke pembuat repo di https://instagram.com/syafrieyunizar.
-   3. Kalau user ingin langsung jalan, pakai tema orisinal: `ORI-AKD-01` (akademik, navy-biru) atau `ORI-PRY-01` (industri, biru-abu bertingkat).
+3. **Kalau belum ada template desain**, sarankan dalam satu pesan dengan urutan ini:
+   1. **Unggah template `.pptx` milik sendiri** ke chat, kalau ada.
+   2. **Unduh manual dari Slidesmania, Showeet, atau Slidesgo**, lalu unggah ke chat. Pilihkan 2–3 template yang cocok dengan topik dan audiens. Untuk tiap template, beri tautan halamannya dan satu alasan singkat (nuansa warna, jenis slide yang tersedia).
+      - Dahulukan template katalog (`catalog/catalog.json`, kolom `fits` dan `source_url`) bila cocok, karena manifestnya sudah siap.
+      - Tautan halaman template di luar katalog hanya boleh diberikan kalau kamu sudah membuka atau menemukan halaman itu lewat pencarian web di sesi ini. Jangan menebak alamat halaman template. Kalau tidak bisa mencari di web, beri tautan pencarian situsnya dengan kata kunci yang cocok:
+        - Slidesmania: `https://slidesmania.com/?s=<kata+kunci>`
+        - Showeet: `https://www.showeet.com/?s=<kata+kunci>`
+        - Slidesgo: `https://slidesgo.com/search?q=<kata+kunci>`
+      - Ingatkan user memilih unduhan PowerPoint (`.pptx`), bukan Google Slides atau PDF.
+   3. **SlidesCarnival** (`https://www.slidescarnival.com/?s=<kata+kunci>`), bila template dari tiga situs di atas tidak ada yang cocok.
+   4. **Instagram pembuat repo** (`https://instagram.com/syafrieyunizar`), bila user tidak bisa mengunduh sendiri atau ingin meminta template tertentu.
+
+   Sebutkan juga galeri katalog `https://syafrieyunizar.github.io/slide-stop-slop/` (cadangan: `https://github.com/syafrieyunizar/slide-stop-slop`).
+
+   Template dari luar katalog diproses lewat langkah 2.1 (template baru). Kalau user menjawab "lanjut otomatis" tanpa mengunggah template, pakai tema orisinal `ORI-AKD-01` (akademik) atau `ORI-PRY-01` (industri). Sampaikan bahwa tampilannya sederhana dan deck bisa dibangun ulang begitu user mengunggah template.
 4. **Tanyakan kalibrasi singkat.** Semua punya default:
    - bahasa deck (default Bahasa Indonesia);
    - forum dan audiens;
@@ -129,7 +142,7 @@ Revisi dilakukan per slide, misalnya "slide 7 jadi timeline" atau "gabung 12–1
 
 Kalau user hanya memberi tautan repo dan kamu tidak bisa menjalankan Python atau mengambil repo, katakan terus terang. Lalu arahkan user memasang skill di agen yang bisa menjalankan kode:
 
-1. Unduh https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip (bukan *Source code (zip)*).
+1. Unduh `https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip` (bukan *Source code (zip)*).
 2. Claude: Settings → Capabilities → Skills → Upload skill. Gemini: Menu → Sesuaikan → Keahlian → Buat → Upload. ChatGPT: lampirkan ZIP di chat, atau simpan di file Project.
 3. Ketik `/slidestopslop` beserta permintaan.
 
@@ -144,7 +157,7 @@ Jangan berpura-pura sudah membuat file.
 
 - **Data pasien.** Agen tidak menyensor data pasien yang diberikan user. Sampul tidak berisi kolom identitas: user mengisinya sendiri.
 - **Gambar.** Gambar boleh dari mana saja, asalkan sumbernya dicantumkan. Gambar buatan AI diberi label beserta nama alatnya.
-- **Lisensi Slidesgo.** Jangan mendistribusikan file template Slidesgo atau membuat kumpulan template untuk diunduh. User mengunduh langsung dari Slidesgo. Kredit template hanya di slide terakhir, tidak berupa watermark.
+- **Lisensi template pihak ketiga** (Slidesgo, Slidesmania, Showeet, SlidesCarnival). Jangan mendistribusikan file templatenya atau membuat kumpulan template untuk diunduh. User mengunduh langsung dari situs asalnya. Kalau template punya slide kredit atau atribusi, pertahankan di slide terakhir. Kredit tidak berupa watermark.
 - **Rujukan.** Jangan menyajikan rujukan yang ditulis dari ingatan sebagai pasti. Minta user memeriksa ulang.
 
 ## Peta repo

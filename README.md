@@ -105,8 +105,11 @@ Jawab **"lanjut otomatis"** kalau ingin langsung jadi dengan pengaturan bawaan.
 ### Template
 
 1. **Template milikmu sendiri:** unggah `.pptx`-nya ke chat.
-2. **Template dari galeri:** pilih kode di [galeri template](https://syafrieyunizar.github.io/slide-stop-slop/), unduh dari Slidesgo, lalu unggah ke chat. Template lain bisa diminta lewat [instagram.com/syafrieyunizar](https://instagram.com/syafrieyunizar).
-3. **Tanpa unduh:** pakai tema orisinal `ORI-AKD-01` (akademik) atau `ORI-PRY-01` (industri). Cukup sebutkan kodenya.
+2. **Slidesmania, Showeet, atau Slidesgo:** agen memilihkan 2–3 template yang cocok dengan topikmu beserta tautannya. Unduh versi PowerPoint (`.pptx`), lalu unggah ke chat. Template di [galeri](https://syafrieyunizar.github.io/slide-stop-slop/) sudah siap pakai.
+3. **SlidesCarnival**, kalau dari tiga situs di atas belum ada yang cocok.
+4. **Tidak bisa mengunduh sendiri atau ingin template tertentu?** Minta lewat [instagram.com/syafrieyunizar](https://instagram.com/syafrieyunizar).
+
+Jawab "lanjut otomatis" tanpa template, dan deck memakai tema sederhana bawaan repo. Deck bisa dibangun ulang kapan saja setelah kamu mengunggah template.
 
 ---
 
@@ -169,7 +172,7 @@ python3 scripts/validate_deck.py deck.pptx --render preview/
 | `examples/` | Contoh storyline |
 | `DESIGN.md` | Dokumen rancangan |
 
-File template pihak ketiga (mis. Slidesgo) **tidak** disimpan di repo. Repo hanya menyimpan manifest buatan sendiri dan tautan ke sumber resmi.
+File template pihak ketiga (Slidesgo, Slidesmania, Showeet, dan lainnya) **tidak** disimpan di repo. Repo hanya menyimpan manifest buatan sendiri dan tautan ke sumber resmi.
 
 </details>
 
@@ -215,6 +218,6 @@ File template pihak ketiga (mis. Slidesgo) **tidak** disimpan di repo. Repo hany
 
 ## Lisensi
 
-MIT, untuk kode, manifest, dokumen, dan tema orisinal. Template pihak ketiga tunduk pada lisensi pembuatnya masing-masing. Lisensi Slidesgo melarang mendistribusikan file templatenya, termasuk lewat Google Drive publik.
+MIT, untuk kode, manifest, dokumen, dan tema orisinal. Template pihak ketiga tunduk pada lisensi situs asalnya masing-masing. Lisensi Slidesgo, misalnya, melarang mendistribusikan file templatenya, termasuk lewat Google Drive publik.
 
 Logo dibuat dengan bantuan AI.

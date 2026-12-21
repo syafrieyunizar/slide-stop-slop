@@ -10,6 +10,9 @@ Pemeriksaan:
   muat            teks atau tabel yang tidak muat (laporan build + perkiraan ulang)
   tabrakan        tabel atau teks menabrak shape teks lain, atau keluar dari slide
   keragaman       slide contoh yang sama lebih dari 2 kali berturut-turut, atau terlalu dominan
+  ritme           jenis slide yang sama lebih dari 2 kali berturut-turut, atau lebih dari
+                  3 slide teks berturut-turut tanpa visual, angka, atau tabel
+  catatan         slide tanpa catatan pembicara (wajib kecuali daftar pustaka dan penutup)
   gambar-sumber   foto/ilustrasi tanpa keterangan sumber
   atribusi        slide Thanks/atribusi template harus terakhir dan tidak muncul di slide lain
   ukuran-huruf    huruf di bawah batas minimum (default 10.5 pt)
@@ -74,6 +77,12 @@ LATEX_RE = re.compile(r"\$[^$\n]{1,80}\$|\\(frac|alpha|beta|gamma|geq|leq|pm|tim
 MISSING_RE = re.compile(r"\[perlu data[^\]]*\]", re.I)
 CAPTION_RE = re.compile(r"^\s*(sumber|source|ilustrasi dibuat dengan ai|gambar|foto|image|credit)\b", re.I | re.M)
 LABEL_TYPES = {"text", "columns", "stats", "process", "hierarchy", "table", "image"}
+NOTES_EXEMPT_TYPES = {"references", "closing"}
+NOTES_MIN_WORDS = 8
+TEXT_LIKE_TYPES = {"text", "quote", "statement"}
+MAX_SAME_TYPE = 2
+MAX_TEXT_RUN = 3
+REFERENCES_TITLE_RE = re.compile(r"^\s*(daftar pustaka|referensi|references|bibliography)\b", re.I)
 
 
 class ValidateError(Exception):
@@ -181,6 +190,21 @@ def load_inputs(deck: Path, manifest_path: Path | None, report_path: Path | None
 
 
 # ---------------------------------------------------------------- validasi
+
+def check_rhythm(types, F):
+    """Peringatan bila jenis slide monoton. `types[k]` adalah jenis slide k+1."""
+    run = 1
+    for k in range(1, len(types)):
+        run = run + 1 if types[k] == types[k - 1] and types[k] != "references" else 1
+        if run == MAX_SAME_TYPE + 1:
+            F.warn("ritme", k + 1, f"jenis slide \"{types[k]}\" dipakai {run} kali berturut-turut; "
+                                   "selingi dengan jenis lain")
+    run = 0
+    for k, t in enumerate(types):
+        run = run + 1 if t in TEXT_LIKE_TYPES else 0
+        if run == MAX_TEXT_RUN + 1:
+            F.warn("ritme", k + 1, f"{run} slide teks berturut-turut; selingi dengan visual, angka, atau tabel")
+
 
 def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) -> Findings:
     prs = Presentation(str(deck))
@@ -360,6 +384,18 @@ def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) ->
             if rs.get("type") in LABEL_TYPES and len(title.split()) <= 2:
                 F.warn("gaya", n, f"judul \"{title}\" berupa label; tulis sebagai klaim")
 
+        # --- catatan pembicara
+        if rs:
+            exempt = rs.get("type") in NOTES_EXEMPT_TYPES
+        else:
+            exempt = is_last or bool(title and REFERENCES_TITLE_RE.match(title))
+        if not exempt:
+            notes = slide.notes_slide.notes_text_frame.text.strip() if slide.has_notes_slide else ""
+            if not notes:
+                F.error("catatan", n, "catatan pembicara kosong; tulis apa yang diucapkan di slide ini")
+            elif inv.word_count(notes) < NOTES_MIN_WORDS:
+                F.warn("catatan", n, "catatan pembicara terlalu singkat untuk dibacakan")
+
     # --- keragaman
     if rep_slides:
         seq = [(rep_slides[n]["source"], rep_slides[n]["type"]) for n in sorted(rep_slides)]
@@ -378,6 +414,10 @@ def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) ->
             if share > MAX_SOURCE_SHARE:
                 label = f"slide contoh {src}" if rep_slides else "satu layout"
                 F.warn("keragaman", None, f"{label} dipakai untuk {share:.0%} slide isi; variasikan")
+    # --- ritme: jenis slide (butuh laporan build)
+    if rep_slides:
+        check_rhythm([rep_slides[n]["type"] for n in sorted(rep_slides)], F)
+
     if len(bullet_counts) >= 4 and len(set(bullet_counts)) == 1 and bullet_counts[0] == 3:
         F.warn("gaya", None, "semua slide berbullet berisi tepat 3 bullet; sesuaikan jumlah dengan isi")
     for key, ns in titles.items():

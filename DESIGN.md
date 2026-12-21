@@ -9,6 +9,8 @@ Agen AI membuat presentasi `.pptx` yang:
 
 - isinya sesuai permintaan user, tanpa isian generik dan tanpa data karangan;
 - memakai desain template pilihan user secara utuh (ornamen, ilustrasi, layout), bukan hanya warna dan font;
+- nyaman dipandang: layout dipilih sesuai isi, hierarki huruf mengikuti template, dan ritme slide bervariasi;
+- siap dibawakan: setiap slide punya catatan pembicara;
 - tidak dibatasi jumlah halaman, karena panjang deck ditentukan oleh isi;
 - tetap bisa diedit penuh di PowerPoint atau Google Slides.
 
@@ -237,7 +239,7 @@ Kedua tema menyediakan jenis layout yang sama dengan katalog Slidesgo (Bagian 7)
 - Judul slide berupa klaim, bukan label. Contoh: "Biaya turun 18% setelah otomasi", bukan "Hasil".
 - Angka, nama, dan kutipan hanya dari bahan user atau sumber yang dicantumkan. Kalau data tidak ada, slide ditandai `[perlu data]`, tidak diisi angka karangan.
 - Satu gagasan per slide. Kalau isi melebihi kapasitas slot, slide dipecah; ukuran huruf tidak diperkecil.
-- Narasi panjang dipindah ke speaker notes.
+- Setiap slide punya speaker notes (kecuali daftar pustaka dan penutup): kalimat pembuka, poin yang tidak muat di slide, dan jembatan ke slide berikutnya.
 - Dilarang: emoji, pembuka klise ("Di era digital…", "Mari kita jelajahi…"), konektor basa-basi ("Selain itu,", "Penting untuk dicatat bahwa"), semua slide berisi tepat 3 bullet.
 - Bahasa Indonesia mengikuti panduan humanizer (versi umum, diturunkan dari referensi humanizer repo medis): pangkas nominalisasi bertumpuk, hindari kalkir sintaksis Inggris, hindari personifikasi abstrak.
 - Notasi Unicode bersih (`≥`, `±`, `I²`), tidak ada LaTeX mentah.
@@ -255,6 +257,8 @@ Aturan visual:
 
 - Gaya mengikuti template. Agen tidak menambah kartu, gradien, bayangan, atau shape yang bukan bagian template.
 - Layout yang sama tidak boleh muncul lebih dari 2 kali berturut-turut. Porsi tiap jenis layout dibatasi.
+- Ritme isi: jenis slide yang sama tidak lebih dari 2 kali berturut-turut, dan setelah 3 slide teks ada selingan angka, tabel, proses, atau gambar.
+- Ukuran judul, subjudul, dan isi mengikuti template. Validator tidak memaksakan skala tipografi tertentu (mis. rasio emas), karena perbandingan ukuran sudah dirancang desainer template.
 - Batas aman dan ukuran dihitung dari ukuran slide tiap template, bukan angka tetap.
 - Ukuran huruf minimal diambil dari manifest. Default 10.5 pt.
 
@@ -264,10 +268,11 @@ Validator (wajib lulus sebelum file dikirim):
 2. Slot kosong atau placeholder tidak terpakai.
 3. Overflow teks: estimasi metrik font terhadap ukuran kotak.
 4. Tabrakan antar-shape di luar dekorasi asli template.
-5. Keragaman layout.
-6. Gambar tanpa keterangan sumber.
-7. Slide Thanks ada di akhir (untuk template yang mensyaratkannya).
-8. Render PNG lewat LibreOffice untuk pengecekan visual oleh agen.
+5. Keragaman layout dan ritme jenis slide.
+6. Speaker notes tidak kosong.
+7. Gambar tanpa keterangan sumber.
+8. Slide Thanks ada di akhir (untuk template yang mensyaratkannya).
+9. Render PNG lewat LibreOffice untuk pengecekan visual oleh agen.
 
 ## 12. Panjang deck
 
@@ -330,8 +335,9 @@ Selesai:
 3. Tema `ORI-AKD-01` dan `ORI-PRY-01`.
 4. `AGENTS.md`, `SKILL.md`, referensi arketipe dan anti-slop.
 5. Halaman web GitHub Pages, paket skill ZIP, workflow tes dan rilis.
+6. Speaker notes wajib dan pemeriksaan ritme jenis slide di validator.
 
 Belum:
 
-6. Uji alur penuh di Claude, ChatGPT, dan Gemini.
-7. Template SlidesCarnival di repo, tampil dengan pratinjau di halaman web.
+7. Uji alur penuh di Claude, ChatGPT, dan Gemini.
+8. Template SlidesCarnival di repo, tampil dengan pratinjau di halaman web.

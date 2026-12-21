@@ -25,8 +25,11 @@ from test_inventory import build_fixture  # noqa: E402
 SAMPLE_BODY = "Isi contoh pilar yang cukup panjang untuk dua baris teks."
 
 
+NOTE = "Buka dengan masalah utama, sebut angkanya, lalu arahkan ke slide berikutnya."
+
+
 def process_slide(title, words):
-    return {"type": "process", "title": title,
+    return {"type": "process", "title": title, "notes": NOTE,
             "items": [{"number": f"0{k + 1}", "heading": w, "body": f"Langkah {w.lower()} dijelaskan singkat."}
                       for k, w in enumerate(words)]}
 
@@ -48,7 +51,8 @@ class ValidateTest(unittest.TestCase):
         inv.summarize(m)
         cls.manifest = m
         cls.story = {"slides": [
-            {"type": "cover", "title": "Biaya turun 18% setelah otomasi", "subtitle": "Laporan kuartal III"},
+            {"type": "cover", "title": "Biaya turun 18% setelah otomasi", "subtitle": "Laporan kuartal III",
+             "notes": NOTE},
             process_slide("Tiga langkah otomasi", ["Audit", "Uji", "Rilis"]),
             process_slide("Dua langkah evaluasi", ["Ukur", "Bandingkan"]),
             {"type": "closing", "title": "Terima kasih", "contact": "tim@contoh.id"},
@@ -154,6 +158,40 @@ class ValidateTest(unittest.TestCase):
         self.assertIn("keragaman", checks(F))
         # tanpa laporan build, sidik slide tetap menangkapnya
         self.assertIn("keragaman", checks(vd.validate(out, self.manifest, None)))
+
+    def test_missing_notes_is_error(self):
+        story = {"slides": [dict(self.story["slides"][0]), process_slide("Tiga langkah otomasi", ["Audit", "Uji", "Rilis"]),
+                            dict(self.story["slides"][3])]}
+        del story["slides"][1]["notes"]
+        out = Path(self.tmp.name) / "tanpa-catatan.pptx"
+        rep = self.build(story, out)
+        F = vd.validate(out, self.manifest, rep)
+        errs = [f for f in F.items if f["check"] == "catatan" and f["level"] == "error"]
+        self.assertEqual([f["slide"] for f in errs], [2])
+
+    def test_short_notes_is_warning(self):
+        story = {"slides": [dict(self.story["slides"][0], notes="Buka singkat."), dict(self.story["slides"][3])]}
+        out = Path(self.tmp.name) / "catatan-pendek.pptx"
+        rep = self.build(story, out)
+        F = vd.validate(out, self.manifest, rep)
+        self.assertNotIn("catatan", checks(F))
+        self.assertIn("catatan", checks(F, "warning"))
+
+    def test_rhythm_same_type_warning(self):
+        rep = {"slides": [{"n": k, "source": k, "type": t} for k, t in
+                          enumerate(["cover", "process", "process", "process", "closing"], 1)]}
+        F = vd.Findings()
+        vd.check_rhythm([x["type"] for x in rep["slides"]], F)
+        msgs = F.items
+        self.assertTrue(any("process" in f["message"] and f["slide"] == 4 for f in msgs), msgs)
+
+    def test_rhythm_text_run_warning(self):
+        rep = {"slides": [{"n": k, "source": k, "type": t} for k, t in
+                          enumerate(["cover", "text", "quote", "text", "statement", "stats", "closing"], 1)]}
+        F = vd.Findings()
+        vd.check_rhythm([x["type"] for x in rep["slides"]], F)
+        msgs = F.items
+        self.assertEqual([f["slide"] for f in msgs], [5], msgs)
 
     def test_closing_must_be_last(self):
         path = self.copy_deck("noclose.pptx")

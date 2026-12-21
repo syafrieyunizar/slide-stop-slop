@@ -22,8 +22,8 @@ FRONTMATTER = """---
 name: slidestopslop
 description: >-
   Membuat presentasi PowerPoint (.pptx) yang tidak terbaca seperti buatan AI dari permintaan user,
-  memakai desain template secara utuh (template user, katalog Slidesgo, atau tema orisinal), tanpa
-  batas jumlah slide. Default arketipe medis (laporan kasus, referat, journal reading) dan arketipe
+  memakai desain template secara utuh (template unggahan user atau tema sederhana bawaan), dengan isi
+  yang tertata, ritme slide bervariasi, dan catatan pembicara di setiap slide, tanpa batas jumlah slide. Default arketipe medis (laporan kasus, referat, journal reading) dan arketipe
   umum (pitch, laporan proyek, materi ajar, seminar, sosialisasi, KPI, workshop, rapat). Termasuk
   validator anti-slop dan render pemeriksaan. Gunakan saat user mengetik /slidestopslop, mengirim
   tautan repo syafrieyunizar/slide-stop-slop, atau meminta slide/presentasi/PPTX dengan template.

@@ -42,6 +42,9 @@ STORY = {"slides": [
      "author": "— Pasien poli penyakit dalam"},
     {"type": "closing", "title": "Terima kasih", "subtitle": "Diskusi", "contact": "mutu@rs-contoh.id"},
 ]}
+for _s in STORY["slides"]:
+    if _s["type"] != "closing":
+        _s["notes"] = "Sampaikan poin utama slide ini dengan kalimat sendiri, lalu jembatani ke slide berikutnya."
 
 
 class ThemeTest(unittest.TestCase):

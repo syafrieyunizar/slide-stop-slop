@@ -7,7 +7,7 @@ Catatan untuk agen AI: kalau user memberimu tautan repo ini, baca dan ikuti AGEN
 
 <img src="docs/assets/banner.jpg" alt="Slide Stop Slop" width="720" />
 
-**Presentasi `.pptx` dari AI yang isinya sesuai permintaanmu, desainnya utuh mengikuti template, dan tidak terasa buatan mesin.**
+**Presentasi `.pptx` dari AI yang isinya tertata, nyaman dipandang, dan siap dibawakan, dengan catatan pembicara di setiap slide.**
 
 Skill untuk Claude, ChatGPT, Gemini, dan agen AI lain. Laporan kasus, referat, journal reading, sampai presentasi umum. Jumlah slide mengikuti isi.
 
@@ -124,9 +124,14 @@ Referat astrositoma (22 slide) dengan template [Business Administration School C
 
 ## Fitur
 
-- **Desain template dipakai utuh.** Setiap slide disalin dari slide contoh template, lalu diisi. Font, warna, dan ornamen tidak diubah.
-- **Isi dari kamu, bukan karangan.** Angka dan kutipan hanya dari bahanmu atau sumber yang dicantumkan. Data yang tidak ada ditandai `[perlu data]`.
-- **Validator anti-slop.** Deck diperiksa sebelum dikirim: sisa teks contoh, teks terpotong, layout berulang, gambar tanpa sumber, huruf terlalu kecil, emoji, dan kalimat klise.
+Template hanya sebagian dari hasil. Yang membuat deck nyaman dipandang dan enak dibawakan ada di isinya:
+
+- **Isi dipilih, bukan dijejalkan.** Satu gagasan per slide, judul berupa klaim, dan angka hanya dari bahanmu atau sumber yang dicantumkan. Data yang tidak ada ditandai `[perlu data]`.
+- **Layout mengikuti isi.** Tiga langkah masuk ke slide proses, angka ke slide statistik, perbandingan ke kolom atau tabel. Teks yang tidak muat dipecah ke slide berikutnya, bukan dikecilkan.
+- **Hierarki huruf dari template.** Ukuran judul, subjudul, dan isi tidak diubah, karena perbandingannya sudah dirancang desainer template. Font, warna, dan ornamen juga dipakai utuh.
+- **Ritme tidak monoton.** Jenis slide berganti-ganti. Setelah beberapa slide teks, ada selingan angka, tabel, proses, atau gambar.
+- **Catatan pembicara di setiap slide.** Kalimat pembuka, penjelasan yang tidak muat di slide, dan jembatan ke slide berikutnya. Tinggal dibaca saat latihan.
+- **Validator anti-slop.** Deck diperiksa sebelum dikirim: sisa teks contoh, teks terpotong, layout dan jenis slide berulang, catatan pembicara kosong, gambar tanpa sumber, huruf terlalu kecil, emoji, dan kalimat klise.
 - **Arketipe medis bawaan:** laporan kasus, referat, journal reading (CEBM, CASP, atau format institusi). Topik lain memakai arketipe umum.
 - **Bahasa Indonesia yang wajar** dan sitasi Vancouver.
 - **Keluaran `.pptx`**, bisa diubah ke PDF atau dibuka di Google Slides.

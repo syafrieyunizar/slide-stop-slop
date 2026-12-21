@@ -29,13 +29,15 @@
           "heading": "Kesimpulan",
           "body": "Poin penting untuk praktik"
         }
-      ]
+      ],
+      "notes": "Referat ini terbagi empat bagian. Mulai dari definisi, lalu klasifikasi dan diagnosis, tatalaksana, dan ditutup dengan poin praktis. Perkiraan waktu sekitar 20 menit."
     },
     {
       "type": "section",
       "number": "01",
       "title": "Pendahuluan",
-      "subtitle": "Definisi dan beban penyakit"
+      "subtitle": "Definisi dan beban penyakit",
+      "notes": "Bagian pertama menjawab dua pertanyaan: apa yang disebut astrositoma sekarang, dan seberapa sering kita menemuinya."
     },
     {
       "type": "text",
@@ -53,7 +55,8 @@
       "type": "section",
       "number": "02",
       "title": "Tinjauan Pustaka",
-      "subtitle": "Klasifikasi, patogenesis, dan diagnosis"
+      "subtitle": "Klasifikasi, patogenesis, dan diagnosis",
+      "notes": "Masuk ke inti referat. Di bagian ini kita lihat kenapa klasifikasi WHO 2021 mengubah cara kita mendiagnosis astrositoma."
     },
     {
       "type": "table",
@@ -174,7 +177,8 @@
           "heading": "Visual",
           "body": "Defek lapang pandang, papiledema"
         }
-      ]
+      ],
+      "notes": "Gejala tidak spesifik dan bergantung pada letak tumor. Tekankan kejang sebagai gejala awal tersering, terutama pada astrositoma IDH-mutan derajat rendah. Lanjut ke MRI sebagai pemeriksaan pertama."
     },
     {
       "type": "columns",
@@ -199,7 +203,8 @@
       "type": "section",
       "number": "03",
       "title": "Tatalaksana",
-      "subtitle": "Bedah, radioterapi, dan terapi sistemik"
+      "subtitle": "Bedah, radioterapi, dan terapi sistemik",
+      "notes": "Setelah diagnosis tegak, pertanyaannya berpindah ke terapi. Urutannya selalu bedah dulu, lalu terapi lanjutan sesuai tipe molekuler."
     },
     {
       "type": "process",
@@ -305,18 +310,21 @@
           "heading": "Luas reseksi",
           "body": "Reseksi luas memperpanjang kesintasan"
         }
-      ]
+      ],
+      "notes": "Enam faktor ini dipakai bersama, bukan sendiri-sendiri. Status IDH dan delesi CDKN2A/B paling menentukan karena sudah masuk ke penentuan derajat. Setelah ini masuk ke kesimpulan."
     },
     {
       "type": "section",
       "number": "04",
       "title": "Kesimpulan",
-      "subtitle": "Poin penting untuk praktik klinis"
+      "subtitle": "Poin penting untuk praktik klinis",
+      "notes": "Bagian terakhir merangkum apa yang perlu dibawa pulang ke praktik sehari-hari."
     },
     {
       "type": "text",
       "title": "IDH menentukan diagnosis dan terapi",
-      "body": "- Diagnosis astrositoma wajib menyertakan status IDH dan penanda molekuler lain.\n- MRI mengarahkan, tetapi diagnosis akhir tetap histologi plus molekuler.\n- Reseksi maksimal yang aman adalah langkah awal semua tipe.\n- Terapi lanjutan mengikuti tipe molekuler dan derajat, bukan histologi saja."
+      "body": "- Diagnosis astrositoma wajib menyertakan status IDH dan penanda molekuler lain.\n- MRI mengarahkan, tetapi diagnosis akhir tetap histologi plus molekuler.\n- Reseksi maksimal yang aman adalah langkah awal semua tipe.\n- Terapi lanjutan mengikuti tipe molekuler dan derajat, bukan histologi saja.",
+      "notes": "Ulangi empat poin ini pelan-pelan. Kalau hanya satu yang diingat audiens, pilih yang pertama: tanpa status IDH, diagnosis astrositoma belum lengkap. Setelah itu buka sesi tanya jawab."
     },
     {
       "type": "references",

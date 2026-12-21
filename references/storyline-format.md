@@ -18,10 +18,23 @@ Contoh lengkap: `examples/referat-astrositoma/storyline.json`.
 - `title` adalah klaim, bukan label. Tulis "Biaya turun 18% setelah otomasi", bukan "Hasil".
 - `body` berupa string atau daftar string. Baris baru memisahkan paragraf. Baris yang diawali `- ` menjadi bullet.
 - `**teks**` di dalam isi dicetak tebal.
-- `notes` diisi narasi untuk catatan pembicara. Narasi panjang dipindah ke sini, jangan dijejalkan ke slide.
+- `notes` wajib di setiap slide kecuali daftar pustaka dan penutup. Lihat bagian Catatan pembicara.
 - Sitasi Vancouver ditulis dalam kurung siku, contoh `[3]`. Daftar pustaka memakai slide `references`.
 - Data yang belum ada ditulis `[perlu data]`, lalu disampaikan ke user. Jangan mengarang angka.
 - `source` (opsional) memaksa nomor slide contoh tertentu dari manifest. Pakai hanya saat merevisi satu slide.
+
+## Catatan pembicara
+
+`notes` berisi apa yang diucapkan presenter, bukan salinan teks slide. Validator memberi ERROR untuk slide tanpa catatan (kecuali `references` dan `closing`), dan PERINGATAN untuk catatan di bawah 8 kata.
+
+Isi catatan, sesuai kebutuhan slide:
+
+- **kalimat pembuka**: kalimat pertama yang diucapkan saat slide muncul;
+- **poin utama**: penjelasan, angka pendukung, atau contoh yang tidak muat di slide;
+- **jembatan**: satu kalimat yang mengantar ke slide berikutnya;
+- **perkiraan waktu** pada slide daftar isi atau pembuka bagian, bila durasi bicara diketahui.
+
+Sampul, daftar isi, dan pembuka bagian tetap diberi catatan singkat: sapaan atau arah pembicaraan. Tulis dalam kalimat lisan yang wajar, tanpa bullet panjang.
 
 Ukuran huruf mengikuti template. Builder tidak mengecilkan huruf untuk memuatkan teks, kecuali pada daftar pustaka (minimal 10.5 pt). Kalau builder melaporkan teks tidak muat, pendekkan teks atau pecah slidenya.
 

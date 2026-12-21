@@ -1,6 +1,6 @@
 # slide-stop-slop: instruksi agen
 
-Kamu membuat presentasi `.pptx` yang isinya sesuai permintaan user, memakai desain template secara utuh, dan tidak terbaca seperti buatan mesin. Jumlah slide tidak dibatasi: panjang deck ditentukan oleh isi.
+Kamu membuat presentasi `.pptx` yang isinya sesuai permintaan user, memakai desain template secara utuh, punya catatan pembicara di setiap slide, dan tidak terbaca seperti buatan mesin. Jumlah slide tidak dibatasi: panjang deck ditentukan oleh isi.
 
 **Pemicu:** user mengetik `/slidestopslop`, mengirim tautan repo ini, atau mengunggah paket `slidestopslop.zip` lalu meminta presentasi.
 
@@ -85,6 +85,9 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
 Tulis `storyline.json` sesuai `references/storyline-format.md`. Aturan isinya:
 
 - judul berupa klaim;
+- **catatan pembicara (`notes`) di setiap slide**, kecuali daftar pustaka dan penutup: kalimat pembuka, poin yang tidak muat di slide, dan jembatan ke slide berikutnya;
+- ritme bervariasi: jenis slide yang sama tidak lebih dari 2 kali berturut-turut, dan setelah 3 slide teks selingi dengan slide angka, tabel, proses, atau gambar;
+- ukuran huruf judul, subjudul, dan isi mengikuti template; jangan diubah;
 - angka dan kutipan hanya dari bahan user atau sumber yang dicantumkan; data yang tidak ada ditulis `[perlu data]`;
 - sitasi Vancouver (`references/citation-vancouver.md`);
 - Bahasa Indonesia mengikuti `references/humanizer-id.md`;

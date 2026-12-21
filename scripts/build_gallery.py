@@ -119,7 +119,7 @@ def render() -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slide Stop Slop: presentasi AI tanpa slop</title>
-<meta name="description" content="Skill AI untuk membuat presentasi .pptx yang isinya sesuai permintaan, desainnya utuh mengikuti template, dan tidak terasa buatan mesin.">
+<meta name="description" content="Skill AI untuk membuat presentasi .pptx yang isinya tertata, nyaman dipandang, dan siap dibawakan, dengan catatan pembicara di setiap slide.">
 <meta property="og:title" content="Slide Stop Slop">
 <meta property="og:description" content="Presentasi .pptx dari AI tanpa slop. Unduh skill, pilih template, ketik /slidestopslop.">
 <meta property="og:image" content="{PAGES_URL}assets/banner.jpg">
@@ -135,7 +135,7 @@ def render() -> str:
   <img src="assets/logo.png" alt="Logo Slide Stop Slop" width="220" height="220">
   <div>
     <h1>Slide <span>Stop</span> Slop</h1>
-    <p>Presentasi .pptx dari AI yang isinya sesuai permintaanmu, desainnya utuh mengikuti template, dan tidak terasa buatan mesin.</p>
+    <p>Presentasi .pptx dari AI yang isinya tertata, nyaman dipandang, dan siap dibawakan, dengan catatan pembicara di setiap slide.</p>
     <div class="actions">
       <a class="btn primary" href="{DOWNLOAD_URL}">Unduh skill (slidestopslop.zip)</a>
       <a class="btn ghost" href="{REPO_URL}" rel="noopener">Lihat di GitHub</a>

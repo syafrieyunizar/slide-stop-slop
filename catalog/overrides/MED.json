@@ -1,0 +1,26 @@
+{
+  "meta": {"closing_title": "Diskusi"},
+  "slides": {
+    "3": {"slots": {"930": {"role": "heading"}}, "reason": "Daftar isi berisi nomor dan judul singkat."},
+    "10": {
+      "role": "stats_3",
+      "reason": "Tiga angka dengan keterangan tepat di bawahnya, tanpa judul.",
+      "slots": {"1165": {"role": "body"}, "1167": {"role": "body"}, "1170": {"role": "body"}},
+      "items": {
+        "layout": "column", "rows": 3, "cols": 1, "staggered": false, "ordered_by": "position",
+        "items": [
+          {"anchor": 1168, "members": [1168, 1165]},
+          {"anchor": 1166, "members": [1166, 1167]},
+          {"anchor": 1169, "members": [1169, 1170]}
+        ]
+      }
+    },
+    "12": {"action": "drop", "reason": "Peta dengan data contoh yang tidak dapat diisi otomatis."},
+    "13": {"action": "drop", "reason": "Grafik bawaan belum didukung."},
+    "15": {"role": "process", "min_items": 8, "max_items": 8, "reason": "Garis waktu dengan delapan titik tetap."},
+    "16": {"action": "drop", "reason": "Teks diagram 10 pt di bawah batas 10,5 pt."},
+    "18": {"action": "drop", "reason": "Tabel dan grafik contoh saling terkait."},
+    "19": {"action": "drop", "reason": "Tabel dan kesimpulan membutuhkan pemetaan terpisah."},
+    "20": {"remove_decor": [1616, 1621, 1630], "reason": "Hapus ikon akun contoh dan pertahankan atribusi di layout."}
+  }
+}

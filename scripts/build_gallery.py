@@ -2,8 +2,7 @@
 """Bangun halaman web GitHub Pages (docs/index.html).
 
 Halaman berisi tombol unduh skill, cara pasang per agen, cara pakai, dan cara
-mendapatkan template. Katalog internal (catalog/) tidak ditampilkan: user tidak
-perlu kode template. Tidak ada file atau gambar template pihak ketiga. Logo dan
+mendapatkan template. Contoh tata letak MED dibuat sendiri dengan SVG. Tidak ada file atau gambar template pihak ketiga. Logo dan
 favicon ada di docs/assets/.
 
 Contoh:
@@ -13,6 +12,8 @@ Contoh:
 from __future__ import annotations
 
 import argparse
+import json
+from html import escape
 import sys
 from pathlib import Path
 
@@ -79,8 +80,18 @@ a{color:var(--accent)}
 .panel[hidden]{display:none}
 .note{border-left:3px solid var(--red);padding:10px 14px;background:var(--card);margin-top:20px}
 .note p{margin:0;color:var(--ink)}
+.template-card{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 24px}
+.template-card h3{font-size:23px;line-height:1.2;margin:12px 0}
+.template-card svg{width:100%;display:block;border-radius:9px}
+.template-card code{overflow-wrap:anywhere;line-height:1.7}
+.template-card small{color:var(--muted);display:block;margin-top:10px}
+.badge{display:inline-block;color:white;background:#11696e;padding:3px 10px;border-radius:6px;font-weight:700}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.choices button{cursor:pointer;border:1px solid var(--line);padding:7px 12px;font:inherit;font-size:14px;border-radius:18px;background:white;color:var(--ink)}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
 footer{margin-top:40px;font-size:14px;color:var(--muted)}
 @media (max-width:720px){
+  .template-card{grid-template-columns:100%;padding:14px;gap:16px}
   .hero .wrap{flex-direction:column;text-align:center;padding:32px 20px 40px;gap:20px}
   .hero img{width:150px}
   .hero h1{font-size:34px}
@@ -93,6 +104,13 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}
 """
 
 JS = """
+const views=document.querySelectorAll('#med .choices button');
+views.forEach(button=>button.addEventListener('click',()=>{
+  views.forEach(view=>{
+    view.setAttribute('aria-pressed',view===button);
+    document.getElementById(view.getAttribute('aria-controls')).hidden=view!==button;
+  });
+}));
 const tabs=[...document.querySelectorAll('.tabs button')];
 tabs.forEach(t=>t.addEventListener('click',()=>{
   tabs.forEach(x=>x.setAttribute('aria-selected',x===t));
@@ -110,6 +128,58 @@ def install_html() -> str:
         items = "".join(f"<li>{st}</li>" for st in steps)
         panels.append(f'<div class="panel" role="tabpanel" id="pasang-{key}"{hidden}><ol>{items}</ol></div>')
     return f'<div class="tabs" role="tablist">{"".join(tabs)}</div>\n' + "\n".join(panels)
+
+
+def med_html() -> str:
+    catalog = json.loads((ROOT / "catalog/catalog.json").read_text(encoding="utf-8"))
+    med = next(t for t in catalog["templates"] if t["code"] == "MED")
+    # Ilustrasi orisinal dan teks contoh. Gambar dari PPTX tidak dimuat.
+    examples = [
+        ("Sampul", """
+          <circle cx="600" cy="323" r="218" fill="#cbe6e7"/>
+          <path fill="#f98585" d="M590 344L472 224C402 144 513 59 590 148C667 59 778 144 708 224Z"/>
+          <path fill="none" stroke="white" stroke-width="11" stroke-linejoin="round" d="M455 209H538L564 169L599 256L627 209H728"/>
+          <text x="60" y="179" font-size="52" font-weight="bold">Kesehatan</text>
+          <text x="60" y="237" font-size="52" font-weight="bold">jantung</text>
+          <text x="62" y="289" font-size="23">Edukasi pasien</text>"""),
+        ("Agenda", """
+          <text x="60" y="81" font-size="36" font-weight="bold">Agenda konsultasi</text>""" +
+         "".join(f'<text x="{65+i//3*370}" y="{171+i%3*95}" fill="#137c80" font-size="32" font-weight="bold">0{i+1}</text>'
+                 f'<text x="{127+i//3*370}" y="{170+i%3*95}" font-size="24">{title}</text>'
+                 for i, title in enumerate(["Keluhan", "Riwayat", "Pemeriksaan", "Hasil", "Rencana", "Diskusi"]))),
+        ("Dua kolom", """
+          <text x="60" y="81" font-size="36" font-weight="bold">Persiapan konsultasi</text>
+          <path stroke="#15999d" stroke-width="7" d="M65 183h55M420 183h55"/>
+          <text x="65" y="237" font-size="28" font-weight="bold">Catat keluhan</text>
+          <text x="65" y="285" font-size="22">Kapan keluhan muncul?</text>
+          <text x="65" y="319" font-size="22">Berapa lama berlangsung?</text>
+          <text x="420" y="237" font-size="28" font-weight="bold">Bawa daftar obat</text>
+          <text x="420" y="285" font-size="22">Tuliskan nama obat, dosis,</text>
+          <text x="420" y="319" font-size="22">dan jadwal minum.</text>"""),
+    ]
+    panels, buttons = [], []
+    for i, (label, drawing) in enumerate(examples):
+        hidden = " hidden" if i else ""
+        pressed = "false" if i else "true"
+        panels.append(f'<div id="med-{i}"{hidden}><svg viewBox="0 0 800 450" role="img" aria-label="Contoh {label}" fill="#191919">'
+                      f'<rect width="800" height="450" fill="#efefef"/>{drawing}</svg></div>')
+        buttons.append(f'<button type="button" aria-pressed="{pressed}" aria-controls="med-{i}">{label}</button>')
+    return f"""<article class="template-card" id="med">
+  <div>
+    {"".join(panels)}
+    <div class="choices" role="group" aria-label="Pilih contoh tata letak">{"".join(buttons)}</div>
+    <small>Ilustrasi tata letak. Untuk melihat slide asli, lampirkan file dan ketik <code>/slidestopslop MED preview</code>.</small>
+  </div>
+  <div>
+    <span class="badge">MED</span> &nbsp; Medis · 16:9 · Slidesgo
+    <h3>{escape(med["name"])}</h3>
+    <p>Cocok untuk {escape(", ".join(med["fits"]))}.</p>
+    <p><a href="{escape(med["source_url"])}" rel="noopener">Cari template di Slidesgo</a></p>
+    <p>Unduh versi PowerPoint, lampirkan di chat, lalu coba perintah ini.</p>
+    <code>/slidestopslop MED Buat presentasi edukasi pasien tentang kesehatan jantung.</code>
+    <small>File template terpisah dari paket skill. Slide kredit tetap di akhir.</small>
+  </div>
+</article>"""
 
 
 def render() -> str:
@@ -138,6 +208,7 @@ def render() -> str:
     <p>Presentasi .pptx dari AI yang isinya tertata, nyaman dipandang, dan siap dibawakan, dengan catatan pembicara di setiap slide.</p>
     <div class="actions">
       <a class="btn primary" href="{DOWNLOAD_URL}">Unduh skill (slidestopslop.zip)</a>
+      <a class="btn ghost" href="#med">Pratinjau MED</a>
       <a class="btn ghost" href="{REPO_URL}" rel="noopener">Lihat di GitHub</a>
     </div>
     <p class="hint">Gratis, MIT. Untuk Claude, Gemini, ChatGPT, dan agen AI lain.</p>
@@ -157,6 +228,7 @@ def render() -> str:
 </ol>
 
 <h2 id="template">Template</h2>
+{med_html()}
 <p>Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.</p>
 <ol>
   <li><strong>Punya template sendiri?</strong> Unggah file <code>.pptx</code>-nya.</li>

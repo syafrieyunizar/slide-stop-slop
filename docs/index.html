@@ -43,8 +43,18 @@ a{color:var(--accent)}
 .panel[hidden]{display:none}
 .note{border-left:3px solid var(--red);padding:10px 14px;background:var(--card);margin-top:20px}
 .note p{margin:0;color:var(--ink)}
+.template-card{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 24px}
+.template-card h3{font-size:23px;line-height:1.2;margin:12px 0}
+.template-card svg{width:100%;display:block;border-radius:9px}
+.template-card code{overflow-wrap:anywhere;line-height:1.7}
+.template-card small{color:var(--muted);display:block;margin-top:10px}
+.badge{display:inline-block;color:white;background:#11696e;padding:3px 10px;border-radius:6px;font-weight:700}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.choices button{cursor:pointer;border:1px solid var(--line);padding:7px 12px;font:inherit;font-size:14px;border-radius:18px;background:white;color:var(--ink)}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
 footer{margin-top:40px;font-size:14px;color:var(--muted)}
 @media (max-width:720px){
+  .template-card{grid-template-columns:100%;padding:14px;gap:16px}
   .hero .wrap{flex-direction:column;text-align:center;padding:32px 20px 40px;gap:20px}
   .hero img{width:150px}
   .hero h1{font-size:34px}
@@ -65,6 +75,7 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}
     <p>Presentasi .pptx dari AI yang isinya tertata, nyaman dipandang, dan siap dibawakan, dengan catatan pembicara di setiap slide.</p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip">Unduh skill (slidestopslop.zip)</a>
+      <a class="btn ghost" href="#med">Pratinjau MED</a>
       <a class="btn ghost" href="https://github.com/syafrieyunizar/slide-stop-slop" rel="noopener">Lihat di GitHub</a>
     </div>
     <p class="hint">Gratis, MIT. Untuk Claude, Gemini, ChatGPT, dan agen AI lain.</p>
@@ -88,6 +99,37 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}
 </ol>
 
 <h2 id="template">Template</h2>
+<article class="template-card" id="med">
+  <div>
+    <div id="med-0"><svg viewBox="0 0 800 450" role="img" aria-label="Contoh Sampul" fill="#191919"><rect width="800" height="450" fill="#efefef"/>
+          <circle cx="600" cy="323" r="218" fill="#cbe6e7"/>
+          <path fill="#f98585" d="M590 344L472 224C402 144 513 59 590 148C667 59 778 144 708 224Z"/>
+          <path fill="none" stroke="white" stroke-width="11" stroke-linejoin="round" d="M455 209H538L564 169L599 256L627 209H728"/>
+          <text x="60" y="179" font-size="52" font-weight="bold">Kesehatan</text>
+          <text x="60" y="237" font-size="52" font-weight="bold">jantung</text>
+          <text x="62" y="289" font-size="23">Edukasi pasien</text></svg></div><div id="med-1" hidden><svg viewBox="0 0 800 450" role="img" aria-label="Contoh Agenda" fill="#191919"><rect width="800" height="450" fill="#efefef"/>
+          <text x="60" y="81" font-size="36" font-weight="bold">Agenda konsultasi</text><text x="65" y="171" fill="#137c80" font-size="32" font-weight="bold">01</text><text x="127" y="170" font-size="24">Keluhan</text><text x="65" y="266" fill="#137c80" font-size="32" font-weight="bold">02</text><text x="127" y="265" font-size="24">Riwayat</text><text x="65" y="361" fill="#137c80" font-size="32" font-weight="bold">03</text><text x="127" y="360" font-size="24">Pemeriksaan</text><text x="435" y="171" fill="#137c80" font-size="32" font-weight="bold">04</text><text x="497" y="170" font-size="24">Hasil</text><text x="435" y="266" fill="#137c80" font-size="32" font-weight="bold">05</text><text x="497" y="265" font-size="24">Rencana</text><text x="435" y="361" fill="#137c80" font-size="32" font-weight="bold">06</text><text x="497" y="360" font-size="24">Diskusi</text></svg></div><div id="med-2" hidden><svg viewBox="0 0 800 450" role="img" aria-label="Contoh Dua kolom" fill="#191919"><rect width="800" height="450" fill="#efefef"/>
+          <text x="60" y="81" font-size="36" font-weight="bold">Persiapan konsultasi</text>
+          <path stroke="#15999d" stroke-width="7" d="M65 183h55M420 183h55"/>
+          <text x="65" y="237" font-size="28" font-weight="bold">Catat keluhan</text>
+          <text x="65" y="285" font-size="22">Kapan keluhan muncul?</text>
+          <text x="65" y="319" font-size="22">Berapa lama berlangsung?</text>
+          <text x="420" y="237" font-size="28" font-weight="bold">Bawa daftar obat</text>
+          <text x="420" y="285" font-size="22">Tuliskan nama obat, dosis,</text>
+          <text x="420" y="319" font-size="22">dan jadwal minum.</text></svg></div>
+    <div class="choices" role="group" aria-label="Pilih contoh tata letak"><button type="button" aria-pressed="true" aria-controls="med-0">Sampul</button><button type="button" aria-pressed="false" aria-controls="med-1">Agenda</button><button type="button" aria-pressed="false" aria-controls="med-2">Dua kolom</button></div>
+    <small>Ilustrasi tata letak. Untuk melihat slide asli, lampirkan file dan ketik <code>/slidestopslop MED preview</code>.</small>
+  </div>
+  <div>
+    <span class="badge">MED</span> &nbsp; Medis · 16:9 · Slidesgo
+    <h3>Disease Theme with Medical Characters</h3>
+    <p>Cocok untuk laporan kasus, referat, edukasi pasien.</p>
+    <p><a href="https://slidesgo.com/search?q=Disease+Theme+with+Medical+Characters" rel="noopener">Cari template di Slidesgo</a></p>
+    <p>Unduh versi PowerPoint, lampirkan di chat, lalu coba perintah ini.</p>
+    <code>/slidestopslop MED Buat presentasi edukasi pasien tentang kesehatan jantung.</code>
+    <small>File template terpisah dari paket skill. Slide kredit tetap di akhir.</small>
+  </div>
+</article>
 <p>Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.</p>
 <ol>
   <li><strong>Punya template sendiri?</strong> Unggah file <code>.pptx</code>-nya.</li>
@@ -104,6 +146,13 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}
 </footer>
 </main>
 <script>
+const views=document.querySelectorAll('#med .choices button');
+views.forEach(button=>button.addEventListener('click',()=>{
+  views.forEach(view=>{
+    view.setAttribute('aria-pressed',view===button);
+    document.getElementById(view.getAttribute('aria-controls')).hidden=view!==button;
+  });
+}));
 const tabs=[...document.querySelectorAll('.tabs button')];
 tabs.forEach(t=>t.addEventListener('click',()=>{
   tabs.forEach(x=>x.setAttribute('aria-selected',x===t));

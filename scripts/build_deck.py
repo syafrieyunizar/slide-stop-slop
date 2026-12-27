@@ -731,7 +731,8 @@ def build(template: Path, manifest: dict, story: dict, out: Path, base_dir: Path
     slides_spec = expand_references(story["slides"], manifest)
     closing_src = next((s for s in manifest["slides"] if s["action"] == "keep_last"), None)
     if closing_src and not any(s["type"] == "closing" for s in slides_spec):
-        slides_spec.append({"type": "closing", "title": story.get("closing_title", "Terima kasih")})
+        title = story.get("closing_title", manifest.get("closing_title", "Terima kasih"))
+        slides_spec.append({"type": "closing", "title": title})
     # penutup selalu paling akhir
     slides_spec = [s for s in slides_spec if s["type"] != "closing"] + \
                   [s for s in slides_spec if s["type"] == "closing"]
@@ -770,16 +771,34 @@ def build(template: Path, manifest: dict, story: dict, out: Path, base_dir: Path
     return report
 
 
+def load_manifest(value: Path, template: Path) -> dict:
+    """Terima path seperti biasa atau kode katalog untuk template unggahan."""
+    if value.is_file() or value.suffix or value.parent != Path("."):
+        return json.loads(value.read_text(encoding="utf-8"))
+    catalog = Path(__file__).resolve().parents[1] / "catalog"
+    entries = json.loads((catalog / "catalog.json").read_text(encoding="utf-8"))
+    code = value.name.upper()
+    entry = next((t for t in entries["templates"] if t["code"] == code), None)
+    if not entry:
+        raise BuildError(f"kode template tidak dikenal: {code}")
+    manifest = json.loads((catalog / entry["manifest"]).read_text(encoding="utf-8"))
+    prs = Presentation(str(template))
+    fp = inv.fingerprint(prs, inv.emu_in(prs.slide_width), inv.emu_in(prs.slide_height))
+    if fp["layout_sequence_sha256"] != manifest["fingerprint"]["layout_sequence_sha256"]:
+        raise BuildError(f"template tidak cocok dengan {code}. Periksa dengan scripts/match_template.py.")
+    return manifest
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("template", type=Path)
-    ap.add_argument("manifest", type=Path)
+    ap.add_argument("manifest", type=Path, help="path manifest JSON atau kode katalog, misalnya MED")
     ap.add_argument("storyline", type=Path)
     ap.add_argument("-o", "--output", type=Path, required=True)
     args = ap.parse_args(argv)
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     story = json.loads(args.storyline.read_text(encoding="utf-8"))
     try:
+        manifest = load_manifest(args.manifest, args.template)
         report = build(args.template, manifest, story, args.output, args.storyline.parent)
     except BuildError as e:
         print(f"[ERROR] {e}", file=sys.stderr)

@@ -223,6 +223,7 @@ def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) ->
     keep_last_src = set(((manifest or {}).get("summary") or {}).get("keep_last") or [])
     min_font = float((manifest or {}).get("min_font_pt") or min_font_pt)
 
+    sources = {s["index"]: s for s in (manifest or {}).get("slides", [])}
     bullet_counts = []
     titles = {}
     for n, slide in enumerate(slides, start=1):
@@ -377,7 +378,11 @@ def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) ->
             bullet_counts.append(bullets)
         title = rs.get("title")
         if title is None and slide.shapes.title is not None and slide.shapes.title.has_text_frame:
-            title = slide.shapes.title.text_frame.text
+            # MED memakai placeholder TITLE untuk angka, tanpa judul slide.
+            placeholder = slide.shapes.title
+            slots = sources.get(rs.get("source"), {}).get("slots", [])
+            if not any(s["id"] == placeholder.shape_id and s["role"] == "number" for s in slots):
+                title = placeholder.text_frame.text
         if title:
             key = re.sub(r"\s*\(lanjutan\)\s*$", "", title.strip().lower())
             titles.setdefault(key, []).append(n)

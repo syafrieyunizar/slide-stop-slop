@@ -14,6 +14,19 @@
   "contact_for_more_templates": "https://instagram.com/syafrieyunizar",
   "templates": [
     {
+      "code": "MED",
+      "name": "Disease Theme with Medical Characters",
+      "category": "MED",
+      "source": "Slidesgo",
+      "source_url": "https://slidesgo.com/search?q=Disease+Theme+with+Medical+Characters",
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [10.0, 5.625],
+      "colors": ["#15999D", "#9ECDD3", "#C1A5CD", "#F98585", "#FAE298"],
+      "fonts": ["Archivo", "Nunito"],
+      "fits": ["laporan kasus", "referat", "edukasi pasien"],
+      "manifest": "manifests/MED.json"
+    },
+    {
       "code": "AKD-001",
       "name": "Business Administration School Center",
       "category": "AKD",

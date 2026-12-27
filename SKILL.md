@@ -42,6 +42,13 @@ LibreOffice (`soffice`) dan `pdftoppm` dipakai untuk render pemeriksaan dan PDF.
 
 Semua perintah di bawah dijalankan dari folder repo.
 
+## Kode publik MED
+
+- `/slidestopslop MED` memilih *Disease Theme with Medical Characters* dari Slidesgo. Kenali juga `med` sebagai argumen pertama. Kode ini memilih manifest, file PowerPoint tetap berasal dari user.
+- Periksa unggahan dengan `python3 scripts/match_template.py unggahan.pptx`. Kalau belum ada file yang cocok, minta user mengunggah versi PowerPoint asli. Berikan nama lengkap dan tautan pencarian `https://slidesgo.com/search?q=Disease+Theme+with+Medical+Characters`. Jangan mengganti pilihan MED dengan tema lain tanpa persetujuan.
+- Untuk `/slidestopslop MED preview` atau permintaan pratinjau MED, cukup tampilkan pratinjau tanpa kalibrasi atau pembuatan deck. Setelah file cocok, jalankan `python3 scripts/render_preview.py unggahan.pptx -o preview-med/ --dpi 35` di folder keluaran baru. Tampilkan `sheet-1.png` dan `sheet-2.png` secara privat di chat. Sebutkan bahwa slide 20 memuat kredit dan slide 21 ke atas berisi materi pendukung. Jangan publikasikan hasil render. Jika alat render tidak tersedia, jelaskan keterbatasannya.
+- Untuk membuat presentasi, lanjutkan kalibrasi biasa dengan pilihan template ini. Gunakan `python3 scripts/build_deck.py unggahan.pptx MED storyline.json -o deck.pptx`. Untuk daftar isi, pakai 2–6 judul pendek tanpa isi. Untuk statistik, pakai 2–3 pasangan angka dan keterangan tanpa judul. Untuk lini masa, gunakan 8 item dengan `heading` saja. Biarkan builder menambahkan penutup “Diskusi” dan kredit secara otomatis.
+
 ## 1. Turn pertama: pahami dulu, jangan langsung membuat slide
 
 Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn pertama berisi hal berikut dan belum membangun deck.
@@ -60,7 +67,7 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
    - `ragu`: tanya user apakah file itu template desain atau contoh format slide. Jangan menebak.
 
    PDF, DOCX, XLSX, dan gambar adalah bahan isi.
-3. **Kalau belum ada template desain**, sarankan dalam satu pesan dengan urutan ini. Jangan menyebut kode template ke user: semua template diunduh manual dan disebut dengan namanya.
+3. **Kalau belum ada template desain**, sarankan dalam satu pesan dengan urutan ini. Sebutkan template dengan namanya. Kode publik MED mengikuti petunjuk di atas.
    1. **Unggah template `.pptx` milik sendiri** ke chat, kalau ada.
    2. **Unduh manual dari Slidesmania, Showeet, atau Slidesgo**, lalu unggah ke chat. Pilihkan 2–3 template yang cocok dengan topik dan audiens. Untuk tiap template, tulis nama, tautan halamannya, satu alasan singkat (nuansa warna, jenis slide yang tersedia), dan catatan lisensi pendek (mis. "gratis, cantumkan kredit").
       - Sarankan hanya template yang:
@@ -90,7 +97,7 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
 
 ### 2.1 Siapkan manifest template
 
-`match_template.py` mencocokkan template yang diunggah dengan manifest yang sudah diperiksa manual di `catalog/`. Katalog ini hanya untuk internal: jangan menyebut kodenya ke user.
+`match_template.py` mencocokkan template yang diunggah dengan manifest yang sudah diperiksa manual di `catalog/`. Hanya kode MED yang ditampilkan kepada user.
 
 - Kalau `match_template.py` menemukan yang cocok, pakai manifest yang disebutkannya (`catalog/manifests/<KODE>.json`).
 - Tema sederhana bawaan: template `themes/<KODE>.pptx`, manifest `catalog/manifests/<KODE>.json`.

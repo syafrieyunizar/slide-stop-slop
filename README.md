@@ -104,6 +104,16 @@ Jawab **"lanjut otomatis"** kalau ingin langsung jadi dengan pengaturan bawaan.
 
 ### Template
 
+**MED · Disease Theme with Medical Characters** dari Slidesgo
+
+Lihat [contoh tata letak MED](https://syafrieyunizar.github.io/slide-stop-slop/#med) atau [cari template di Slidesgo](https://slidesgo.com/search?q=Disease+Theme+with+Medical+Characters). Unduh versi PowerPoint lalu unggah ke chat. File asli dan ilustrasi Slidesgo tidak disertakan dalam paket.
+
+- `/slidestopslop MED preview` menampilkan pratinjau slide dari file yang kamu unggah. Fitur ini memerlukan LibreOffice dan Poppler.
+- `/slidestopslop MED Buat referat tentang asma untuk mahasiswa kedokteran` memakai template tersebut dan mempertahankan kredit di akhir.
+- Dari terminal, gunakan `python3 scripts/build_deck.py unggahan.pptx MED storyline.json -o deck.pptx`. Kode menggantikan argumen path manifest.
+
+#### Pilihan template lainnya
+
 Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.
 
 1. **Punya template sendiri?** Unggah `.pptx`-nya ke chat.
@@ -112,7 +122,7 @@ Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen m
 
 Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih agen ke DM Instagram [@syafrieyunizar](https://instagram.com/syafrieyunizar), nanti dibantu download-kan. Khusus template gratis, bukan premium.
 
-Kalau kamu menjawab "lanjut otomatis" tanpa template, deck memakai tema sederhana bawaan. Deck bisa dibangun ulang kapan saja setelah kamu mengunggah template.
+Kalau kamu menjawab "lanjut otomatis" tanpa memilih atau mengunggah template, deck memakai tema sederhana bawaan. Deck bisa dibangun ulang kapan saja setelah kamu mengunggah template.
 
 ---
 

@@ -74,7 +74,7 @@ User mengetik `/slidestopslop` dan menyertakan permintaan. Lampiran bisa ada, bi
    4. Penutup santai: "Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih ke DM Instagram @syafrieyunizar, nanti dibantu download-kan. Khusus template gratis, bukan premium." Pemilik repo hanya membantu mengunduh; pemilihan template tetap oleh agen.
    5. Kalau user menjawab "lanjut otomatis" tanpa template, agen memakai tema sederhana bawaan (Bagian 9) dan menyampaikan bahwa deck bisa dibangun ulang setelah template diunggah. Tema bawaan baru ditahan dulu sampai tampilannya tidak terasa generik.
 
-   Agen tidak menyebut kode template ke user. Katalog (`catalog/`) hanya untuk internal: `match_template.py` mengenali template yang sudah punya manifest teruji dari sidik strukturnya. Template lain dibuatkan manifest otomatis. Halaman web tidak lagi menampilkan katalog, karena daftar tanpa pratinjau tidak membantu user memilih.
+   Hanya MED yang menjadi kode publik. Untuk semua entri katalog, `match_template.py` mengenali template yang sudah punya manifest teruji dari sidik strukturnya. Template lain dibuatkan manifest otomatis. Halaman web menampilkan ilustrasi tata letak MED. Pratinjau asli dibuat secara privat dari unggahan user.
 
    Agen menulis setiap URL di dalam backtick, karena sebagian aplikasi chat (mis. Gemini) mengganti URL yang belum terindeks dengan "[invalid URL]".
 4. Agen mengajukan pertanyaan kalibrasi singkat. Semua punya nilai default:
@@ -185,7 +185,7 @@ Paket ikon template dipakai sebagai pustaka aset (ikon digandakan dari slide iko
 
 ## 8. Katalog internal dan halaman web
 
-Katalog hanya dipakai di dalam: kode template tidak ditampilkan ke user. Format kode: `KAT-NNN`.
+Format kode internal umumnya `KAT-NNN`. Kode publik `MED` merupakan pilihan eksplisit untuk satu template medis.
 
 | Kode | Kategori |
 |---|---|
@@ -203,6 +203,7 @@ Isi awal:
 
 | Kode | Nama | Sumber |
 |---|---|---|
+| `MED` | Disease Theme with Medical Characters | Slidesgo |
 | `AKD-001` | Business Administration School Center | Slidesgo |
 | `PRY-001` | Industrial Preliminary Project | Slidesgo |
 
@@ -211,9 +212,8 @@ Isi entri katalog: kode, nama, kategori, sumber, tautan resmi, swatch warna, fon
 Halaman web GitHub Pages:
 
 - logo, tombol unduh skill, cara pasang per agen, cara pakai, dan cara mendapatkan template;
-- tidak menampilkan katalog: daftar kode tanpa pratinjau tidak membantu user memilih;
+- menampilkan kartu MED dengan ilustrasi orisinal dan tautan pencarian Slidesgo;
 - tidak meng-host screenshot atau file template pihak ketiga;
-- katalog dengan pratinjau baru ditampilkan setelah ada template yang boleh disimpan di repo (rencana: SlidesCarnival berlisensi CC BY);
 - catatan: bantuan download template Slidesgo gratis lewat DM Instagram @syafrieyunizar, dengan mengirim link template yang sudah dipilih agen.
 
 ## 9. Tema orisinal buatan kode

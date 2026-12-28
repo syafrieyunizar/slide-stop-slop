@@ -44,7 +44,7 @@ async def lifespan(server):
 mcp = FastMCP("Slide Stop Slop", host="127.0.0.1", port=8787,
     instructions="Untuk PPTX, ambil get_skill(main), get_template dan manifest. Siapkan font sesuai font_workflow sebelum membuat dan merender. Teruskan version yang sama ke setiap tool. Agent pengguna mengolah dokumen, membuat dan memvalidasi PPTX sendiri. Jangan kirim dokumen pengguna ke layanan ini.",
     streamable_http_path=PATH, stateless_http=True, json_response=True,
-    max_request_body_size=32768, lifespan=lifespan)
+    max_request_body_size=32768)
 readonly = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True)
 
 class Catalog:
@@ -148,6 +148,15 @@ def get_skill(section: Literal["main","medical","general","storyline","anti_slop
         workflow="Gunakan file dari commit ini saja. Tinjau kode sebelum eksekusi di lingkungan agent. Jangan gunakan ZIP latest.")
 
 app = mcp.streamable_http_app()
+# Stateless MCP creates a session for every POST. Sync once per ASGI worker.
+transport_lifespan = app.router.lifespan_context
+
+@asynccontextmanager
+async def worker_lifespan(application):
+    async with lifespan(application), transport_lifespan(application) as state:
+        yield state
+
+app.router.lifespan_context = worker_lifespan
 requests = deque()
 
 from starlette.middleware.base import BaseHTTPMiddleware

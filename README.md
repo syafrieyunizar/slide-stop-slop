@@ -20,7 +20,7 @@ Skill untuk Claude, ChatGPT, Gemini, dan agen AI lain. Laporan kasus, referat, j
 
 <a href="https://github.com/syafrieyunizar/slide-stop-slop/releases/latest/download/slidestopslop.zip"><img src="https://img.shields.io/badge/UNDUH%20SKILL-slidestopslop.zip-E63946?style=for-the-badge" alt="Unduh slidestopslop.zip" height="44" /></a>
 
-[Cara pasang](#cara-pasang) · [Cara pakai](#cara-pakai) · [Halaman web](https://syafrieyunizar.github.io/slide-stop-slop/) · [Contoh hasil](#contoh-hasil) · [Pengelola repo](#pengelola-repo)
+[Hubungkan MCP](#menghubungkan-mcp-publik) · [Pasang ZIP](#cara-pasang) · [Cara pakai](#cara-pakai) · [Halaman web](https://syafrieyunizar.github.io/slide-stop-slop/) · [Contoh hasil](#contoh-hasil) · [Pengelola repo](#pengelola-repo)
 
 </div>
 
@@ -29,14 +29,28 @@ Skill untuk Claude, ChatGPT, Gemini, dan agen AI lain. Laporan kasus, referat, j
 
 ---
 
-## Mulai dari sini
+## Menghubungkan MCP publik
 
-Ingin membuat PowerPoint dari dokumen? Pilih salah satu cara berikut.
+**MCP Slide Stop Slop sudah aktif.** Dengan satu koneksi, aplikasi AI kamu bisa mengambil desain PowerPoint dan panduan pembuatannya. Kamu tidak perlu mengunduh ZIP atau memasang Python untuk menghubungkan layanan ini.
 
-- **Pakai aplikasi AI yang sudah terhubung ke Slide Stop Slop lewat MCP?** Langsung ketik contoh permintaan di bawah. MCP adalah penghubung yang membantu AI mengambil desain dan panduan dari GitHub.
-- **Belum punya koneksi MCP?** Ikuti [cara pasang skill ZIP](#cara-pasang). Fitur persiapan font otomatis di bawah tersedia lewat MCP. ZIP rilis lama bisa memiliki pilihan desain yang lebih sedikit.
+1. Buka **Pengaturan** di aplikasi AI yang mendukung **MCP jarak jauh** (*remote MCP*). Cari menu **Konektor**, **Integrasi**, atau **MCP**. Nama menu bisa berbeda di tiap aplikasi.
+2. Pilih **Tambah koneksi** atau **Tambah server MCP**. Jika ada pilihan antara server lokal dan jarak jauh, pilih **jarak jauh**.
+3. Beri nama **Slide Stop Slop**. Salin alamat ini ke kolom **URL server**.
 
-**Status MCP saat ini** — tersedia untuk penggunaan lokal. Layanan publik MagicSOAP belum aktif. [Panduan menjalankan MCP di komputer sendiri](mcp/README.md).
+```text
+https://magicsoap.ai.id/slidestopslop/mcp
+```
+
+4. Jika aplikasi menanyakan jenis koneksi, pilih **Streamable HTTP**. Untuk autentikasi, pilih **None** atau **Tanpa autentikasi**. Kosongkan kolom API key.
+5. Simpan, lalu aktifkan **Slide Stop Slop** di percakapan baru. Ketik **“Gunakan Slide Stop Slop untuk menampilkan katalog desain.”** Jika muncul daftar desain dengan kode seperti **MED** dan **SCH**, koneksi berhasil.
+
+**Jika belum tersambung**
+
+- Tempel alamat lengkap sampai `/mcp` di pengaturan aplikasi. Membukanya langsung di browser bisa menghasilkan pesan kesalahan karena alamat ini khusus untuk komunikasi antarprogram.
+- Jika AI tidak menemukan katalog, periksa apakah koneksi aktif di percakapan itu. Jika aplikasi tidak menyediakan koneksi MCP jarak jauh, gunakan [cara pasang skill ZIP](#cara-pasang).
+- Jika katalog muncul tetapi AI tidak bisa membuat file, periksa apakah aplikasi bisa mengakses GitHub, menjalankan kode, dan membuat berkas. Kamu tetap bisa meminta kerangka presentasi atau tautan template.
+
+[Petunjuk untuk pengembang dan pemasangan lokal](mcp/README.md)
 
 ### Dari memilih desain sampai mengunduh PowerPoint
 

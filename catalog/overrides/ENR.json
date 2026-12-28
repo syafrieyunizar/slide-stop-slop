@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "closing_title": "Diskusi"
+  },
+  "slides": {
+    "1": {
+      "slots": {
+        "66": {
+          "role": "credit"
+        },
+        "81": {
+          "role": "heading"
+        },
+        "87": {
+          "role": "heading"
+        },
+        "92": {
+          "role": "heading"
+        },
+        "82": {
+          "role": "body"
+        },
+        "88": {
+          "role": "body"
+        },
+        "93": {
+          "role": "body"
+        }
+      }
+    },
+    "2": {
+      "slots": {
+        "106": {
+          "role": "credit"
+        },
+        "160": {
+          "role": "body"
+        }
+      },
+      "min_items": 6,
+      "max_items": 6
+    },
+    "3": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "4": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "5": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "6": {
+      "slots": {
+        "323": {
+          "role": "credit"
+        }
+      },
+      "min_items": 4,
+      "max_items": 4
+    },
+    "7": {
+      "slots": {
+        "345": {
+          "role": "credit"
+        }
+      },
+      "min_items": 4,
+      "max_items": 4
+    },
+    "8": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "9": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "10": {
+      "slots": {
+        "439": {
+          "role": "credit"
+        },
+        "453": {
+          "role": "subtitle"
+        }
+      },
+      "min_items": 4,
+      "max_items": 4,
+      "items": {
+        "layout": "column",
+        "rows": 4,
+        "cols": 1,
+        "staggered": false,
+        "ordered_by": "number",
+        "items": [
+          {
+            "anchor": 442,
+            "members": [
+              442,
+              434,
+              440,
+              441,
+              452
+            ]
+          },
+          {
+            "anchor": 445,
+            "members": [
+              445,
+              435,
+              443,
+              444,
+              423
+            ]
+          },
+          {
+            "anchor": 448,
+            "members": [
+              448,
+              436,
+              446,
+              447,
+              431
+            ]
+          },
+          {
+            "anchor": 451,
+            "members": [
+              451,
+              437,
+              449,
+              450,
+              428
+            ]
+          }
+        ]
+      }
+    },
+    "11": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "12": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "13": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    },
+    "14": {
+      "action": "drop",
+      "reason": "Materi pendukung atau grafik dengan data tetap."
+    }
+  }
+}

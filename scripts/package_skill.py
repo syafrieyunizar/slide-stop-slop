@@ -11,6 +11,7 @@ Contoh:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import zipfile
 from pathlib import Path
@@ -22,12 +23,12 @@ FRONTMATTER = """---
 name: slidestopslop
 description: >-
   Membuat presentasi PowerPoint (.pptx) yang tidak terbaca seperti buatan AI dari permintaan user,
-  memakai desain template secara utuh (template unggahan user atau tema sederhana bawaan), dengan isi
+  memakai desain template secara utuh (template bawaan atau unggahan user), dengan isi
   yang tertata, ritme slide bervariasi, dan catatan pembicara di setiap slide, tanpa batas jumlah slide. Default arketipe medis (laporan kasus, referat, journal reading) dan arketipe
   umum (pitch, laporan proyek, materi ajar, seminar, sosialisasi, KPI, workshop, rapat). Termasuk
   validator anti-slop dan render pemeriksaan. Gunakan saat user mengetik /slidestopslop, mengirim
   tautan repo syafrieyunizar/slide-stop-slop, atau meminta slide/presentasi/PPTX dengan template.
-license: MIT
+license: MIT untuk kode dan tema orisinal. Lihat LICENSE untuk template pihak ketiga.
 ---
 
 """
@@ -41,7 +42,7 @@ SKILL_NOTE = """> **Lokasi file.** Dalam paket skill, semua path di bawah relati
 INCLUDE = [
     "AGENTS.md", "SKILL.md", "README.md", "LICENSE", "DESIGN.md",
     "scripts/*.py", "references/*.md", "catalog/catalog.json", "catalog/manifests/*.json",
-    "catalog/overrides/*.json", "themes/*.pptx", "themes/build_themes.py",
+    "catalog/overrides/*.json", "themes/build_themes.py",
     "examples/*/storyline.json",
 ]
 
@@ -55,6 +56,14 @@ def files() -> list[Path]:
     out = []
     for pattern in INCLUDE:
         out += sorted(p for p in ROOT.glob(pattern) if p.is_file())
+    # Hanya sertakan file yang tercantum dalam katalog, termasuk pratinjau terpilih.
+    catalog = json.loads((ROOT / "catalog/catalog.json").read_text(encoding="utf-8"))
+    for entry in catalog["templates"]:
+        if not entry.get("template_file"):
+            continue
+        out.append(ROOT / entry["template_file"])
+        folder = ROOT / "docs/assets" / entry["code"].lower()
+        out.extend(folder / f"{number}.png" for number in entry.get("previews", {}))
     return out
 
 

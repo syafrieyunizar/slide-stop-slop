@@ -31,7 +31,7 @@ Skill untuk Claude, ChatGPT, Gemini, dan agen AI lain. Laporan kasus, referat, j
 
 ## Cara pasang
 
-Unduh `slidestopslop.zip` lewat tombol di atas, lalu ikuti langkah sesuai agen yang kamu pakai. File ZIP tidak perlu diekstrak, kecuali untuk Claude Code.
+Unduh `slidestopslop.zip` lewat tombol di atas, lalu ikuti langkah sesuai agen yang kamu pakai. Versi rilis bisa tertinggal dari katalog di main. Untuk membuat ZIP terkini dari repo, jalankan `python3 scripts/package_skill.py` dan ambil `dist/slidestopslop.zip`.
 
 <details open>
 <summary><strong>Claude (claude.ai, aplikasi desktop dan HP)</strong></summary>
@@ -57,17 +57,34 @@ Bisa juga langsung di chat: lampirkan ZIP-nya lalu ketik "Pasang dan simpan seba
 <details>
 <summary><strong>ChatGPT</strong></summary>
 
-ChatGPT belum punya menu pasang skill seperti Claude dan Gemini. Pilih salah satu:
+Gunakan percakapan yang mendukung unggahan ZIP dan eksekusi Python. Lampirkan paket dan bahan, lalu tulis:
 
-- **Sekali pakai:** di chat baru, lampirkan `slidestopslop.zip`, lalu ketik `/slidestopslop` beserta permintaanmu.
-- **Dipakai berulang:** buat **Project**, tambahkan `slidestopslop.zip` ke file project, lalu isi instruksi project dengan: `Ikuti SKILL.md di dalam slidestopslop.zip setiap kali user mengetik /slidestopslop.`
+> Ekstrak slidestopslop.zip, baca slidestopslop/SKILL.md, lalu ikuti petunjuknya dari folder slidestopslop. Tampilkan katalog.
+
+Selanjutnya tulis `/slidestopslop HOS preview` atau `/slidestopslop HOS Buat presentasi dari bahan saya`. Awalan ini adalah konvensi prompt. Mengunggah ZIP tidak otomatis memasang perintah. Jika Python atau dependensi tidak tersedia, gunakan Codex atau jalankan skrip lokal. Untuk data sensitif, gunakan hanya bahan yang diizinkan dan sudah dianonimkan.
 
 </details>
 
 <details>
-<summary><strong>Claude Code, Codex, Cursor, dan agen terminal lain</strong></summary>
+<summary><strong>Codex</strong></summary>
 
-Tempel tautan repo ini lalu ketik `/slidestopslop` beserta permintaanmu. Agen akan membaca `AGENTS.md` dan menyiapkan semuanya.
+Di Codex Cloud, pilih repo ini sebagai workspace. Di Codex lokal, buka folder hasil clone. Minta “Baca AGENTS.md dan tampilkan katalog slide-stop-slop”. Untuk membangun deck, siapkan dependensi sesuai bagian teknis di bawah. Misalnya, tulis “Gunakan IND untuk membuat presentasi dari laporan saya”.
+
+Untuk memasang skill di Codex lokal pada macOS/Linux, ekstrak paket ke direktori skill pengguna:
+
+```bash
+mkdir -p ~/.agents/skills
+unzip slidestopslop.zip -d ~/.agents/skills/
+```
+
+Buka sesi baru, lalu pilih skill dengan `$slidestopslop` dan tulis permintaan, misalnya `$slidestopslop ARV preview`. Jika belum terdeteksi, mulai ulang Codex dan periksa keberadaan `~/.agents/skills/slidestopslop/SKILL.md`.
+
+</details>
+
+<details>
+<summary><strong>Claude Code, Cursor, dan agen terminal lain</strong></summary>
+
+Buka repo dan minta agen mengikuti `AGENTS.md`.
 
 Untuk memasang sebagai skill Claude Code:
 
@@ -104,17 +121,42 @@ Jawab **"lanjut otomatis"** kalau ingin langsung jadi dengan pengaturan bawaan.
 
 ### Template
 
+Ketik `/slidestopslop katalog` setelah agen membaca instruksi. Klik kode untuk melihat contoh asli di galeri.
+
+| Kode | Desain |
+|---|---|
+| [SCH](https://syafrieyunizar.github.io/slide-stop-slop/#sch) | Business Administration School Center |
+| [MED](https://syafrieyunizar.github.io/slide-stop-slop/#med) | Disease Theme with Medical Characters |
+| [IND](https://syafrieyunizar.github.io/slide-stop-slop/#ind) | Industrial Preliminary Project |
+| [ENR](https://syafrieyunizar.github.io/slide-stop-slop/#enr) | Energy Infographics |
+| [HOS](https://syafrieyunizar.github.io/slide-stop-slop/#hos) | Hospital Admission and Discharge |
+| [ARV](https://syafrieyunizar.github.io/slide-stop-slop/#arv) | Marketing Trends: AR and VR |
+| [CHS](https://syafrieyunizar.github.io/slide-stop-slop/#chs) | Center for Health Statistics |
+
+**SCH · Business Administration School Center** dari Slidesgo
+
+Template pendidikan ini sudah ada di paket skill. Pilih SCH tanpa mengunggah PowerPoint.
+
+[![Pratinjau sampul SCH](docs/assets/sch/1.png)](https://syafrieyunizar.github.io/slide-stop-slop/#sch)
+
+- `/slidestopslop SCH preview` menampilkan tujuh contoh slide asli di chat.
+- `/slidestopslop SCH Buat presentasi program literasi sekolah` memilih desain ini untuk presentasimu.
+- Di terminal, jalankan `python3 scripts/build_deck.py SCH storyline.json -o deck.pptx`.
+
+
 **MED · Disease Theme with Medical Characters** dari Slidesgo
 
-Lihat [contoh tata letak MED](https://syafrieyunizar.github.io/slide-stop-slop/#med) atau [cari template di Slidesgo](https://slidesgo.com/search?q=Disease+Theme+with+Medical+Characters). Unduh versi PowerPoint lalu unggah ke chat. File asli dan ilustrasi Slidesgo tidak disertakan dalam paket.
+Template medis ini sudah ada di paket skill. Pilih MED tanpa mengunggah PowerPoint.
 
-- `/slidestopslop MED preview` menampilkan pratinjau slide dari file yang kamu unggah. Fitur ini memerlukan LibreOffice dan Poppler.
+[![Pratinjau sampul MED](docs/assets/med/1.png)](https://syafrieyunizar.github.io/slide-stop-slop/#med)
+
+- `/slidestopslop MED preview` menampilkan tujuh contoh slide asli di chat.
 - `/slidestopslop MED Buat referat tentang asma untuk mahasiswa kedokteran` memakai template tersebut dan mempertahankan kredit di akhir.
-- Dari terminal, gunakan `python3 scripts/build_deck.py unggahan.pptx MED storyline.json -o deck.pptx`. Kode menggantikan argumen path manifest.
+- Di terminal, jalankan `python3 scripts/build_deck.py MED storyline.json -o deck.pptx`.
 
 #### Pilihan template lainnya
 
-Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.
+Template eksternal diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.
 
 1. **Punya template sendiri?** Unggah `.pptx`-nya ke chat.
 2. **Belum punya?** Agen memilihkan 2–3 template 16:9 dengan lisensi jelas dari Slidesmania, Showeet, atau Slidesgo yang cocok dengan topikmu, lengkap dengan tautannya. Unduh versi PowerPoint (`.pptx`), lalu unggah ke chat.
@@ -183,14 +225,14 @@ python3 scripts/validate_deck.py deck.pptx --render preview/
 |---|---|
 | `AGENTS.md` | Instruksi untuk semua agen. `SKILL.md` dibuat otomatis dari file ini. |
 | `scripts/` | Inventaris template, pencocokan manifest, builder, validator, render, halaman web, paket skill |
-| `catalog/` | Katalog internal: manifest yang sudah diperiksa manual dan override inventaris. Tidak ditampilkan ke user. |
-| `themes/` | Tema sederhana bawaan (`ORI-AKD-01`, `ORI-PRY-01`) dan generatornya, untuk "lanjut otomatis" tanpa template |
+| `catalog/` | Manifest dan koreksi inventaris, termasuk semua kode publik. |
+| `themes/` | Template katalog publik, tema orisinal dan generator tema orisinal |
 | `references/` | Format storyline, arketipe medis dan umum, aturan anti-slop, gaya bahasa, Vancouver, template baru |
 | `docs/` | Halaman web GitHub Pages (dibuat oleh `scripts/build_gallery.py`) |
 | `examples/` | Contoh storyline |
 | `DESIGN.md` | Dokumen rancangan |
 
-File template pihak ketiga (Slidesgo, Slidesmania, Showeet, dan lainnya) **tidak** disimpan di repo. Repo hanya menyimpan manifest buatan sendiri dan tautan ke sumber resmi.
+Template katalog publik beserta pratinjaunya disertakan berdasarkan konfirmasi izin distribusi dari pengelola repo. Untuk template eksternal lain, simpan hanya manifest dan tautan resmi.
 
 </details>
 
@@ -234,6 +276,6 @@ Agen membuat manifest otomatis untuk setiap template yang diunggah, jadi katalog
 
 ## Lisensi
 
-MIT, untuk kode, manifest, dokumen, dan tema orisinal. Template pihak ketiga tunduk pada lisensi situs asalnya masing-masing. Lisensi Slidesgo, misalnya, melarang mendistribusikan file templatenya, termasuk lewat Google Drive publik.
+MIT, untuk kode, manifest, dokumen, dan tema orisinal. Template pihak ketiga tunduk pada lisensi situs asalnya masing-masing. Tanpa izin khusus, lisensi Slidesgo melarang mendistribusikan file templatenya, termasuk lewat Google Drive publik.
 
 Logo dibuat dengan bantuan AI.

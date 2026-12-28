@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "closing_title": "Diskusi"
+  },
+  "slides": {
+    "1": {
+      "slots": {
+        "370": {
+          "default_source": "Template ARV",
+          "caption_position_in": [
+            0.55,
+            4.96
+          ]
+        }
+      }
+    }
+  }
+}

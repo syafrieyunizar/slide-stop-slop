@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "closing_title": "Diskusi"
+  },
+  "slides": {
+    "1": {
+      "slots": {
+        "345": {
+          "role": "heading"
+        }
+      }
+    }
+  }
+}

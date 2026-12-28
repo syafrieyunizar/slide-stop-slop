@@ -2,7 +2,7 @@
 """Bangun halaman web GitHub Pages (docs/index.html).
 
 Halaman berisi tombol unduh skill, cara pasang per agen, cara pakai, dan cara
-mendapatkan template. Contoh tata letak MED dibuat sendiri dengan SVG. Tidak ada file atau gambar template pihak ketiga. Logo dan
+mendapatkan template. Pratinjau berasal dari slide asli template bawaan. Logo dan
 favicon ada di docs/assets/.
 
 Contoh:
@@ -38,14 +38,17 @@ INSTALL = [
         "Buka chat baru, ketik <code>@slidestopslop</code> atau <code>/slidestopslop</code> beserta permintaanmu.",
     ]),
     ("chatgpt", "ChatGPT", [
-        "Sekali pakai: di chat baru, lampirkan <code>slidestopslop.zip</code>, lalu ketik <code>/slidestopslop</code> beserta permintaanmu.",
-        "Dipakai berulang: buat <strong>Project</strong>, tambahkan <code>slidestopslop.zip</code> ke file project, lalu isi instruksi project: "
-        "<em>Ikuti SKILL.md di dalam slidestopslop.zip setiap kali user mengetik /slidestopslop.</em>",
+        "Gunakan chat dengan unggahan ZIP dan eksekusi Python. Lampirkan paket dan bahan yang boleh dibagikan.",
+        "Tulis <em>Ekstrak slidestopslop.zip, baca slidestopslop/SKILL.md, lalu ikuti petunjuknya dari folder slidestopslop. Tampilkan katalog.</em>",
+        "Lanjutkan dengan <code>/slidestopslop HOS preview</code>. Awalan ini adalah konvensi prompt. Jika Python atau paket tidak tersedia, gunakan Codex atau skrip lokal.",
+    ]),
+    ("codex", "Codex", [
+        "Pilih repo di Codex Cloud atau buka folder hasil clone di Codex lokal.",
+        "Minta agen membaca AGENTS.md, menyiapkan dependensi dan menampilkan katalog. Contoh permintaan berikutnya <em>Gunakan IND untuk laporan saya.</em>",
+        "Untuk memasang skill lokal, ekstrak ZIP ke <code>~/.agents/skills/</code>, buka sesi baru dan ketik <code>$slidestopslop ARV preview</code>.",
     ]),
     ("lain", "Agen lain", [
-        "Claude Code, Codex, Cursor, dan agen terminal lain: tempel tautan repo, lalu ketik <code>/slidestopslop</code>. "
-        "Agen membaca <code>AGENTS.md</code> dan menyiapkan semuanya.",
-        "Agen lain yang bisa menjalankan kode: lampirkan <code>slidestopslop.zip</code> atau tempel tautan repo, lalu ketik <code>/slidestopslop</code>.",
+        "Buka repo dan minta agen membaca AGENTS.md sebelum membuat presentasi.",
     ]),
 ]
 
@@ -82,7 +85,7 @@ a{color:var(--accent)}
 .note p{margin:0;color:var(--ink)}
 .template-card{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 24px}
 .template-card h3{font-size:23px;line-height:1.2;margin:12px 0}
-.template-card svg{width:100%;display:block;border-radius:9px}
+.template-card img{width:100%;display:block;height:auto;border-radius:9px}
 .template-card code{overflow-wrap:anywhere;line-height:1.7}
 .template-card small{color:var(--muted);display:block;margin-top:10px}
 .badge{display:inline-block;color:white;background:#11696e;padding:3px 10px;border-radius:6px;font-weight:700}
@@ -104,13 +107,15 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}
 """
 
 JS = """
-const views=document.querySelectorAll('#med .choices button');
+document.querySelectorAll('.template-card').forEach(card=>{
+const views=card.querySelectorAll('.choices button');
 views.forEach(button=>button.addEventListener('click',()=>{
   views.forEach(view=>{
     view.setAttribute('aria-pressed',view===button);
     document.getElementById(view.getAttribute('aria-controls')).hidden=view!==button;
   });
 }));
+});
 const tabs=[...document.querySelectorAll('.tabs button')];
 tabs.forEach(t=>t.addEventListener('click',()=>{
   tabs.forEach(x=>x.setAttribute('aria-selected',x===t));
@@ -130,59 +135,45 @@ def install_html() -> str:
     return f'<div class="tabs" role="tablist">{"".join(tabs)}</div>\n' + "\n".join(panels)
 
 
-def med_html() -> str:
-    catalog = json.loads((ROOT / "catalog/catalog.json").read_text(encoding="utf-8"))
-    med = next(t for t in catalog["templates"] if t["code"] == "MED")
-    # Ilustrasi orisinal dan teks contoh. Gambar dari PPTX tidak dimuat.
-    examples = [
-        ("Sampul", """
-          <circle cx="600" cy="323" r="218" fill="#cbe6e7"/>
-          <path fill="#f98585" d="M590 344L472 224C402 144 513 59 590 148C667 59 778 144 708 224Z"/>
-          <path fill="none" stroke="white" stroke-width="11" stroke-linejoin="round" d="M455 209H538L564 169L599 256L627 209H728"/>
-          <text x="60" y="179" font-size="52" font-weight="bold">Kesehatan</text>
-          <text x="60" y="237" font-size="52" font-weight="bold">jantung</text>
-          <text x="62" y="289" font-size="23">Edukasi pasien</text>"""),
-        ("Agenda", """
-          <text x="60" y="81" font-size="36" font-weight="bold">Agenda konsultasi</text>""" +
-         "".join(f'<text x="{65+i//3*370}" y="{171+i%3*95}" fill="#137c80" font-size="32" font-weight="bold">0{i+1}</text>'
-                 f'<text x="{127+i//3*370}" y="{170+i%3*95}" font-size="24">{title}</text>'
-                 for i, title in enumerate(["Keluhan", "Riwayat", "Pemeriksaan", "Hasil", "Rencana", "Diskusi"]))),
-        ("Dua kolom", """
-          <text x="60" y="81" font-size="36" font-weight="bold">Persiapan konsultasi</text>
-          <path stroke="#15999d" stroke-width="7" d="M65 183h55M420 183h55"/>
-          <text x="65" y="237" font-size="28" font-weight="bold">Catat keluhan</text>
-          <text x="65" y="285" font-size="22">Kapan keluhan muncul?</text>
-          <text x="65" y="319" font-size="22">Berapa lama berlangsung?</text>
-          <text x="420" y="237" font-size="28" font-weight="bold">Bawa daftar obat</text>
-          <text x="420" y="285" font-size="22">Tuliskan nama obat, dosis,</text>
-          <text x="420" y="319" font-size="22">dan jadwal minum.</text>"""),
-    ]
+def template_card(entry: dict, category: str) -> str:
+    code = escape(entry["code"])
+    slug = code.lower()
+    credit = "Kredit pada setiap infografik." if entry["attribution"] == "credit_each_slide" else "Kredit pada slide terakhir."
     panels, buttons = [], []
-    for i, (label, drawing) in enumerate(examples):
+    for i, (number, label) in enumerate(entry["previews"].items()):
+        path = f"assets/{slug}/{number}.png"
         hidden = " hidden" if i else ""
         pressed = "false" if i else "true"
-        panels.append(f'<div id="med-{i}"{hidden}><svg viewBox="0 0 800 450" role="img" aria-label="Contoh {label}" fill="#191919">'
-                      f'<rect width="800" height="450" fill="#efefef"/>{drawing}</svg></div>')
-        buttons.append(f'<button type="button" aria-pressed="{pressed}" aria-controls="med-{i}">{label}</button>')
-    return f"""<article class="template-card" id="med">
+        label = escape(label)
+        panels.append(f'<div id="{slug}-{number}"{hidden}><a href="{path}" target="_blank" rel="noopener">'
+                      f'<img src="{path}" width="960" height="540" alt="Perbesar slide {code} {number} · {label}"></a></div>')
+        buttons.append(f'<button type="button" aria-pressed="{pressed}" aria-controls="{slug}-{number}">{label}</button>')
+    return f"""<article class="template-card" id="{slug}">
   <div>
     {"".join(panels)}
-    <div class="choices" role="group" aria-label="Pilih contoh tata letak">{"".join(buttons)}</div>
-    <small>Ilustrasi tata letak. Untuk melihat slide asli, lampirkan file dan ketik <code>/slidestopslop MED preview</code>.</small>
+    <div class="choices" role="group" aria-label="Pilih slide {code}">{"".join(buttons)}</div>
+    <small>Pilih jenis slide lalu ketuk gambarnya untuk memperbesar.</small>
   </div>
   <div>
-    <span class="badge">MED</span> &nbsp; Medis · 16:9 · Slidesgo
-    <h3>{escape(med["name"])}</h3>
-    <p>Cocok untuk {escape(", ".join(med["fits"]))}.</p>
-    <p><a href="{escape(med["source_url"])}" rel="noopener">Cari template di Slidesgo</a></p>
-    <p>Unduh versi PowerPoint, lampirkan di chat, lalu coba perintah ini.</p>
-    <code>/slidestopslop MED Buat presentasi edukasi pasien tentang kesehatan jantung.</code>
-    <small>File template terpisah dari paket skill. Slide kredit tetap di akhir.</small>
+    <span class="badge">{code}</span> &nbsp; {escape(category)} · 16:9 · Siap pakai
+    <h3>{escape(entry["name"])}</h3>
+    <p>Cocok untuk {escape(", ".join(entry["fits"]))}.</p>
+    <p>Template sudah ada dalam paket skill. Ketik perintah ini di chat tanpa mengunggah file PowerPoint.</p>
+    <code>/slidestopslop {code} {escape(entry["example_prompt"])}</code>
+    <p style="margin-top:16px">Untuk melihat slide di chat, ketik <code>/slidestopslop {code} preview</code>.</p>
+    <small>Desain dari <a href="{escape(entry["source_url"])}">{escape(entry["source"])}</a>. {credit}</small>
   </div>
 </article>"""
 
 
 def render() -> str:
+    catalog = json.loads((ROOT / "catalog/catalog.json").read_text(encoding="utf-8"))
+    public = [entry for entry in catalog["templates"] if entry.get("previews") and entry.get("template_file")]
+    cards = "\n".join(template_card(entry, catalog["categories"][entry["category"]]) for entry in public)
+    links = "\n      ".join(
+        f'<a class="badge" href="#{escape(entry["code"].lower())}">Pratinjau {escape(entry["code"])}</a>'
+        for entry in public
+    )
     return f"""<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -208,7 +199,7 @@ def render() -> str:
     <p>Presentasi .pptx dari AI yang isinya tertata, nyaman dipandang, dan siap dibawakan, dengan catatan pembicara di setiap slide.</p>
     <div class="actions">
       <a class="btn primary" href="{DOWNLOAD_URL}">Unduh skill (slidestopslop.zip)</a>
-      <a class="btn ghost" href="#med">Pratinjau MED</a>
+      <a class="btn ghost" href="#template">Lihat katalog</a>
       <a class="btn ghost" href="{REPO_URL}" rel="noopener">Lihat di GitHub</a>
     </div>
     <p class="hint">Gratis, MIT. Untuk Claude, Gemini, ChatGPT, dan agen AI lain.</p>
@@ -217,19 +208,20 @@ def render() -> str:
 </header>
 <main>
 <h2 id="pasang">Cara pasang</h2>
-<p>Unduh <code>slidestopslop.zip</code> lewat tombol di atas, lalu pilih agen yang kamu pakai. File ZIP tidak perlu diekstrak.</p>
+<p>Unduh <code>slidestopslop.zip</code> lewat tombol di atas, lalu pilih agen yang kamu pakai. Rilis bisa tertinggal dari katalog. Untuk paket terkini, jalankan <code>python3 scripts/package_skill.py</code> dari repo main.</p>
 {install_html()}
 
 <h2 id="pakai">Cara pakai</h2>
 <ol>
   <li>Ketik <code>/slidestopslop</code>, ceritakan presentasi yang kamu butuhkan, dan lampirkan bahanmu (PDF, DOCX, gambar).</li>
-  <li>Lampirkan template <code>.pptx</code> kalau sudah punya. Kalau belum, agen akan memilihkan template yang cocok.</li>
+  <li>Pilih kode template bawaan atau lampirkan template <code>.pptx</code> milikmu. Agen juga bisa membantu memilihkan.</li>
   <li>Jawab pertanyaan singkat dari agen, atau ketik <strong>lanjut otomatis</strong> untuk memakai pengaturan bawaan.</li>
 </ol>
 
-<h2 id="template">Template</h2>
-{med_html()}
-<p>Semua template diunduh sendiri dari situs asalnya, lalu diunggah ke chat. Agen membantu memilihkan.</p>
+<h2 id="template">Katalog template</h2>
+<nav class="actions" aria-label="Pilih template">{links}</nav>
+{cards}
+<p>Untuk template lain, agen bisa membantu memilihkan.</p>
 <ol>
   <li><strong>Punya template sendiri?</strong> Unggah file <code>.pptx</code>-nya.</li>
   <li><strong>Belum punya?</strong> Agen memilihkan 2&ndash;3 template 16:9 dengan lisensi jelas dari <a href="https://slidesmania.com/" rel="noopener">Slidesmania</a>, <a href="https://www.showeet.com/" rel="noopener">Showeet</a>, atau <a href="https://slidesgo.com/" rel="noopener">Slidesgo</a>, lengkap dengan tautannya. Unduh versi PowerPoint (.pptx), lalu unggah ke chat.</li>
@@ -240,7 +232,7 @@ def render() -> str:
 </div>
 
 <footer>
-  <p>Halaman ini tidak menyimpan file atau gambar template pihak ketiga. Template pihak ketiga diunduh langsung dari situs asalnya dan tunduk pada lisensinya, termasuk slide atribusi di akhir presentasi.</p>
+  <p>Lisensi MIT mencakup kode dan tema orisinal. Template katalog beserta pratinjaunya disertakan dengan izin yang dikonfirmasi pengelola repo. Template pihak ketiga mengikuti lisensi masing-masing.</p>
   <p><a href="{REPO_URL}">Repo slide-stop-slop</a> &middot; MIT &middot; Logo dibuat dengan bantuan AI</p>
 </footer>
 </main>

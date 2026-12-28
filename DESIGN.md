@@ -74,7 +74,7 @@ User mengetik `/slidestopslop` dan menyertakan permintaan. Lampiran bisa ada, bi
    4. Penutup santai: "Susah download dari Slidesgo? Kirim link template Slidesgo yang sudah dipilih ke DM Instagram @syafrieyunizar, nanti dibantu download-kan. Khusus template gratis, bukan premium." Pemilik repo hanya membantu mengunduh; pemilihan template tetap oleh agen.
    5. Kalau user menjawab "lanjut otomatis" tanpa template, agen memakai tema sederhana bawaan (Bagian 9) dan menyampaikan bahwa deck bisa dibangun ulang setelah template diunggah. Tema bawaan baru ditahan dulu sampai tampilannya tidak terasa generik.
 
-   Hanya MED yang menjadi kode publik. Untuk semua entri katalog, `match_template.py` mengenali template yang sudah punya manifest teruji dari sidik strukturnya. Template lain dibuatkan manifest otomatis. Halaman web menampilkan ilustrasi tata letak MED. Pratinjau asli dibuat secara privat dari unggahan user.
+   Entri dengan template_file dan previews memakai kode publik. Untuk semua entri katalog, `match_template.py` mengenali template yang sudah punya manifest teruji dari sidik strukturnya. Template lain dibuatkan manifest otomatis. Halaman web dan paket skill memakai render dari template bawaan yang ditandai dengan `previews` di katalog.
 
    Agen menulis setiap URL di dalam backtick, karena sebagian aplikasi chat (mis. Gemini) mengganti URL yang belum terindeks dengan "[invalid URL]".
 4. Agen mengajukan pertanyaan kalibrasi singkat. Semua punya nilai default:
@@ -179,13 +179,13 @@ Paket ikon template dipakai sebagai pustaka aset (ikon digandakan dari slide iko
 
 **Atribusi.** Slide Thanks dari template dipertahankan sebagai slide terakhir. Tidak ada watermark di slide lain.
 
-**Pembuatan manifest katalog.** Pemilik repo mengunggah `.pptx` ke sesi pengembangan. Script membuat draf manifest, lalu dicek dengan render. Koreksi manual disimpan di `catalog/overrides/<KODE>.json` dan diterapkan setiap kali manifest dibuat ulang. Yang di-commit hanya manifest dan override. File `.pptx` diabaikan lewat `.gitignore`.
+**Pembuatan manifest katalog.** Pemilik repo mengunggah `.pptx` ke sesi pengembangan. Script membuat draf manifest, lalu dicek dengan render. Koreksi manual disimpan di `catalog/overrides/<KODE>.json` dan diterapkan setiap kali manifest dibuat ulang. Untuk template eksternal tanpa izin distribusi, yang di-commit hanya manifest dan override. File `.pptx` diabaikan lewat `.gitignore`.
 
 **Item yang dikunci.** Bila item berbagi konektor atau garis dengan item lain (bagan, peta, proses zig-zag), override menetapkan `min_items` = `max_items`. Mesin pemetaan hanya memakai slide itu untuk isi dengan jumlah item yang sama persis.
 
 ## 8. Katalog internal dan halaman web
 
-Format kode internal umumnya `KAT-NNN`. Kode publik `MED` merupakan pilihan eksplisit untuk satu template medis.
+Format kode internal umumnya `KAT-NNN`. Kode publik `SCH` memilih template pendidikan bawaan dan `MED` memilih template medis bawaan.
 
 | Kode | Kategori |
 |---|---|
@@ -203,7 +203,8 @@ Isi awal:
 
 | Kode | Nama | Sumber |
 |---|---|---|
-| `MED` | Disease Theme with Medical Characters | Slidesgo |
+| `SCH` | Business Administration School Center (39 slide, disertakan) | Slidesgo |
+| `MED` | Disease Theme with Medical Characters (40 slide, disertakan) | Slidesgo |
 | `AKD-001` | Business Administration School Center | Slidesgo |
 | `PRY-001` | Industrial Preliminary Project | Slidesgo |
 
@@ -212,8 +213,8 @@ Isi entri katalog: kode, nama, kategori, sumber, tautan resmi, swatch warna, fon
 Halaman web GitHub Pages:
 
 - logo, tombol unduh skill, cara pasang per agen, cara pakai, dan cara mendapatkan template;
-- menampilkan kartu MED dengan ilustrasi orisinal dan tautan pencarian Slidesgo;
-- tidak meng-host screenshot atau file template pihak ketiga;
+- menampilkan tujuh pratinjau asli MED dari folder `docs/assets/med/`;
+- menampilkan tujuh pratinjau asli SCH dari folder `docs/assets/sch/`;
 - catatan: bantuan download template Slidesgo gratis lewat DM Instagram @syafrieyunizar, dengan mengirim link template yang sudah dipilih agen.
 
 ## 9. Tema orisinal buatan kode
@@ -322,8 +323,8 @@ slide-stop-slop/
 ## 15. Lisensi dan risiko
 
 - Kode repo: MIT.
-- File template pihak ketiga tidak disimpan di repo. Repo hanya menyimpan manifest buatan sendiri dan tautan ke sumber resmi.
-- Lisensi Slidesgo (akun free maupun premium) melarang mendistribusikan template atau memasukkannya ke kumpulan file yang bisa diunduh, walaupun tidak dijual. Ini juga berlaku untuk tautan Google Drive yang dibagikan publik. User sebaiknya mengunduh template langsung dari Slidesgo.
+- Template katalog publik disertakan atas konfirmasi izin distribusi dan publikasi pratinjau dari pengelola repo. Template lain tanpa izin khusus hanya memiliki manifest dan tautan resmi.
+- Tanpa izin khusus, lisensi Slidesgo (akun free maupun premium) melarang mendistribusikan template atau memasukkannya ke kumpulan file yang bisa diunduh, walaupun tidak dijual. Ini juga berlaku untuk tautan Google Drive yang dibagikan publik. User sebaiknya mengunduh template langsung dari Slidesgo.
 - Font Google dalam template mungkin tidak terpasang di komputer user. Validator memberi peringatan dan manifest menyimpan font pengganti.
 
 ## 16. Langkah berikut

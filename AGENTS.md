@@ -26,12 +26,30 @@ LibreOffice (`soffice`) dan `pdftoppm` dipakai untuk render pemeriksaan dan PDF.
 
 Semua perintah di bawah dijalankan dari folder repo.
 
+## Katalog dan kode bawaan
+
+`/slidestopslop` adalah awalan permintaan dalam percakapan. Di Codex, terima juga pemanggilan skill `$slidestopslop` atau permintaan bahasa biasa. Untuk `katalog`, tampilkan nama, kode, kegunaan dan gambar sampul setiap entri dengan `previews` di `catalog/catalog.json`. Untuk `KODE preview`, tampilkan hanya pratinjau kode itu dari `docs/assets/<kode-huruf-kecil>/<nomor>.png` sesuai urutan katalog. Kedua permintaan ini tidak perlu kalibrasi.
+
+Untuk membuat deck, gunakan kode yang dipilih tanpa meminta unggahan desain. Jalankan `python3 scripts/build_deck.py KODE storyline.json -o deck.pptx` lalu validasi seperti langkah 2.3. Kode tidak peka kapitalisasi.
+
+- IND untuk proyek industri. Gunakan kolom untuk 2–6 item dan tabel untuk data proyek.
+- HOS untuk alur layanan rumah sakit. Gunakan kolom tiga item atau proses empat tahap.
+- ARV untuk pemasaran AR dan VR. Gunakan dua kolom untuk perbandingan.
+- CHS untuk statistik kesehatan. Gunakan dua kolom atau tiga angka kunci.
+- ENR untuk infografik energi. Gunakan sampul dengan tiga `items` berisi `heading` dan `body` singkat. Gunakan `process` dengan 4 atau 6 item. Pertahankan kredit asli tiap infografik. Jangan tambahkan slide penutup terpisah.
+
+## Kode publik SCH
+
+- `/slidestopslop SCH` atau `/slidestopslop sch` memilih *Business Administration School Center* untuk profil sekolah, materi ajar, atau seminar. Gunakan `themes/SCH.pptx` dari paket. Lewati pemilihan desain dan jangan minta unggahan template tambahan.
+- Untuk `/slidestopslop SCH preview` atau permintaan pratinjau SCH, tampilkan gambar asli dari folder `docs/assets/sch/` sebelum kalibrasi. Gunakan `1.png` (sampul), `2.png` (agenda), `5.png` (bab), `7.png` (kolom), `12.png` (statistik), `21.png` (tabel) dan `23.png` (proses). Jangan buat deck jika permintaan hanya pratinjau.
+- Untuk membuat deck, ikuti kalibrasi isi dan jalankan `python3 scripts/build_deck.py SCH storyline.json -o deck.pptx`. Statistik memakai angka persen. Proses memuat 4 atau 5 langkah. Foto bawaan dipertahankan pada sampul, bab, angka besar dan pernyataan bila foto pengganti tidak diberikan. Penutup dengan kredit ditambahkan otomatis. Lanjutkan validasi dan pemeriksaan visual seperti biasa.
+- SCH adalah versi 39 slide. Jika user mengunggah template dengan judul sama tetapi jumlah slide berbeda, ikuti hasil `match_template.py` untuk file unggahan.
+
 ## Kode publik MED
 
-- `/slidestopslop MED` memilih *Disease Theme with Medical Characters* dari Slidesgo. Kenali juga `med` sebagai argumen pertama. Kode ini memilih manifest, file PowerPoint tetap berasal dari user.
-- Periksa unggahan dengan `python3 scripts/match_template.py unggahan.pptx`. Kalau belum ada file yang cocok, minta user mengunggah versi PowerPoint asli. Berikan nama lengkap dan tautan pencarian `https://slidesgo.com/search?q=Disease+Theme+with+Medical+Characters`. Jangan mengganti pilihan MED dengan tema lain tanpa persetujuan.
-- Untuk `/slidestopslop MED preview` atau permintaan pratinjau MED, cukup tampilkan pratinjau tanpa kalibrasi atau pembuatan deck. Setelah file cocok, jalankan `python3 scripts/render_preview.py unggahan.pptx -o preview-med/ --dpi 35` di folder keluaran baru. Tampilkan `sheet-1.png` dan `sheet-2.png` secara privat di chat. Sebutkan bahwa slide 20 memuat kredit dan slide 21 ke atas berisi materi pendukung. Jangan publikasikan hasil render. Jika alat render tidak tersedia, jelaskan keterbatasannya.
-- Untuk membuat presentasi, lanjutkan kalibrasi biasa dengan pilihan template ini. Gunakan `python3 scripts/build_deck.py unggahan.pptx MED storyline.json -o deck.pptx`. Untuk daftar isi, pakai 2–6 judul pendek tanpa isi. Untuk statistik, pakai 2–3 pasangan angka dan keterangan tanpa judul. Untuk lini masa, gunakan 8 item dengan `heading` saja. Biarkan builder menambahkan penutup “Diskusi” dan kredit secara otomatis.
+- `/slidestopslop MED` atau `/slidestopslop med` memilih *Disease Theme with Medical Characters* dari Slidesgo. Gunakan `themes/MED.pptx` dari paket. Lewati pemilihan desain dan jangan minta unggahan template tambahan.
+- Untuk `/slidestopslop MED preview` atau permintaan pratinjau MED, tampilkan gambar asli dari folder `docs/assets/med/` tanpa kalibrasi atau pembuatan deck. Gunakan `1.png` (sampul), `3.png` (agenda), `4.png` (bab), `7.png` (kolom), `10.png` (statistik), `14.png` (tabel) dan `15.png` (linimasa).
+- Untuk membuat presentasi, lanjutkan kalibrasi biasa dengan pilihan template ini. Gunakan `python3 scripts/build_deck.py MED storyline.json -o deck.pptx`. Untuk daftar isi, pakai 2–6 judul pendek tanpa isi. Untuk statistik, pakai 2–3 pasangan angka dan keterangan tanpa judul. Untuk lini masa, gunakan 8 item dengan `heading` saja. Biarkan builder menambahkan penutup “Diskusi” dan kredit secara otomatis.
 
 ## 1. Turn pertama: pahami dulu, jangan langsung membuat slide
 
@@ -51,7 +69,7 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
    - `ragu`: tanya user apakah file itu template desain atau contoh format slide. Jangan menebak.
 
    PDF, DOCX, XLSX, dan gambar adalah bahan isi.
-3. **Kalau belum ada template desain**, sarankan dalam satu pesan dengan urutan ini. Sebutkan template dengan namanya. Kode publik MED mengikuti petunjuk di atas.
+3. **Kalau belum ada template desain**, sarankan dalam satu pesan dengan urutan ini. Sebutkan template dengan namanya. Kode publik mengikuti petunjuk di atas.
    1. **Unggah template `.pptx` milik sendiri** ke chat, kalau ada.
    2. **Unduh manual dari Slidesmania, Showeet, atau Slidesgo**, lalu unggah ke chat. Pilihkan 2–3 template yang cocok dengan topik dan audiens. Untuk tiap template, tulis nama, tautan halamannya, satu alasan singkat (nuansa warna, jenis slide yang tersedia), dan catatan lisensi pendek (mis. "gratis, cantumkan kredit").
       - Sarankan hanya template yang:
@@ -81,7 +99,7 @@ Kecuali user menulis "lanjut otomatis" atau sudah memberi semua keputusan, turn 
 
 ### 2.1 Siapkan manifest template
 
-`match_template.py` mencocokkan template yang diunggah dengan manifest yang sudah diperiksa manual di `catalog/`. Hanya kode MED yang ditampilkan kepada user.
+`match_template.py` mencocokkan template yang diunggah dengan manifest yang sudah diperiksa manual di `catalog/`. Tampilkan kode publik yang memiliki pratinjau.
 
 - Kalau `match_template.py` menemukan yang cocok, pakai manifest yang disebutkannya (`catalog/manifests/<KODE>.json`).
 - Tema sederhana bawaan: template `themes/<KODE>.pptx`, manifest `catalog/manifests/<KODE>.json`.
@@ -155,7 +173,7 @@ Jangan berpura-pura sudah membuat file.
 
 - **Data pasien.** Agen tidak menyensor data pasien yang diberikan user. Sampul tidak berisi kolom identitas: user mengisinya sendiri.
 - **Gambar.** Gambar boleh dari mana saja, asalkan sumbernya dicantumkan. Gambar buatan AI diberi label beserta nama alatnya.
-- **Lisensi template pihak ketiga** (Slidesgo, Slidesmania, Showeet, SlidesCarnival). Jangan mendistribusikan file templatenya atau membuat kumpulan template untuk diunduh. User mengunduh langsung dari situs asalnya. Kalau template punya slide kredit atau atribusi, pertahankan di slide terakhir. Kredit tidak berupa watermark.
+- **Lisensi template pihak ketiga** (Slidesgo, Slidesmania, Showeet, SlidesCarnival). Template dalam katalog publik disertakan dengan izin khusus yang dikonfirmasi pengelola repo. Untuk template lain, jangan mendistribusikan file templatenya atau membuat kumpulan template untuk diunduh. User mengunduh langsung dari situs asalnya. Kalau template punya slide kredit atau atribusi, pertahankan di slide terakhir. Untuk ENR pertahankan kredit bawaan setiap slide.
 - **Rujukan.** Jangan menyajikan rujukan yang ditulis dari ingatan sebagai pasti. Minta user memeriksa ulang.
 
 ## Peta repo

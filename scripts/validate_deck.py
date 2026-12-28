@@ -219,6 +219,8 @@ def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) ->
                             "deck sudah diubah sesudah build, pemeriksaan memakai perkiraan ulang")
         rep_slides = {}
     sample_hashes = set((manifest or {}).get("sample_text_hashes", []))
+    per_slide = (manifest or {}).get("attribution") == "credit_each_slide"
+    credit_line = inv.norm_text("This template has been created by Slidesgo")
     keep_thanks = bool(manifest and manifest.get("attribution") == "keep_thanks_slide")
     keep_last_src = set(((manifest or {}).get("summary") or {}).get("keep_last") or [])
     min_font = float((manifest or {}).get("min_font_pt") or min_font_pt)
@@ -251,12 +253,14 @@ def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) ->
                     F.error("slot-kosong", n, "placeholder kosong; isi atau hapus", sh.shape_id)
         all_text = "\n".join(slide_text)
 
+        if per_slide and not any(inv.norm_text(t) == credit_line for _, _, t in texts):
+            F.error("atribusi", n, "kredit infografik Slidesgo hilang")
         # --- sisa teks contoh dan atribusi
         for sh, box, text in texts:
             norm = inv.norm_text(text)
             credit = re.search(CREDIT_PATTERN, norm)
             if credit:
-                if not is_last:
+                if not is_last and not (per_slide and norm == credit_line):
                     F.error("atribusi", n, "kredit template hanya boleh di slide terakhir (bukan watermark)", sh.shape_id)
                 continue
             words = inv.word_count(text)
@@ -280,7 +284,7 @@ def validate(deck: Path, manifest=None, report=None, min_font_pt=MIN_FONT_PT) ->
 
         # --- ukuran huruf
         for sh, box, text in texts:
-            if re.search(CREDIT_PATTERN, inv.norm_text(text)) and is_last:
+            if (is_last and re.search(CREDIT_PATTERN, inv.norm_text(text))) or (per_slide and inv.norm_text(text) == credit_line):
                 continue
             style = inv.resolve_style(sh, theme_fonts)
             sizes = run_sizes(sh, style["font_pt"])

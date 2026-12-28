@@ -13,6 +13,7 @@ Langkah:
 Format storyline: lihat references/storyline-format.md.
 
 Contoh:
+    python3 scripts/build_deck.py SCH storyline.json -o deck.pptx
     python3 scripts/build_deck.py template.pptx catalog/manifests/AKD-001.json \\
         storyline.json -o deck.pptx
 """
@@ -296,7 +297,10 @@ def plan_slide(spec, src, manifest):
     by_id = {s["id"]: s for s in slots}
     item_member_ids = set()
     items = (src.get("items") or {}).get("items") or []
-    item_mode = t in ITEM_TYPES and bool(items)
+    infographic = manifest.get("attribution") == "credit_each_slide"
+    if infographic and t == "cover" and not spec.get("items"):
+        spec = dict(spec, items=[{"heading": h} for h in ("Topik", "Dampak", "Aksi")])
+    item_mode = (t in ITEM_TYPES or (infographic and t == "cover")) and bool(items)
     if item_mode:
         for it in items:
             item_member_ids.update(it["members"])
@@ -334,7 +338,7 @@ def plan_slide(spec, src, manifest):
                 remove.extend(it["members"])
                 continue
             content = dict(content_items[k])
-            if t == "toc" and "number" not in content:
+            if (t == "toc" or infographic) and "number" not in content:
                 content["number"] = f"{k + 1:02d}"
             used_roles = set()
             for sl in item_slots(src, it):
@@ -388,7 +392,7 @@ def plan_slide(spec, src, manifest):
         body_value = None
     for sl in singles:
         role = sl["role"]
-        if sl["id"] in fill:
+        if sl["id"] in fill or role == "credit":
             continue
         if sl["kind"] == "text":
             if role == "title" or sl["id"] == title_id:
@@ -421,7 +425,7 @@ def plan_slide(spec, src, manifest):
         elif sl["kind"] == "image":
             if spec.get("image"):
                 fill[sl["id"]] = spec["image"]
-            else:
+            elif not sl.get("default_source"):
                 remove.append(sl["id"])
                 penalty += 2
         elif sl["kind"] == "table":
@@ -645,7 +649,10 @@ def apply_plan(slide, src, plan, spec, manifest, base_dir):
     for s in src["slots"]:
         if s["role"] == "instruction":
             remove_shape(slide, s["id"])
-    images, heights = [], []
+    images = [{"slot": s["id"], "source": s["default_source"], "ai_generated": False}
+              for s in src["slots"] if s.get("default_source") and s["id"] not in plan["fill"]
+              and s["id"] not in plan["remove"]]
+    heights = []
     plan["table_heights"] = heights
     for sid, value in plan["fill"].items():
         sl = by_id[sid]
@@ -681,6 +688,8 @@ def image_caption(slide, images, manifest, src):
         else:
             label = f"Sumber: {label}"
         top = min(y + h + 0.03, manifest["slide_size_in"][1] - 0.3)
+        if "caption_position_in" in by_id[im["slot"]]:
+            x, top = by_id[im["slot"]]["caption_position_in"]
         tb = slide.shapes.add_textbox(Inches(x), Inches(top), Inches(max(w, 2.0)), Inches(0.25))
         tb.text_frame.text = label
         for r in tb.text_frame.paragraphs[0].runs:
@@ -737,6 +746,12 @@ def build(template: Path, manifest: dict, story: dict, out: Path, base_dir: Path
     slides_spec = [s for s in slides_spec if s["type"] != "closing"] + \
                   [s for s in slides_spec if s["type"] == "closing"]
 
+    if manifest.get("closing_credit") and slides_spec and slides_spec[-1]["type"] == "closing":
+        closing = slides_spec[-1]
+        lines = [closing.get("body"), closing.get("contact"), manifest["closing_credit"]]
+        body = [line for part in lines if part for line in (part if isinstance(part, list) else [part])]
+        slides_spec[-1] = dict(closing, body=body, contact=None)
+
     report = {"template": manifest["code"], "slides": [], "warnings": []}
     history = []
     for n, spec in enumerate(slides_spec, start=1):
@@ -771,17 +786,24 @@ def build(template: Path, manifest: dict, story: dict, out: Path, base_dir: Path
     return report
 
 
+CATALOG = Path(__file__).resolve().parents[1] / "catalog"
+
+
+def catalog_entry(code: str) -> dict:
+    entries = json.loads((CATALOG / "catalog.json").read_text(encoding="utf-8"))
+    for entry in entries["templates"]:
+        if entry["code"] == code.upper():
+            return entry
+    raise BuildError(f"kode template tidak dikenal: {code}")
+
+
 def load_manifest(value: Path, template: Path) -> dict:
     """Terima path seperti biasa atau kode katalog untuk template unggahan."""
     if value.is_file() or value.suffix or value.parent != Path("."):
         return json.loads(value.read_text(encoding="utf-8"))
-    catalog = Path(__file__).resolve().parents[1] / "catalog"
-    entries = json.loads((catalog / "catalog.json").read_text(encoding="utf-8"))
     code = value.name.upper()
-    entry = next((t for t in entries["templates"] if t["code"] == code), None)
-    if not entry:
-        raise BuildError(f"kode template tidak dikenal: {code}")
-    manifest = json.loads((catalog / entry["manifest"]).read_text(encoding="utf-8"))
+    entry = catalog_entry(code)
+    manifest = json.loads((CATALOG / entry["manifest"]).read_text(encoding="utf-8"))
     prs = Presentation(str(template))
     fp = inv.fingerprint(prs, inv.emu_in(prs.slide_width), inv.emu_in(prs.slide_height))
     if fp["layout_sequence_sha256"] != manifest["fingerprint"]["layout_sequence_sha256"]:
@@ -791,13 +813,19 @@ def load_manifest(value: Path, template: Path) -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("template", type=Path)
-    ap.add_argument("manifest", type=Path, help="path manifest JSON atau kode katalog, misalnya MED")
+    ap.add_argument("template", type=Path, help="file .pptx atau kode bawaan seperti SCH")
+    ap.add_argument("manifest", type=Path, nargs="?", help="path manifest JSON atau kode katalog, misalnya MED")
     ap.add_argument("storyline", type=Path)
     ap.add_argument("-o", "--output", type=Path, required=True)
     args = ap.parse_args(argv)
     story = json.loads(args.storyline.read_text(encoding="utf-8"))
     try:
+        if args.manifest is None:
+            entry = catalog_entry(str(args.template))
+            if not entry.get("template_file"):
+                raise BuildError(f'{entry["code"]} memerlukan unggahan .pptx sebagai argumen pertama')
+            args.template = CATALOG.parent / entry["template_file"]
+            args.manifest = CATALOG / entry["manifest"]
         manifest = load_manifest(args.manifest, args.template)
         report = build(args.template, manifest, story, args.output, args.storyline.parent)
     except BuildError as e:

@@ -21,5 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Catatan: lisensi ini berlaku untuk kode, manifest, dokumen, dan tema orisinal
-(ORI-*) di repo ini. Template pihak ketiga (mis. Slidesgo) tidak termasuk dan
-tidak disimpan di repo; lisensinya mengikuti sumber masing-masing.
+(ORI-*) di repo ini. Template pihak ketiga mengikuti lisensi sumber masing-masing.
+Template Slidesgo SCH, MED, IND, ENR, HOS, ARV dan CHS serta pratinjaunya
+dikecualikan dari MIT. Pengelola repo mengonfirmasi izin distribusi template
+dan publikasi pratinjau. Nama dan sumber tercantum dalam catalog/catalog.json.

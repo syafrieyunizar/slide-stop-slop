@@ -14,17 +14,84 @@
   "contact_for_more_templates": "https://instagram.com/syafrieyunizar",
   "templates": [
     {
+      "code": "SCH",
+      "name": "Business Administration School Center",
+      "category": "AKD",
+      "source": "Slidesgo",
+      "source_url": "https://slidesgo.com/theme/business-administration-school-center",
+      "template_file": "themes/SCH.pptx",
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "colors": [
+        "#092241",
+        "#F8F8F8",
+        "#B7B7B7",
+        "#6194E6"
+      ],
+      "fonts": [
+        "Archivo",
+        "Archivo Black",
+        "Manrope"
+      ],
+      "fits": [
+        "profil sekolah",
+        "materi ajar",
+        "seminar"
+      ],
+      "manifest": "manifests/SCH.json",
+      "example_prompt": "Buat presentasi tentang program literasi sekolah.",
+      "previews": {
+        "1": "Sampul",
+        "2": "Agenda",
+        "5": "Bab",
+        "7": "Kolom",
+        "12": "Statistik",
+        "21": "Tabel",
+        "23": "Proses"
+      }
+    },
+    {
       "code": "MED",
       "name": "Disease Theme with Medical Characters",
       "category": "MED",
       "source": "Slidesgo",
       "source_url": "https://slidesgo.com/search?q=Disease+Theme+with+Medical+Characters",
       "attribution": "keep_thanks_slide",
-      "slide_size_in": [10.0, 5.625],
-      "colors": ["#15999D", "#9ECDD3", "#C1A5CD", "#F98585", "#FAE298"],
-      "fonts": ["Archivo", "Nunito"],
-      "fits": ["laporan kasus", "referat", "edukasi pasien"],
-      "manifest": "manifests/MED.json"
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "colors": [
+        "#15999D",
+        "#9ECDD3",
+        "#C1A5CD",
+        "#F98585",
+        "#FAE298"
+      ],
+      "fonts": [
+        "Archivo",
+        "Nunito"
+      ],
+      "fits": [
+        "laporan kasus",
+        "referat",
+        "edukasi pasien"
+      ],
+      "manifest": "manifests/MED.json",
+      "template_file": "themes/MED.pptx",
+      "example_prompt": "Buat presentasi edukasi pasien tentang kesehatan jantung.",
+      "previews": {
+        "1": "Sampul",
+        "3": "Agenda",
+        "4": "Bab",
+        "7": "Kolom",
+        "10": "Statistik",
+        "14": "Tabel",
+        "15": "Linimasa"
+      }
     },
     {
       "code": "AKD-001",
@@ -33,10 +100,27 @@
       "source": "Slidesgo",
       "source_url": "https://slidesgo.com/theme/business-administration-school-center",
       "attribution": "keep_thanks_slide",
-      "slide_size_in": [10.0, 5.625],
-      "colors": ["#092241", "#F8F8F8", "#B7B7B7", "#6194E6"],
-      "fonts": ["Archivo", "Manrope"],
-      "fits": ["referat", "materi ajar", "seminar", "laporan kasus", "profil institusi"],
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "colors": [
+        "#092241",
+        "#F8F8F8",
+        "#B7B7B7",
+        "#6194E6"
+      ],
+      "fonts": [
+        "Archivo",
+        "Manrope"
+      ],
+      "fits": [
+        "referat",
+        "materi ajar",
+        "seminar",
+        "laporan kasus",
+        "profil institusi"
+      ],
       "manifest": "manifests/AKD-001.json"
     },
     {
@@ -46,10 +130,29 @@
       "source": "Slidesgo",
       "source_url": "https://slidesgo.com/theme/industrial-preliminary-project",
       "attribution": "keep_thanks_slide",
-      "slide_size_in": [10.0, 5.625],
-      "colors": ["#202A41", "#FFFFFF", "#516988", "#D3E1F1", "#90ABCE", "#6E86A5", "#F5F4F3"],
-      "fonts": ["Poppins"],
-      "fits": ["proposal proyek", "laporan progres", "laporan kinerja/KPI", "rencana anggaran", "pitch teknis"],
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "colors": [
+        "#202A41",
+        "#FFFFFF",
+        "#516988",
+        "#D3E1F1",
+        "#90ABCE",
+        "#6E86A5",
+        "#F5F4F3"
+      ],
+      "fonts": [
+        "Poppins"
+      ],
+      "fits": [
+        "proposal proyek",
+        "laporan progres",
+        "laporan kinerja/KPI",
+        "rencana anggaran",
+        "pitch teknis"
+      ],
       "manifest": "manifests/PRY-001.json"
     },
     {
@@ -61,10 +164,27 @@
       "template_file": "themes/ORI-AKD-01.pptx",
       "based_on": "AKD-001",
       "attribution": null,
-      "slide_size_in": [10.0, 5.625],
-      "colors": ["#092241", "#F8F8F8", "#B7B7B7", "#6194E6"],
-      "fonts": ["Archivo", "Manrope"],
-      "fits": ["referat", "laporan kasus", "journal reading", "materi ajar", "seminar"],
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "colors": [
+        "#092241",
+        "#F8F8F8",
+        "#B7B7B7",
+        "#6194E6"
+      ],
+      "fonts": [
+        "Archivo",
+        "Manrope"
+      ],
+      "fits": [
+        "referat",
+        "laporan kasus",
+        "journal reading",
+        "materi ajar",
+        "seminar"
+      ],
       "manifest": "manifests/ORI-AKD-01.json"
     },
     {
@@ -76,11 +196,223 @@
       "template_file": "themes/ORI-PRY-01.pptx",
       "based_on": "PRY-001",
       "attribution": null,
-      "slide_size_in": [10.0, 5.625],
-      "colors": ["#202A41", "#FFFFFF", "#516988", "#D3E1F1", "#90ABCE", "#6E86A5", "#F5F4F3"],
-      "fonts": ["Poppins"],
-      "fits": ["proposal proyek", "laporan progres", "laporan kinerja/KPI", "pitch", "rapat keputusan"],
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "colors": [
+        "#202A41",
+        "#FFFFFF",
+        "#516988",
+        "#D3E1F1",
+        "#90ABCE",
+        "#6E86A5",
+        "#F5F4F3"
+      ],
+      "fonts": [
+        "Poppins"
+      ],
+      "fits": [
+        "proposal proyek",
+        "laporan progres",
+        "laporan kinerja/KPI",
+        "pitch",
+        "rapat keputusan"
+      ],
       "manifest": "manifests/ORI-PRY-01.json"
+    },
+    {
+      "code": "IND",
+      "name": "Industrial Preliminary Project",
+      "category": "PRY",
+      "source": "Slidesgo",
+      "source_url": "https://slidesgo.com/theme/industrial-preliminary-project",
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "template_file": "themes/IND.pptx",
+      "colors": [
+        "#202A41",
+        "#FFFFFF",
+        "#516988",
+        "#D3E1F1",
+        "#90ABCE"
+      ],
+      "fonts": [
+        "Poppins",
+        "Arial"
+      ],
+      "fits": [
+        "rencana proyek industri"
+      ],
+      "manifest": "manifests/IND.json",
+      "example_prompt": "Buat presentasi tentang rencana proyek industri.",
+      "previews": {
+        "1": "Sampul",
+        "3": "Agenda",
+        "5": "Bab",
+        "8": "Kolom",
+        "11": "Statistik",
+        "14": "Tabel",
+        "17": "Tahapan"
+      }
+    },
+    {
+      "code": "ENR",
+      "name": "Energy Infographics",
+      "category": "TEK",
+      "source": "Slidesgo",
+      "source_url": "https://slidesgo.com/search?q=Energy+Infographics",
+      "attribution": "credit_each_slide",
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "template_file": "themes/ENR.pptx",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#E9E9E9",
+        "#A7A7A7",
+        "#51EEBC"
+      ],
+      "fonts": [
+        "Montserrat SemiBold",
+        "Montserrat Medium",
+        "Montserrat",
+        "Inter"
+      ],
+      "fits": [
+        "energi terbarukan"
+      ],
+      "manifest": "manifests/ENR.json",
+      "example_prompt": "Buat presentasi tentang energi terbarukan.",
+      "previews": {
+        "1": "Sampul",
+        "2": "Sumber",
+        "6": "Komponen",
+        "7": "Alur",
+        "10": "Jaringan"
+      }
+    },
+    {
+      "code": "HOS",
+      "name": "Hospital Admission and Discharge",
+      "category": "MED",
+      "source": "Slidesgo",
+      "source_url": "https://slidesgo.com/search?q=Hospital+Admission+and+Discharge",
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "template_file": "themes/HOS.pptx",
+      "colors": [
+        "#FFFFFF",
+        "#CFE2F3",
+        "#6FA8DC",
+        "#3D85C6",
+        "#0B5394"
+      ],
+      "fonts": [
+        "Encode Sans Semi Expanded ExtraBold",
+        "Noto Sans Thai",
+        "Arial",
+        "Noto Sans Thai Medium"
+      ],
+      "fits": [
+        "alur rawat inap"
+      ],
+      "manifest": "manifests/HOS.json",
+      "example_prompt": "Buat presentasi tentang alur rawat inap.",
+      "previews": {
+        "1": "Sampul",
+        "3": "Agenda",
+        "5": "Bab",
+        "6": "Kolom",
+        "18": "Statistik",
+        "23": "Proses",
+        "25": "Tabel"
+      }
+    },
+    {
+      "code": "ARV",
+      "name": "Marketing Trends: AR and VR",
+      "category": "BIS",
+      "source": "Slidesgo",
+      "source_url": "https://slidesgo.com/search?q=Marketing+Trends+AR+and+VR",
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "template_file": "themes/ARV.pptx",
+      "colors": [
+        "#434343",
+        "#FFFFFF",
+        "#B7B7B7",
+        "#CCCCCC",
+        "#B7B7B7"
+      ],
+      "fonts": [
+        "Ubuntu",
+        "Exo"
+      ],
+      "fits": [
+        "pemasaran dengan AR dan VR"
+      ],
+      "manifest": "manifests/ARV.json",
+      "example_prompt": "Buat presentasi tentang pemasaran dengan AR dan VR.",
+      "previews": {
+        "1": "Sampul",
+        "3": "Agenda",
+        "5": "Bab",
+        "7": "Kolom",
+        "20": "Tabel",
+        "22": "Statistik",
+        "29": "Proses"
+      }
+    },
+    {
+      "code": "CHS",
+      "name": "Center for Health Statistics",
+      "category": "MED",
+      "source": "Slidesgo",
+      "source_url": "https://slidesgo.com/search?q=Center+for+Health+Statistics",
+      "attribution": "keep_thanks_slide",
+      "slide_size_in": [
+        10.0,
+        5.625
+      ],
+      "template_file": "themes/CHS.pptx",
+      "colors": [
+        "#211E42",
+        "#FFFFFF",
+        "#6D689C",
+        "#D5D3EB",
+        "#E4F8F9"
+      ],
+      "fonts": [
+        "Palanquin Dark",
+        "Rubik",
+        "Arial"
+      ],
+      "fits": [
+        "statistik layanan kesehatan"
+      ],
+      "manifest": "manifests/CHS.json",
+      "example_prompt": "Buat presentasi tentang statistik layanan kesehatan.",
+      "previews": {
+        "1": "Sampul",
+        "3": "Agenda",
+        "5": "Bab",
+        "6": "Kolom",
+        "8": "Statistik",
+        "13": "Proses",
+        "18": "Tabel"
+      }
     }
   ]
 }

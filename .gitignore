@@ -3,8 +3,15 @@
 *.potx
 *.pdf
 !tests/fixtures/*.pptx
-# Tema orisinal dibuat repo ini sendiri (MIT), boleh di-commit.
-!themes/*.pptx
+# Tema orisinal (MIT) serta SCH dan MED dengan izin distribusi khusus.
+!themes/ORI-*.pptx
+!themes/SCH.pptx
+!themes/MED.pptx
+!themes/IND.pptx
+!themes/ENR.pptx
+!themes/HOS.pptx
+!themes/ARV.pptx
+!themes/CHS.pptx
 
 __pycache__/
 *.pyc

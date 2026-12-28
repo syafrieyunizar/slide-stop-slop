@@ -29,6 +29,31 @@ Skill untuk Claude, ChatGPT, Gemini, dan agen AI lain. Laporan kasus, referat, j
 
 ---
 
+## Mulai dari sini
+
+Ingin membuat PowerPoint dari dokumen? Pilih salah satu cara berikut.
+
+- **Pakai aplikasi AI yang sudah terhubung ke Slide Stop Slop lewat MCP?** Langsung ketik contoh permintaan di bawah. MCP adalah penghubung yang membantu AI mengambil desain dan panduan dari GitHub.
+- **Belum punya koneksi MCP?** Ikuti [cara pasang skill ZIP](#cara-pasang). Fitur persiapan font otomatis di bawah tersedia lewat MCP. ZIP rilis lama bisa memiliki pilihan desain yang lebih sedikit.
+
+**Status MCP saat ini** — tersedia untuk penggunaan lokal. Layanan publik MagicSOAP belum aktif. [Panduan menjalankan MCP di komputer sendiri](mcp/README.md).
+
+### Dari memilih desain sampai mengunduh PowerPoint
+
+1. Ketik **“Tampilkan katalog Slide Stop Slop beserta gambar sampulnya.”** Pilih kode desain yang kamu sukai.
+2. Ketik **“Tampilkan preview MED.”** AI akan menampilkan contoh halaman desain medis. Kalau aplikasi tidak menampilkan gambar, minta tautan gambarnya.
+3. Unggah materi ke aplikasi AI, lalu ketik **“Buat PPTX dari dokumen ini dengan desain MED untuk presentasi 10 menit. Sertakan catatan pembicara.”**
+4. Jawab pertanyaan AI bila ada. Setelah selesai, unduh file PowerPoint dari percakapan. Kalau sudah tahu kode desainnya, kamu bisa langsung mulai dari langkah 3.
+
+AI mengambil desain, petunjuk, dan informasi tata letak dari versi GitHub yang sama. AI membuat dan memeriksa presentasi di lingkungan kerjanya sendiri. Server MCP tidak menerima dokumenmu. Aplikasi AI yang kamu pakai tetap memproses dokumen itu. Untuk menghasilkan file, aplikasi perlu mendukung akses GitHub, eksekusi kode, dan pembuatan berkas.
+
+### Apakah saya harus memasang font?
+
+Untuk MED, AI mendapat daftar font Archivo dan Nunito. Panduan MCP meminta AI memeriksa font yang tersedia dan mengambil font Google yang kurang ke folder sementara. Kamu tidak perlu mencari tautan unduhan sendiri. Font bawaan sistem seperti Arial tetap bergantung pada perangkat.
+
+AI akan mencoba menyematkan font bila aplikasi dan lisensinya mengizinkan. Kalau PowerPoint di perangkat lain menampilkan huruf berbeda, minta AI menyebutkan font yang perlu dipasang atau minta versi PDF untuk dibaca. Persiapan font otomatis bergantung pada kemampuan aplikasi AI.
+
+
 ## Cara pasang
 
 Unduh `slidestopslop.zip` lewat tombol di atas, lalu ikuti langkah sesuai agen yang kamu pakai. Versi rilis bisa tertinggal dari katalog di main. Untuk membuat ZIP terkini dari repo, jalankan `python3 scripts/package_skill.py` dan ambil `dist/slidestopslop.zip`.
